@@ -88,7 +88,16 @@ export function ClientAreaRecaptchaV2({ siteKey }: ClientAreaRecaptchaV2Props) {
         strategy="afterInteractive"
         onReady={renderWidget}
       />
-      <div ref={containerRef} className="min-h-[4.875rem]" />
+      {/*
+        Widget reCAPTCHA v2 lebarnya fixed 304px. Di layar sempit kartu login hanya
+        punya < 304px konten, jadi widget diskala turun (lebar kartu = viewport - 82px).
+      */}
+      <div className="w-full min-w-0 overflow-hidden max-[385px]:h-[4.2rem] max-[339px]:h-[3.8rem]">
+        <div
+          ref={containerRef}
+          className="min-h-[4.875rem] origin-top-left max-[385px]:scale-[0.84] max-[339px]:scale-[0.77]"
+        />
+      </div>
     </>
   );
 }

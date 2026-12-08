@@ -20,11 +20,15 @@ export function ClientAreaImpactBadge({
   label,
 }: ClientAreaImpactBadgeProps) {
   return (
-    <div className="inline-flex shrink-0 items-center" title={label} aria-label={label}>
+    <div
+      className="inline-flex shrink-0 items-center"
+      title={label}
+      aria-label={label}
+    >
       <img
         src={getImpactIconSrc(impactScore)}
         alt={label}
-        className="h-6 w-auto"
+        className="h-4 w-auto"
       />
     </div>
   );

@@ -20,7 +20,11 @@ type SettledState = Exclude<TradeHistoryState, { status: "loading" }>;
  * or switching Demo/Real shows the loading state without a setState in the
  * effect body.
  */
-export function useTradeHistory(mode: AccountMode, page: number) {
+export function useTradeHistory(
+  mode: AccountMode,
+  page: number,
+  enabled = true,
+) {
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<{ key: string; state: SettledState } | null>(
     null,
@@ -28,6 +32,10 @@ export function useTradeHistory(mode: AccountMode, page: number) {
   const requestKey = `${mode}:${page}:${attempt}`;
 
   useEffect(() => {
+    if (!enabled) {
+      return;
+    }
+
     const controller = new AbortController();
 
     async function load() {
@@ -73,7 +81,7 @@ export function useTradeHistory(mode: AccountMode, page: number) {
     return () => {
       controller.abort();
     };
-  }, [mode, page, requestKey]);
+  }, [enabled, mode, page, requestKey]);
 
   const retry = useCallback(() => setAttempt((current) => current + 1), []);
   const state: TradeHistoryState =

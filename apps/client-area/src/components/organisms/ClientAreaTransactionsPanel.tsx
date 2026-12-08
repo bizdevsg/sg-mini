@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ClientAreaTransactionNotice } from "@/components/atoms/ClientAreaTransactionNotice";
 import { ClientAreaTransactionEmptyState } from "@/components/molecules/ClientAreaTransactionEmptyState";
 import { ClientAreaTransactionPagination } from "@/components/molecules/ClientAreaTransactionPagination";
+import { ClientAreaSectionHeader } from "@/components/molecules/ClientAreaSectionHeader";
 import { ClientAreaTransactionSummary } from "@/components/molecules/ClientAreaTransactionSummary";
 import { ClientAreaTradeHistoryRow } from "@/components/molecules/ClientAreaTradeHistoryRow";
 import { ClientAreaTransactionRow } from "@/components/molecules/ClientAreaTransactionRow";
@@ -12,6 +13,7 @@ import {
   ClientAreaTransactionsHeader,
   type ClientAreaTransactionTab,
 } from "@/components/molecules/ClientAreaTransactionsHeader";
+import { resolveLocalizedHref } from "@/components/organisms/client-area.shared";
 import type {
   DashboardCopy,
   PositionItem,
@@ -27,6 +29,8 @@ type ClientAreaTransactionsPanelProps = {
   hasNextHistory: boolean;
   historyPage: number;
   historyStatus: LoadStatus;
+  /** Hanya daftar posisi terbuka: tanpa header, ringkasan, dan tab. */
+  listOnly?: boolean;
   locale: AppLocale;
   onHistoryPageChange: (page: number) => void;
   onRetryHistory: () => void;
@@ -44,6 +48,7 @@ export function ClientAreaTransactionsPanel({
   hasNextHistory,
   historyPage,
   historyStatus,
+  listOnly = false,
   locale,
   onHistoryPageChange,
   onRetryHistory,
@@ -54,34 +59,59 @@ export function ClientAreaTransactionsPanel({
   transactionFilter,
   transactionHistory,
 }: ClientAreaTransactionsPanelProps) {
-  const [activeTab, setActiveTab] =
+  const [selectedTab, setActiveTab] =
     useState<ClientAreaTransactionTab>("open");
+  // Mode listOnly tidak punya tab: selalu daftar posisi terbuka.
+  const activeTab: ClientAreaTransactionTab = listOnly ? "open" : selectedTab;
   const transactionMessages = getMessages(locale).clientArea.marketTransactions;
   const labels = transactionMessages.panel;
 
   return (
-    <div className="space-y-5 rounded-3xl border border-zinc-800 bg-zinc-900/40 p-4 sm:p-6">
-      <ClientAreaTransactionsHeader
-        activeTab={activeTab}
-        allTransactionsLabel={transactionMessages.allTransactionsLabel}
-        description={labels.description}
-        onShowAllTransactions={onShowAllTransactions}
-        onTabChange={setActiveTab}
-        tabLabels={labels.tabs}
-        title={copy.transactionTitle}
-        transactionFilter={transactionFilter}
-      />
+    <div
+      className={
+        listOnly
+          ? ""
+          : "space-y-5 rounded-3xl border border-zinc-800 bg-zinc-900/40 p-4 sm:p-6"
+      }
+    >
+      {listOnly ? (
+        <ClientAreaSectionHeader
+          actionHref={resolveLocalizedHref(
+            locale,
+            "/client-area/market#transactions",
+          )}
+          actionLabel={labels.viewAllHistoryLabel}
+          title={copy.transactionTitle}
+        />
+      ) : (
+        <>
+          <ClientAreaTransactionsHeader
+            activeTab={activeTab}
+            allTransactionsLabel={transactionMessages.allTransactionsLabel}
+            description={labels.description}
+            onShowAllTransactions={onShowAllTransactions}
+            onTabChange={setActiveTab}
+            tabLabels={labels.tabs}
+            title={copy.transactionTitle}
+            transactionFilter={transactionFilter}
+          />
 
-      <ClientAreaTransactionSummary
-        accountFloating={accountFloating}
-        buySellLabel={labels.buySell}
-        positions={positions}
-        status={positionsStatus}
-        totalFloatingLabel={labels.totalFloating}
-        totalPositionsLabel={labels.totalPositions}
-      />
+          <ClientAreaTransactionSummary
+            accountFloating={accountFloating}
+            buySellLabel={labels.buySell}
+            positions={positions}
+            status={positionsStatus}
+            totalFloatingLabel={labels.totalFloating}
+            totalPositionsLabel={labels.totalPositions}
+          />
+        </>
+      )}
 
-      <div className="border border-zinc-500/20 p-4 rounded-lg">
+      <div
+        className={
+          listOnly ? "" : "rounded-lg border border-zinc-500/20 p-4"
+        }
+      >
         {activeTab === "open" ? (
           <div className="space-y-4">
             <div className="space-y-3">

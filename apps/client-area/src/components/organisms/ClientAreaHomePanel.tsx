@@ -9,6 +9,7 @@ import { ClientAreaAccountOverview } from "@/components/organisms/ClientAreaAcco
 import { ClientAreaAdvancedChart } from "@/components/organisms/ClientAreaAdvancedChart";
 import { ClientAreaEconomicCalendarSection } from "@/components/organisms/ClientAreaEconomicCalendarSection";
 import { ClientAreaMarketInsightSection } from "@/components/organisms/ClientAreaMarketInsightSection";
+import { ClientAreaTransactionsView } from "@/components/organisms/ClientAreaTransactionsView";
 import type {
   AccountMode,
   AccountSnapshot,
@@ -78,13 +79,21 @@ export function ClientAreaHomePanel({
       </div>
 
       <div className="order-3 min-w-0 xl:order-none xl:col-start-2 xl:row-start-2">
+        <ClientAreaEconomicCalendarSection
+          copy={copy}
+          events={economicCalendarEvents}
+          locale={locale}
+        />
+      </div>
+
+      <div className="order-4 min-w-0 sm:mx-auto sm:w-full sm:max-w-[20rem] xl:order-none xl:col-start-2 xl:row-start-3 xl:mx-0 xl:max-w-none">
         <ClientAreaTikTokEmbed
           copy={clientArea.homeTikTok}
           video={tikTokVideo}
         />
       </div>
 
-      <div className="order-2 flex min-w-0 flex-col gap-6 xl:order-none xl:col-start-1 xl:row-span-2 xl:row-start-1">
+      <div className="order-2 flex min-w-0 flex-col gap-6 xl:order-none xl:col-start-1 xl:row-span-3 xl:row-start-1">
         {/* <ClientAreaHeroSlideshow
           slides={heroSlides}
           currentSlide={currentSlide}
@@ -111,10 +120,10 @@ export function ClientAreaHomePanel({
         </div>
 
         <div className="order-2 xl:order-none">
-          <ClientAreaEconomicCalendarSection
-            copy={copy}
-            events={economicCalendarEvents}
+          <ClientAreaTransactionsView
+            listOnly
             locale={locale}
+            onShowAllTransactions={() => {}}
           />
         </div>
 
