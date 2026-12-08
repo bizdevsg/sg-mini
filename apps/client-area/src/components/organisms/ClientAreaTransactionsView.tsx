@@ -14,6 +14,8 @@ import type { AppLocale } from "@/locales";
 
 type ClientAreaTransactionsViewProps = {
   filterSymbol?: string | null;
+  /** Hanya daftar posisi terbuka (tanpa header, ringkasan, tab, dan riwayat). */
+  listOnly?: boolean;
   locale: AppLocale;
   onShowAllTransactions: () => void;
 };
@@ -24,6 +26,7 @@ function normalizeTransactionSymbol(value: string) {
 
 export function ClientAreaTransactionsView({
   filterSymbol = null,
+  listOnly = false,
   locale,
   onShowAllTransactions,
 }: ClientAreaTransactionsViewProps) {
@@ -74,6 +77,7 @@ export function ClientAreaTransactionsView({
   const { state: historyState, retry: retryHistory } = useTradeHistory(
     accountMode,
     historyPage,
+    !listOnly,
   );
   // A liquidation row gets its real P/L, fee and VAT from the summary's settled
   // positions (same id); other rows and unmatched ids keep "-".
@@ -109,6 +113,7 @@ export function ClientAreaTransactionsView({
         hasNextHistory={historyState.status === "ready" && historyState.hasNext}
         historyPage={historyPage}
         historyStatus={historyState.status}
+        listOnly={listOnly}
         locale={locale}
         onHistoryPageChange={(page) =>
           setHistoryPageState({

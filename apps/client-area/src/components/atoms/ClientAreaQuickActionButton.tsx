@@ -26,7 +26,7 @@ export function ClientAreaQuickActionButton({
         {label}
       </span>
 
-      <ChevronRight className="text-zinc-500 group-hover:text-yellow-500 h-5 w-5" />
+      <ChevronRight className="h-5 w-5 shrink-0 text-zinc-500 group-hover:text-yellow-500" />
     </>
   );
 

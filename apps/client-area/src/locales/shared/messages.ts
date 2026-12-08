@@ -262,6 +262,7 @@ export type AppMessages = {
         historyEmpty: string;
         historyError: string;
         historyLoading: string;
+        viewAllHistoryLabel: string;
         next: string;
         page: string;
         positionsEmpty: string;

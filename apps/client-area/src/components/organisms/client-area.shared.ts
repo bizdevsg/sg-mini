@@ -55,7 +55,6 @@ type ClientAreaAccountModeData = {
 
 export const TABS: TabId[] = [
   "home",
-  "market",
   "news",
   "trade-pilot",
   "account",

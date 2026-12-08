@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
@@ -18,7 +17,7 @@ export function ClientAreaTransactionEmptyState({
   title,
 }: ClientAreaTransactionEmptyStateProps) {
   return (
-    <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/80 p-4 shadow-xl shadow-black/10 sm:p-5">
+    <div className="mx-auto w-full overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/50 p-4 shadow-xl shadow-black/10 sm:p-5">
       <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
         {/* Illustration */}
         <div className="relative flex size-28 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white/[0.03] sm:size-50">

@@ -2,6 +2,8 @@ import { ClientAreaImpactBadge } from "@/components/atoms/ClientAreaImpactBadge"
 import type { EconomicCalendarEvent } from "@/lib/economic-calendar.shared";
 
 type ClientAreaEconomicCalendarCardProps = {
+  /** Kartu ditaruh di kolom sempit (xl+): pakai layout ringkas, bukan layout lebar. */
+  compact?: boolean;
   actualLabel: string;
   event: EconomicCalendarEvent;
   forecastLabel: string;
@@ -45,9 +47,7 @@ function parseEconomicValue(value: string) {
 
   const compactValue = matchedValue[0].replace(/\s+/g, "");
   const suffix = compactValue.match(/[KMBT]$/)?.[0] ?? "";
-  const numericPortion = suffix
-    ? compactValue.slice(0, -1)
-    : compactValue;
+  const numericPortion = suffix ? compactValue.slice(0, -1) : compactValue;
   const parsedNumber = Number(numericPortion.replace(/,/g, ""));
 
   if (!Number.isFinite(parsedNumber)) {
@@ -95,12 +95,22 @@ function CountryFlag({ currency }: { currency: string }) {
 
 function ClientAreaEconomicCalendarCardMobile({
   actualLabel,
+  compact = false,
   event,
   forecastLabel,
   previousLabel,
 }: ClientAreaEconomicCalendarCardProps) {
+  // Kolom kompak (xl) sempit: label di atas nilai supaya tidak saling menimpa.
+  const statRowClassName = `flex items-center justify-between${
+    compact ? " xl:flex-col xl:items-start xl:justify-start xl:gap-0.5" : ""
+  }`;
+
   return (
-    <div className="rounded-2xl border border-white/8 bg-zinc-500/10 p-3 backdrop-blur-sm md:hidden">
+    <div
+      className={`rounded-2xl border border-white/8 bg-zinc-500/10 p-3 backdrop-blur-sm md:hidden${
+        compact ? " xl:block" : ""
+      }`}
+    >
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -111,6 +121,10 @@ function ClientAreaEconomicCalendarCardMobile({
             <div className="shrink-0">
               <CountryFlag currency={event.currency} />
             </div>
+
+            <h3 className="break-words text-sm font-bold leading-5 text-zinc-100">
+              {event.event}
+            </h3>
           </div>
 
           <div className="shrink-0">
@@ -121,20 +135,16 @@ function ClientAreaEconomicCalendarCardMobile({
           </div>
         </div>
 
-        <h3 className="break-words text-sm font-bold leading-5 text-zinc-100">
-          {event.event}
-        </h3>
-
-        <div className="grid w-full sm:grid-cols-3 gap-2 text-xs">
+        <div className="grid w-full gap-2 text-xs sm:grid-cols-3">
           <div className="bg-zinc-500/20 p-2 rounded">
-            <div className="flex items-center justify-between text-yellow-500">
+            <div className={`${statRowClassName} text-yellow-500`}>
               <span className="block font-semibold">{previousLabel}:</span>
               <span className="block">{event.previous}</span>
             </div>
           </div>
 
           <div className="bg-zinc-500/20 p-2 rounded">
-            <div className="flex items-center justify-between text-yellow-500">
+            <div className={`${statRowClassName} text-yellow-500`}>
               <span className="block font-semibold">{forecastLabel}:</span>
               <span className="block">{event.forecast}</span>
             </div>
@@ -142,7 +152,7 @@ function ClientAreaEconomicCalendarCardMobile({
 
           <div className="bg-zinc-500/20 p-2 rounded">
             <div
-              className={`flex items-center justify-between ${getActualValueColorClassName(
+              className={`${statRowClassName} ${getActualValueColorClassName(
                 event.actual,
                 event.previous,
               )}`}
@@ -159,12 +169,17 @@ function ClientAreaEconomicCalendarCardMobile({
 
 function ClientAreaEconomicCalendarCardDesktop({
   actualLabel,
+  compact = false,
   event,
   forecastLabel,
   previousLabel,
 }: ClientAreaEconomicCalendarCardProps) {
   return (
-    <div className="hidden md:block gap-4 rounded-2xl border border-white/8 bg-zinc-500/10 p-4 backdrop-blur-sm">
+    <div
+      className={`hidden md:block gap-4 rounded-2xl border border-white/8 bg-zinc-500/10 p-4 backdrop-blur-sm${
+        compact ? " xl:hidden" : ""
+      }`}
+    >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-6">
           <div className="shrink-0 text-sm font-bold text-zinc-200">

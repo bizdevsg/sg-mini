@@ -42,21 +42,21 @@ export function ClientAreaTikTokEmbed({
             src={video.directVideoUrl}
           />
         ) : (
-        <iframe
-          allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-          className="aspect-[9/16] w-full border-0"
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-          src={video.embedUrl}
-          title={copy.frameTitle}
-        />
+          <iframe
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            className="aspect-video w-full border-0"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            src={video.embedUrl}
+            title={copy.frameTitle}
+          />
         )}
       </div>
 
       <a
         className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-yellow-400/20 bg-yellow-400/10 px-4 py-2.5 text-xs font-bold text-yellow-300 transition hover:border-yellow-400/40 hover:bg-yellow-400/20 hover:text-yellow-200"
-        href={video.videoUrl}
+        href={"https://www.tiktok.com/@solidgold_news"}
         rel="noreferrer"
         target="_blank"
       >

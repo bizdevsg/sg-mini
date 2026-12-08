@@ -34,6 +34,7 @@ export function ClientAreaEconomicCalendarSection({
             <ClientAreaEconomicCalendarCard
               key={event.id}
               actualLabel={labels.actual}
+              compact
               event={event}
               forecastLabel={labels.forecast}
               previousLabel={labels.previous}

@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   BookOpenText,
   ChartNoAxesCombined,
-  ChevronDown,
   History,
   type LucideIcon,
 } from "lucide-react";
@@ -38,16 +36,6 @@ export function ClientAreaDesktopSidebarNav({
   tradePilotEnabled,
 }: ClientAreaDesktopSidebarNavProps) {
   const pathname = usePathname();
-  const tradePilotSubmenuId = useId();
-  const [isTradePilotOpen, setIsTradePilotOpen] = useState(
-    activeTab === "trade-pilot",
-  );
-
-  useEffect(() => {
-    if (activeTab === "trade-pilot") {
-      setIsTradePilotOpen(true);
-    }
-  }, [activeTab]);
 
   const tradePilotRoutes = [
     {
@@ -92,11 +80,7 @@ export function ClientAreaDesktopSidebarNav({
 
           return (
             <div key={tab}>
-              <button
-                type="button"
-                onClick={() => setIsTradePilotOpen((isOpen) => !isOpen)}
-                aria-expanded={isTradePilotOpen}
-                aria-controls={tradePilotSubmenuId}
+              <div
                 className={`group relative flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors duration-200 ${isActive
                   ? "bg-amber-500/12 text-amber-400"
                   : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100"
@@ -115,24 +99,13 @@ export function ClientAreaDesktopSidebarNav({
                 <span className="min-w-0 flex-1 text-sm font-medium leading-tight">
                   {tabLabel}
                 </span>
-                <ChevronDown
-                  className={`h-4 w-4 shrink-0 transition-transform duration-300 motion-reduce:transition-none ${isTradePilotOpen ? "rotate-180" : "rotate-0"
-                    }`}
-                />
-              </button>
+              </div>
 
               <div
-                id={tradePilotSubmenuId}
                 role="group"
                 aria-label={clientArea.tradePilotPage.navigation.label}
-                aria-hidden={!isTradePilotOpen}
-                inert={!isTradePilotOpen}
-                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${isTradePilotOpen
-                  ? "grid-rows-[1fr] opacity-100"
-                  : "grid-rows-[0fr] opacity-0"
-                  }`}
               >
-                <div className="overflow-hidden">
+                <div>
                   <div className="ml-5 space-y-1 border-l border-white/10 py-1 pl-3">
                     {tradePilotRoutes.map((route) => {
                       const RouteIcon = route.icon;

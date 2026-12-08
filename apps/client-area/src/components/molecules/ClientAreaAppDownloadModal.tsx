@@ -156,13 +156,13 @@ export function ClientAreaAppDownloadModal({
 
         {visualVariant === "qr" ? (
           <div className="mt-6 flex flex-col items-center gap-3">
-            <div className="overflow-hidden rounded-xl border border-white/10 bg-white p-3 shadow-[0_18px_40px_rgba(0,0,0,0.28)]">
+            <div className="max-w-full overflow-hidden rounded-xl border border-white/10 bg-white p-3 shadow-[0_18px_40px_rgba(0,0,0,0.28)]">
               <img
                 src={buildQrCodeUrl(smartDownloadUrl)}
                 alt={appPromoCopy.qrCodeAlt}
                 width={220}
                 height={220}
-                className="block h-[220px] w-[220px]"
+                className="block aspect-square h-auto w-[220px] max-w-full"
               />
             </div>
           </div>

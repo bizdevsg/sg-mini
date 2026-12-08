@@ -50,7 +50,7 @@ export function ClientAreaLoginFormPanel({
     : login.showPasswordLabel;
 
   return (
-    <div className="mx-auto flex flex-1 items-center justify-center py-4 sm:py-6 xl:mx-0 xl:basis-[27.5rem] xl:grow-0 xl:shrink-0 xl:py-8">
+    <div className="mx-auto flex min-w-0 flex-1 items-center justify-center py-4 sm:py-6 xl:mx-0 xl:basis-[27.5rem] xl:grow-0 xl:shrink-0 xl:py-8">
       <div className="w-full max-w-[27.5rem] rounded-[1.25rem] border border-white/[0.12] bg-zinc-900/35 px-6 py-7 shadow-[0_24px_70px_rgba(0,0,0,0.42)] backdrop-blur-xl sm:px-8 sm:py-9">
         <a href={`${PUBLIC_WEBSITE_URL}/${locale}`} className="flex items-center gap-2 text-xs text-yellow-500 hover:text-yellow-600 bg-zinc-500/20 hover:bg-zinc-500/10 rounded py-1 px-2 w-fit mb-4">
           <ArrowLeft className="w-5" /> <span>{login.backToDashboardLabel}</span>
