@@ -30,7 +30,7 @@ export function ClientAreaTradePilotActions({
             className="h-5 w-5 object-contain"
             height={20}
             width={20}
-            src="/assets/streamline_ai-science-spark.png"
+            src="/assets/streamline_ai-science-spark.webp"
           />
         }
         onClick={onAnalyze}

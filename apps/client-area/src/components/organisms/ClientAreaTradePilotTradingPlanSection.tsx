@@ -263,7 +263,7 @@ export function ClientAreaTradePilotTradingPlanSection({
             aria-hidden="true"
             className="h-6 w-6 object-contain"
             height={24}
-            src="/assets/charm_shield-tick.png"
+            src="/assets/charm_shield-tick.webp"
             width={24}
           />
         )}
