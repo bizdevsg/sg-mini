@@ -166,10 +166,6 @@ export function EconomicCalendarBrowser({
 }: EconomicCalendarBrowserProps) {
   const labels = getMessages(locale).economicCalendarBrowser;
   const browserRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  // Height of the list before switching filter, so the page doesn't collapse
-  // (and the browser doesn't clamp the scroll position) while the new range loads.
-  const [lockedContentHeight, setLockedContentHeight] = useState(0);
   const isMountedRef = useRef(true);
   const activeRangeRef = useRef<EconomicCalendarRangeKey>("today");
   const currentPageRef = useRef(1);
@@ -414,21 +410,12 @@ export function EconomicCalendarBrowser({
   const safeCurrentPage = Math.min(currentPage, totalPages);
   const paginationItems = getVisiblePaginationItems(safeCurrentPage, totalPages);
 
-  function scrollToBrowserTop() {
+  function scrollToPageTop() {
     if (typeof window === "undefined") {
       return;
     }
 
-    const browserTop = browserRef.current?.getBoundingClientRect().top;
-
-    if (typeof browserTop !== "number") {
-      return;
-    }
-
-    window.scrollTo({
-      top: Math.max(0, window.scrollY + browserTop - 96),
-      behavior: "smooth",
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   if (!isRangeRestored) {
@@ -446,7 +433,6 @@ export function EconomicCalendarBrowser({
               <button
                 type="button"
                 onClick={() => {
-                  setLockedContentHeight(contentRef.current?.offsetHeight ?? 0);
                   setActiveRange(rangeKey);
                   try {
                     window.sessionStorage.setItem(ECONOMIC_CALENDAR_ACTIVE_RANGE_KEY, rangeKey);
@@ -455,6 +441,7 @@ export function EconomicCalendarBrowser({
                   }
                   setSelectedEventId(null);
                   setCurrentPage(1);
+                  scrollToPageTop();
                 }}
                 className={`rounded-full border px-4 py-2 text-sm transition-colors ${
                   isActive
@@ -469,14 +456,6 @@ export function EconomicCalendarBrowser({
         })}
       </div>
 
-      <div
-        ref={contentRef}
-        className="space-y-6"
-        style={{
-          minHeight:
-            activeData.status === "success" ? undefined : lockedContentHeight,
-        }}
-      >
       {activeData.status === "idle" || activeData.status === "loading" ? (
         <EmptyStatePanel body={labels.loading} />
       ) : activeData.status !== "success" ? (
@@ -713,14 +692,14 @@ export function EconomicCalendarBrowser({
               onPrevious={() => {
                 setCurrentPage((pageValue) => Math.max(1, pageValue - 1));
                 setSelectedEventId(null);
-                scrollToBrowserTop();
+                scrollToPageTop();
               }}
               onNext={() => {
                 setCurrentPage((pageValue) =>
                   Math.min(totalPages, pageValue + 1),
                 );
                 setSelectedEventId(null);
-                scrollToBrowserTop();
+                scrollToPageTop();
               }}
               centerContent={
                 <div className="flex flex-wrap items-center justify-center gap-2">
@@ -739,7 +718,7 @@ export function EconomicCalendarBrowser({
                         onClick={() => {
                           setCurrentPage(item);
                           setSelectedEventId(null);
-                          scrollToBrowserTop();
+                          scrollToPageTop();
                         }}
                         aria-current={
                           item === safeCurrentPage ? "page" : undefined
@@ -768,7 +747,6 @@ export function EconomicCalendarBrowser({
           </ScrollReveal>
         </>
       )}
-      </div>
     </div>
   );
 }
