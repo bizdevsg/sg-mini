@@ -166,6 +166,10 @@ export function EconomicCalendarBrowser({
 }: EconomicCalendarBrowserProps) {
   const labels = getMessages(locale).economicCalendarBrowser;
   const browserRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  // Height of the list before switching filter, so the page doesn't collapse
+  // (and the browser doesn't clamp the scroll position) while the new range loads.
+  const [lockedContentHeight, setLockedContentHeight] = useState(0);
   const isMountedRef = useRef(true);
   const activeRangeRef = useRef<EconomicCalendarRangeKey>("today");
   const currentPageRef = useRef(1);
@@ -442,6 +446,7 @@ export function EconomicCalendarBrowser({
               <button
                 type="button"
                 onClick={() => {
+                  setLockedContentHeight(contentRef.current?.offsetHeight ?? 0);
                   setActiveRange(rangeKey);
                   try {
                     window.sessionStorage.setItem(ECONOMIC_CALENDAR_ACTIVE_RANGE_KEY, rangeKey);
@@ -464,6 +469,14 @@ export function EconomicCalendarBrowser({
         })}
       </div>
 
+      <div
+        ref={contentRef}
+        className="space-y-6"
+        style={{
+          minHeight:
+            activeData.status === "success" ? undefined : lockedContentHeight,
+        }}
+      >
       {activeData.status === "idle" || activeData.status === "loading" ? (
         <EmptyStatePanel body={labels.loading} />
       ) : activeData.status !== "success" ? (
@@ -755,6 +768,7 @@ export function EconomicCalendarBrowser({
           </ScrollReveal>
         </>
       )}
+      </div>
     </div>
   );
 }
