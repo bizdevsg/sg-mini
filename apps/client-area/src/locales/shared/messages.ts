@@ -423,6 +423,30 @@ export type AppMessages = {
         missingRealDescription: string;
         berandaBack: string;
       };
+      link: {
+        sectionTitle: string;
+        providerName: string;
+        cardDescription: string;
+        connect: string;
+        connecting: string;
+        disconnect: string;
+        disconnectConfirm: string;
+        disconnectError: string;
+        cancel: string;
+        connectedAs: string;
+        connectedSince: string;
+        requiredBadge: string;
+        requiredTitle: string;
+        requiredDescription: string;
+        privacyNote: string;
+        results: {
+          linked: string;
+          cancelled: string;
+          conflict: string;
+          invalid: string;
+          unavailable: string;
+        };
+      };
       navigation: {
         label: string;
         items: {

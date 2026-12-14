@@ -100,6 +100,30 @@ function phone(value: unknown): string {
   return `+62${digits.replace(/^0+/, "")}`;
 }
 
+const BIRTH_DATE_FORMAT = new Intl.DateTimeFormat("id-ID", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Jakarta",
+});
+
+/**
+ * SGB sends the birth date as a UTC timestamp ("2003-06-21T17:00:00.000000Z",
+ * i.e. midnight WIB). Format it in Asia/Jakarta so the day does not shift;
+ * anything that is not a parseable date passes through unchanged.
+ */
+function birthDate(value: unknown): string {
+  const raw = text(value);
+
+  if (raw === EMPTY) {
+    return raw;
+  }
+
+  const parsed = new Date(raw);
+
+  return Number.isNaN(parsed.getTime()) ? raw : BIRTH_DATE_FORMAT.format(parsed);
+}
+
 function hasValue(value: unknown) {
   return text(value) !== EMPTY;
 }
@@ -177,7 +201,7 @@ export function parseClientAreaCustomerProfile(
     details: {
       personal: {
         birthPlace: prose(row.place_of_birth),
-        birthDate: text(row.date_of_birth),
+        birthDate: birthDate(row.date_of_birth),
         identityNumber: hasValue(row.identity_number) ? MASKED : EMPTY,
         taxNumber: hasValue(row.npwp) ? MASKED : EMPTY,
         gender: labelled(row.sex, GENDER_LABELS),

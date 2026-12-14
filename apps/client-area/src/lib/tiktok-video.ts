@@ -2,7 +2,7 @@ import "server-only";
 
 import { cache } from "react";
 
-import { YOUTUBE_VIDEO_API_URL } from "@/lib/env";
+import { TIKTOK_VIDEO_API_URL } from "@/lib/env";
 import { getSgAdminApiHeaders } from "@/lib/sg-admin-api";
 import type { TikTokVideo } from "@/lib/tiktok-video.shared";
 
@@ -25,12 +25,12 @@ export type TikTokVideoResult = {
 
 const TIKTOK_VIDEO_TIMEOUT_MS = 8000;
 const TIKTOK_VIDEO_REVALIDATE_SECONDS = 300;
-const FALLBACK_YOUTUBE_VIDEO_ID = "kVTIF2Xtyag";
+const FALLBACK_TIKTOK_VIDEO_ID = "7700863615682858247";
 
 function getDirectVideoUrl(value: unknown): string | null {
   if (typeof value !== "string" || !value.trim()) return null;
   try {
-    const url = new URL(value.trim(), new URL(YOUTUBE_VIDEO_API_URL).origin + "/");
+    const url = new URL(value.trim(), new URL(TIKTOK_VIDEO_API_URL).origin + "/");
     return url.protocol === "https:" ? url.href : null;
   } catch {
     return null;
@@ -45,23 +45,22 @@ function buildTikTokVideo(
     id: options.id ?? 0,
     title: options.title ?? "",
     videoId,
-    videoUrl: `https://www.youtube.com/watch?v=${videoId}`,
-    embedUrl: `https://www.youtube.com/embed/${videoId}?rel=0&playsinline=1`,
+    videoUrl: `https://www.tiktok.com/@solid.prime/video/${videoId}`,
+    embedUrl: `https://www.tiktok.com/player/v1/${videoId}`,
     directVideoUrl: options.directVideoUrl ?? null,
   };
 }
 
 function getFallbackTikTokVideo(): TikTokVideoResult {
   return {
-    data: buildTikTokVideo(FALLBACK_YOUTUBE_VIDEO_ID),
+    data: buildTikTokVideo(FALLBACK_TIKTOK_VIDEO_ID),
     source: "fallback",
   };
 }
 
 function normalizeVideoId(value: unknown) {
   const normalizedValue = String(value ?? "").trim();
-  // ID video YouTube: 11 karakter [A-Za-z0-9_-].
-  return /^[A-Za-z0-9_-]{11}$/.test(normalizedValue) ? normalizedValue : "";
+  return /^\d+$/.test(normalizedValue) ? normalizedValue : "";
 }
 
 function normalizeId(value: unknown) {
@@ -106,7 +105,7 @@ export const getTikTokVideo = cache(
     );
 
     try {
-      const response = await fetch(YOUTUBE_VIDEO_API_URL, {
+      const response = await fetch(TIKTOK_VIDEO_API_URL, {
         headers: await getSgAdminApiHeaders(),
         next: { revalidate: TIKTOK_VIDEO_REVALIDATE_SECONDS },
         signal: controller.signal,

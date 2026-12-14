@@ -43,9 +43,9 @@ export function ClientAreaTikTokEmbed({
           />
         ) : (
           <iframe
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+            allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
             allowFullScreen
-            className="aspect-video w-full border-0"
+            className="aspect-[9/16] w-full border-0"
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
             src={video.embedUrl}

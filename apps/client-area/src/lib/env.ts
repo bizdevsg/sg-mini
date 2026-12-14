@@ -17,7 +17,7 @@ const DEFAULT_PRODUCT_API_URL = `${DEFAULT_SG_ADMIN_API_BASE_URL}/produk`;
 const DEFAULT_PRODUCT_PORTAL_BASE_URL = `${DEFAULT_SG_ADMIN_ORIGIN}/`;
 const DEFAULT_BANNER_API_URL = `${DEFAULT_SG_ADMIN_API_BASE_URL}/banner`;
 const DEFAULT_BANNER_DETAIL_API_URL = `${DEFAULT_SG_ADMIN_API_BASE_URL}/banner`;
-const DEFAULT_YOUTUBE_VIDEO_API_URL = `${DEFAULT_SG_ADMIN_API_BASE_URL}/video-youtube`;
+const DEFAULT_TIKTOK_VIDEO_API_URL = `${DEFAULT_SG_ADMIN_API_BASE_URL}/video-tiktok`;
 const DEFAULT_BANNER_IMAGE_BASE_URL = `${DEFAULT_SG_ADMIN_ORIGIN}/storage/uploads/banner`;
 const DEFAULT_PENGHARGAAN_API_URL = `${DEFAULT_SG_ADMIN_API_BASE_URL}/penghargaan`;
 const DEFAULT_PENGHARGAAN_IMAGE_BASE_URL = `${DEFAULT_SG_ADMIN_ORIGIN}/storage/uploads/penghargaan-images`;
@@ -93,6 +93,18 @@ export const TRADE_PILOT_API_KEY =
 /** Secret HMAC khusus userId TradePilot. Jangan dirotasi tanpa rencana migrasi. */
 export const TRADE_PILOT_USER_ID_SECRET =
   process.env.TRADE_PILOT_USER_ID_SECRET?.trim() ?? "";
+
+/**
+ * Linked account TradePilot.id (OAuth + PKCE). URL publik TradePilot.id untuk
+ * halaman consent `/connect/sgb` (tanpa `/api`) dan redirect_uri callback
+ * get-sgb yang didaftarkan PERSIS di allowlist TradePilot.id & SGB-TP.
+ * Server-only — client secret tidak pernah ada di get-sgb (dipegang SGB-TP).
+ */
+export const TRADEPILOT_ID_PUBLIC_URL = (
+  process.env.TRADEPILOT_ID_PUBLIC_URL?.trim() ?? ""
+).replace(/\/+$/, "");
+export const TRADEPILOT_ID_REDIRECT_URI =
+  process.env.TRADEPILOT_ID_REDIRECT_URI?.trim() ?? "";
 export type SgbFlavor = "dev" | "uat" | "prod";
 const DEFAULT_SGB_FLAVOR: SgbFlavor = "uat";
 
@@ -282,9 +294,9 @@ export const BANNER_DETAIL_API_URL = normalizeUrlEnv(
   DEFAULT_BANNER_DETAIL_API_URL,
 );
 
-export const YOUTUBE_VIDEO_API_URL = normalizeUrlEnv(
-  process.env.YOUTUBE_VIDEO_API_URL,
-  DEFAULT_YOUTUBE_VIDEO_API_URL,
+export const TIKTOK_VIDEO_API_URL = normalizeUrlEnv(
+  process.env.TIKTOK_VIDEO_API_URL,
+  DEFAULT_TIKTOK_VIDEO_API_URL,
 );
 
 export const BANNER_IMAGE_BASE_URL = normalizeUrlEnv(

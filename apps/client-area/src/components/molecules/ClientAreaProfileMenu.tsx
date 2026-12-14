@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Check, ChevronDown, LogOut, UserRound, WalletCards } from "lucide-react";
 
 import { useClientAreaAccountMode } from "@/components/providers/ClientAreaAccountModeProvider";
+import { useClientAreaProfilePhoto } from "@/components/providers/ClientAreaProfileProvider";
 import type { AccountMode } from "@/components/organisms/client-area.types";
 import type { ClientAreaSessionProfile } from "@/lib/client-area-auth";
 import { resolveClientAreaAccountId } from "@/lib/client-area-profile.shared";
@@ -27,6 +28,7 @@ export function ClientAreaProfileMenu({
   realModeLabel,
 }: ClientAreaProfileMenuProps) {
   const router = useRouter();
+  const photoUrl = useClientAreaProfilePhoto();
   const menuRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const { accountMode, setAccountMode } = useClientAreaAccountMode();
@@ -65,17 +67,21 @@ export function ClientAreaProfileMenu({
         onClick={() => setIsOpen((current) => !current)}
         className="flex min-w-0 items-center gap-1 rounded-xl border border-white/8 bg-white/[0.03] p-1 pr-1.5 transition hover:border-amber-500/30 hover:bg-white/[0.06] min-[380px]:gap-2 min-[380px]:p-1.5 min-[380px]:pr-2"
       >
-        {/* <Image
-          src={profile.avatarSrc}
-          alt={profile.displayName}
-          width={34}
-          height={34}
-          className="h-8 w-8 rounded-lg object-cover"
-        /> */}
-
-        <div className="h-8 w-8 bg-yellow-500/10 rounded-lg flex items-center justify-center">
-          <UserRound className="h-4 w-4 text-yellow-500" />
-        </div>
+        {photoUrl ? (
+          // Blob URL from the BFF photo route; next/image cannot optimise it.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={photoUrl}
+            alt={profile.displayName}
+            width={32}
+            height={32}
+            className="h-8 w-8 shrink-0 rounded-lg object-cover"
+          />
+        ) : (
+          <div className="h-8 w-8 bg-yellow-500/10 rounded-lg flex items-center justify-center">
+            <UserRound className="h-4 w-4 text-yellow-500" />
+          </div>
+        )}
 
         <div className="hidden min-w-0 text-left md:block">
           <p className="max-w-32 truncate text-xs font-semibold text-white">

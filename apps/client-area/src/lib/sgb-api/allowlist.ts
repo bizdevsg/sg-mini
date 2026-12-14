@@ -50,6 +50,12 @@ const ALLOWLIST: readonly AllowlistEntry[] = [
   {
     method: "POST",
     host: "sso",
+    pattern: /^\/sso\/webview-login\/exchange$/,
+    description: "Tukar kode WebView dari aplikasi mobile menjadi token web",
+  },
+  {
+    method: "POST",
+    host: "sso",
     pattern: /^\/sso\/logout\/v1$/,
     description: "Logout (SSO)",
   },

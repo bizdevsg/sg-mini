@@ -7,6 +7,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { ClientAreaSuperscriptDecimal } from "@/components/atoms/ClientAreaSuperscriptDecimal";
 import { ClientAreaDailyStatementSkeleton } from "@/components/molecules/ClientAreaDailyStatementSkeleton";
 import { useClientAreaAccountMode } from "@/components/providers/ClientAreaAccountModeProvider";
+import { useClientAreaCustomerProfile } from "@/components/providers/ClientAreaProfileProvider";
 import {
   resolveLocalizedHref,
 } from "@/components/organisms/client-area.shared";
@@ -210,6 +211,7 @@ export function ClientAreaDailyStatementPanel({
   const messages = clientArea.dailyStatementPage.status;
   const { accountMode } = useClientAreaAccountMode();
   const { state, retry } = useDailyStatement(accountMode);
+  const { state: customerProfile } = useClientAreaCustomerProfile();
   const [activeTab, setActiveTab] = useState<StatementTab>("account");
   const [isDownloading, setIsDownloading] = useState(false);
 
@@ -248,56 +250,23 @@ export function ClientAreaDailyStatementPanel({
     setIsDownloading(true);
 
     try {
-      const { jsPDF } = await import("jspdf");
-      const pdf = new jsPDF({ format: "a4", unit: "mm" });
-      const activeTabLabel =
-        tabs.find((tab) => tab.id === activeTab)?.label ?? copy.title;
-
-      pdf.setFillColor(18, 18, 18);
-      pdf.rect(0, 0, 210, 34, "F");
-      pdf.setTextColor(250, 204, 21);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(12);
-      pdf.text("PT SOLID GOLD BERJANGKA", 18, 14);
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFontSize(18);
-      pdf.text(activeTabLabel, 18, 25);
-
-      pdf.setTextColor(24, 24, 27);
-      pdf.setFontSize(10);
-      pdf.text(`${copy.labels.accountNumber}: ${report.accountId}`, 18, 48);
-      pdf.text(`${copy.labels.aeCode}: ${report.aeCode ?? EMPTY}`, 18, 56);
-      pdf.text(`${copy.labels.date}: ${report.statementDate ?? EMPTY}`, 18, 64);
-
-      let y = 82;
-      const rows: Array<[string, string]> =
-        activeTab === "account"
-          ? [...summaryRows, ...balanceRows].map(([label, value]) => [
-            copy.labels[label as keyof typeof copy.labels] as string,
-            value,
-          ])
-          : activeTab === "open"
-            ? report.positions.map((item) => [
-              `${item.productName} / ${item.side.toUpperCase()} ${formatLot(item.lot)}`,
-              `${formatStatementNumber(item.openPrice)} to ${formatStatementNumber(item.closingPrice)} / ${signedMoney(item.floating)
-              }`,
-            ])
-            : [];
-
-      for (const [label, value] of rows) {
-        pdf.setFont("helvetica", "normal");
-        pdf.setTextColor(82, 82, 91);
-        pdf.text(String(label), 18, y);
-        pdf.setFont("helvetica", "bold");
-        pdf.setTextColor(24, 24, 27);
-        pdf.text(String(value), 92, y);
-        y += 9;
-
-        if (y > 275) {
-          pdf.addPage();
-          y = 20;
-        }
-      }
+      const { createDailyStatementPdf } = await import(
+        "@/lib/daily-statement-pdf"
+      );
+      const personal =
+        customerProfile.status === "ready"
+          ? customerProfile.profile.details.personal
+          : null;
+      const pdf = await createDailyStatementPdf(report, {
+        name:
+          customerProfile.status === "ready"
+            ? customerProfile.profile.displayName
+            : null,
+        address:
+          personal && personal.homeAddress !== EMPTY
+            ? personal.homeAddress
+            : null,
+      });
 
       pdf.save(`daily-statement-${report.accountId}.pdf`);
     } finally {
@@ -465,7 +434,7 @@ export function ClientAreaDailyStatementPanel({
         ) : null}
       </div>
 
-      {/* <button
+      <button
         type="button"
         disabled={isDownloading || !report}
         onClick={downloadStatement}
@@ -476,7 +445,7 @@ export function ClientAreaDailyStatementPanel({
           className={isDownloading ? "animate-spin" : "text-lg"}
         />
         {isDownloading ? copy.preparingLabel : copy.downloadLabel}
-      </button> */}
+      </button>
     </section>
   );
 }

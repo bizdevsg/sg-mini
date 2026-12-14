@@ -11,6 +11,7 @@
 - Warna dan posisi sinyal Indikator Teknikal Trade Pilot diselaraskan: Sell berada di sisi merah, netral di tengah, dan Buy di sisi hijau, sehingga penanda indikator tidak bertentangan dengan labelnya.
 
 ### Added
+- **Linked account TradePilot.id** di Client Area (model "Discord Connections"): kartu **Akun Terhubung** di halaman Akun untuk menghubungkan/memutus akun TradePilot.id, dan layar **Hubungkan akun TradePilot.id** di Trade Pilot saat SGB-TP mewajibkan link. Alur OAuth + PKCE S256: `GET /api/client-area/trade-pilot/connect` membuat `state` + `code_verifier` (cookie httpOnly 10 menit) lalu mengarahkan ke `/connect/sgb` TradePilot.id; `GET /api/client-area/trade-pilot/connect/callback` memvalidasi `state` & sesi nasabah lalu meneruskan code ke SGB-TP (`POST /v1/trade-pilot/link`); `DELETE /api/client-area/trade-pilot/connect` memutus link. Hanya email tersamar yang dikirim ke TradePilot.id; client secret tetap di SGB-TP. Env baru: `TRADEPILOT_ID_PUBLIC_URL`, `TRADEPILOT_ID_REDIRECT_URI`.
 - Client Area Reguler dapat memutar file video dari field `file_url` API video TikTok sebagai alternatif embed; jika field belum tersedia, player memakai embed TikTok.
 - Berita, ebook, sinyal pasar, kalender ekonomi, dan harga WebSocket di Client Area Reguler menggunakan sumber data aslinya; layanan Trade Pilot tetap membutuhkan identitas akun yang valid.
 - Aplikasi `client-area-reguler` ditambahkan sebagai salinan Client Area dengan port tersendiri dan pilihan Mini/Micro serta Reguler pada form login.

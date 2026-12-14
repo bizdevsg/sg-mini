@@ -54,7 +54,7 @@ export const enClientArea: AppMessages["clientArea"] = {
     equityRatioLabel: "Equity Ratio",
   },
   homeTikTok: {
-    description: "Watch a featured latest video from Solid Prime.",
+    description: "Watch a featured latest video from Solid Gold Berjangka.",
     frameTitle: "Solid Prime TikTok video",
     fullscreenLabel: "Fullscreen",
     muteLabel: "Mute",
@@ -62,11 +62,11 @@ export const enClientArea: AppMessages["clientArea"] = {
     playLabel: "Play",
     seekLabel: "Video position",
     unmuteLabel: "Unmute",
-    openVideoLabel: "Open video on TikTok",
+    openVideoLabel: "Open video @solidgold_news",
     playerUnavailable:
       "This video cannot be played here. Try again or open it on TikTok.",
     retryPlayer: "Try again",
-    title: "TikTok Video",
+    title: "Education Video",
   },
   marketTransactions: {
     title: "Market & Transactions",

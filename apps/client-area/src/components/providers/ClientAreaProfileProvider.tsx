@@ -23,6 +23,8 @@ type ClientAreaProfileContextValue = {
   profile: ClientAreaSessionProfile;
   customerProfileState: CustomerProfileState;
   retryCustomerProfile: () => void;
+  /** Object URL of the customer's profile photo, or null when there is none. */
+  photoUrl: string | null;
 };
 
 const ClientAreaProfileContext =
@@ -46,6 +48,7 @@ export function ClientAreaProfileProvider({
     useState<ClientAreaSessionProfile>(initialProfile);
   const [customerProfileState, setCustomerProfileState] =
     useState<CustomerProfileState>({ status: "loading" });
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -104,9 +107,58 @@ export function ClientAreaProfileProvider({
     [],
   );
 
+  const isProfileReady = customerProfileState.status === "ready";
+
+  // The photo is optional: any failure (404 = no photo, network, etc.) simply
+  // leaves photoUrl null so the placeholder icon stays. Fetched through the
+  // shared request queue so SGB token rotation is never raced.
+  useEffect(() => {
+    if (!isProfileReady) {
+      return;
+    }
+
+    const controller = new AbortController();
+    let objectUrl: string | null = null;
+
+    async function loadPhoto() {
+      try {
+        const response = await clientAreaFetch("/api/client-area/profile/photo", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          return;
+        }
+
+        const blob = await response.blob();
+
+        if (controller.signal.aborted || !blob.type.startsWith("image/")) {
+          return;
+        }
+
+        objectUrl = URL.createObjectURL(blob);
+        setPhotoUrl(objectUrl);
+      } catch {
+        // Keep the placeholder.
+      }
+    }
+
+    void loadPhoto();
+
+    return () => {
+      controller.abort();
+
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+        setPhotoUrl(null);
+      }
+    };
+  }, [isProfileReady, attempt]);
+
   return (
     <ClientAreaProfileContext.Provider
-      value={{ profile, customerProfileState, retryCustomerProfile }}
+      value={{ profile, customerProfileState, retryCustomerProfile, photoUrl }}
     >
       {children}
     </ClientAreaProfileContext.Provider>
@@ -123,6 +175,18 @@ export function useClientAreaProfile() {
   }
 
   return context.profile;
+}
+
+export function useClientAreaProfilePhoto(): string | null {
+  const context = useContext(ClientAreaProfileContext);
+
+  if (context === null) {
+    throw new Error(
+      "useClientAreaProfilePhoto must be used within ClientAreaProfileProvider",
+    );
+  }
+
+  return context.photoUrl;
 }
 
 export function useClientAreaCustomerProfile() {
