@@ -1,1 +1,1 @@
-export const CLIENT_AREA_REFERRAL_ENABLED = true;
+export const CLIENT_AREA_REFERRAL_ENABLED = false;
