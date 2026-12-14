@@ -1,4 +1,7 @@
-import { protectSameOriginBrowserApiRoute, withApiProtectionHeaders } from "@/lib/api-protection";
+import {
+  protectSameOriginBrowserApiRoute,
+  withApiProtectionHeaders,
+} from "@/lib/api-protection";
 import { getActiveSgbSession } from "@/lib/client-area-auth";
 import { SGB_FLAVOR } from "@/lib/env";
 import { resolveSgbAccountStreamUrl, toSgbApiMode } from "@/lib/sgb-api/hosts";
@@ -13,7 +16,8 @@ export async function GET(request: Request) {
   if (blocked) return blocked;
 
   const mode = new URL(request.url).searchParams.get("mode");
-  if (mode !== "real" && mode !== "demo") return new Response(null, { status: 400 });
+  if (mode !== "real" && mode !== "demo")
+    return new Response(null, { status: 400 });
   const session = await getActiveSgbSession();
   if (!session) return new Response(null, { status: 401 });
 
@@ -22,11 +26,21 @@ export async function GET(request: Request) {
 
   let url: URL;
   try {
-    const base = new URL(resolveSgbAccountStreamUrl(SGB_FLAVOR, toSgbApiMode(mode)));
-    if (base.protocol !== "wss:" || base.username || base.password || base.search || base.hash) {
+    const base = new URL(
+      resolveSgbAccountStreamUrl(SGB_FLAVOR, toSgbApiMode(mode)),
+    );
+    if (
+      base.protocol !== "wss:" ||
+      base.username ||
+      base.password ||
+      base.search ||
+      base.hash
+    ) {
       return new Response(null, { status: 503 });
     }
-    if (!/^\/admin-socket\/connect-admin-price(?:\/v2)?\/?$/.test(base.pathname)) {
+    if (
+      !/^\/admin-socket\/connect-admin-price(?:\/v2)?\/?$/.test(base.pathname)
+    ) {
       return new Response(null, { status: 503 });
     }
     url = base;
@@ -50,19 +64,36 @@ export async function GET(request: Request) {
         if (watchdog) clearTimeout(watchdog);
         request.signal.removeEventListener("abort", finish);
         if (socket && socket.readyState < WebSocket.CLOSING) socket.close();
-        try { controller.close(); } catch { /* Stream already cancelled. */ }
+        try {
+          controller.close();
+        } catch {
+          /* Stream already cancelled. */
+        }
       };
       cleanup = finish;
       const send = (event: string, data: unknown) => {
-        if (!closed) controller.enqueue(encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
+        if (!closed)
+          controller.enqueue(
+            encoder.encode(
+              `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`,
+            ),
+          );
       };
       const armWatchdog = () => {
         if (watchdog) clearTimeout(watchdog);
         watchdog = setTimeout(finish, 20000);
       };
-      try { socket = new WebSocket(url.toString()); } catch { finish(); return; }
+      try {
+        socket = new WebSocket(url.toString());
+      } catch {
+        finish();
+        return;
+      }
       request.signal.addEventListener("abort", finish, { once: true });
-      if (request.signal.aborted) { finish(); return; }
+      if (request.signal.aborted) {
+        finish();
+        return;
+      }
       armWatchdog();
       socket.onopen = () => {
         socket.send("2");
@@ -73,7 +104,10 @@ export async function GET(request: Request) {
       socket.onmessage = (event) => {
         armWatchdog();
         if (typeof event.data !== "string") return;
-        if (event.data === "3") { send("alive", {}); return; }
+        if (event.data === "3") {
+          send("alive", {});
+          return;
+        }
         try {
           const payload: unknown = JSON.parse(event.data);
           if (!payload || typeof payload !== "object") return;
@@ -85,11 +119,18 @@ export async function GET(request: Request) {
             return;
           }
           const prices = parseSaiPrices(payload);
-          if (prices) { send("prices", prices); return; }
+          if (prices) {
+            send("prices", prices);
+            return;
+          }
           const account = parseAccountSummary({ data: payload });
-          if (account && account.accountId === expectedAccount) send("account", account);
-          else if (account) console.warn("[sai-stream] account does not match selected mode");
-        } catch { /* Ignore malformed upstream messages. */ }
+          if (account && account.accountId === expectedAccount)
+            send("account", account);
+          else if (account)
+            console.warn("[sai-stream] account does not match selected mode");
+        } catch {
+          /* Ignore malformed upstream messages. */
+        }
       };
       socket.onerror = () => {
         console.warn("[sai-stream] upstream connection failed");
@@ -97,13 +138,17 @@ export async function GET(request: Request) {
       };
       socket.onclose = finish;
     },
-    cancel() { cleanup(); },
-  });
-  return withApiProtectionHeaders(new Response(stream, {
-    headers: {
-      "Content-Type": "text/event-stream; charset=utf-8",
-      "Cache-Control": "private, no-store, no-transform",
-      "X-Accel-Buffering": "no",
+    cancel() {
+      cleanup();
     },
-  }));
+  });
+  return withApiProtectionHeaders(
+    new Response(stream, {
+      headers: {
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "private, no-store, no-transform",
+        "X-Accel-Buffering": "no",
+      },
+    }),
+  );
 }

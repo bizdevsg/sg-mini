@@ -55,15 +55,15 @@ export const enClientArea: AppMessages["clientArea"] = {
   },
   homeTikTok: {
     description: "Watch a featured latest video from Solid Prime.",
-    frameTitle: "Solid Prime YouTube video",
+    frameTitle: "Solid Prime TikTok video",
     fullscreenLabel: "Fullscreen",
     muteLabel: "Mute",
     pauseLabel: "Pause",
     playLabel: "Play",
     seekLabel: "Video position",
     unmuteLabel: "Unmute",
-    openVideoLabel: "Open video on YouTube",
-    title: "YouTube Video",
+    openVideoLabel: "Open video @solidgold_news",
+    title: "Education Video",
   },
   marketTransactions: {
     title: "Market & Transactions",
@@ -294,6 +294,33 @@ export const enClientArea: AppMessages["clientArea"] = {
       missingRealDescription:
         "Select your Demo account to keep using Trade Pilot, or open a Real account first.",
       berandaBack: "Back to Home",
+    },
+    link: {
+      sectionTitle: "Connected Accounts",
+      providerName: "TradePilot.id",
+      cardDescription:
+        "Connect your TradePilot.id account to use Trade Pilot in the client area.",
+      connect: "Connect",
+      connecting: "Redirecting...",
+      disconnect: "Disconnect",
+      disconnectConfirm: "Confirm disconnect",
+      disconnectError: "Could not disconnect. Please try again shortly.",
+      cancel: "Cancel",
+      connectedAs: "Connected as {account}",
+      connectedSince: "Since {date}",
+      requiredBadge: "Required",
+      requiredTitle: "Connect your TradePilot.id account",
+      requiredDescription:
+        "To use Trade Pilot, connect your TradePilot.id account first. No account yet? You can sign up on the next page.",
+      privacyNote:
+        "We only share a masked identity (e.g. j***@gmail.com) with TradePilot.id. Your email and account numbers are never sent.",
+      results: {
+        linked: "Your TradePilot.id account is now connected.",
+        cancelled: "Connection cancelled.",
+        conflict: "This TradePilot.id account is already connected to another customer.",
+        invalid: "The connection request expired or is invalid. Please try again.",
+        unavailable: "TradePilot.id cannot be reached right now. Please try again shortly.",
+      },
     },
     navigation: {
       label: "Trade Pilot navigation",
@@ -1214,7 +1241,7 @@ export const enClientArea: AppMessages["clientArea"] = {
     copyLabel: "Copy code",
     copyLinkLabel: "Copy link",
     copiedLabel: "Copied",
-    stepsTitle: "How Referral Code Works",
+    stepsTitle: "How the SG Solid Referral Program Works",
     steps: [
       "Get your referral link or code from your SG Solid account.",
       "Share it with potential users.",

@@ -80,7 +80,7 @@ export class TradePilotApiError extends Error {
 type CallOptions = {
   body?: unknown;
   idempotencyKey?: string;
-  method?: "GET" | "POST" | "PUT";
+  method?: "GET" | "POST" | "PUT" | "DELETE";
   query?: Record<string, string | number | undefined>;
   timeoutMs?: number;
 };
@@ -799,4 +799,54 @@ export async function getLiveTradePilotInstruments(
     await tradePilotFetch(context, path),
     path,
   );
+}
+
+// ---------------------------------------------------------------------------
+// Linked account TradePilot.id
+// ---------------------------------------------------------------------------
+
+const linkStatusSchema = z.object({
+  status: z.enum(["linked", "unlinked"]),
+  required: z.boolean(),
+  account: z
+    .object({
+      emailMasked: z.string().nullable().catch(null),
+      displayName: z.string().nullable().catch(null),
+    })
+    .nullable(),
+  linkedAt: z.string().nullable(),
+});
+
+export type TradePilotLinkStatus = z.infer<typeof linkStatusSchema>;
+
+/** `GET /link` — status penautan akun TradePilot.id (tidak pernah digerbang). */
+export async function getLiveTradePilotLink(
+  context: TradePilotRequestContext,
+): Promise<TradePilotLinkStatus> {
+  const path = "/link";
+  return parse(linkStatusSchema, await tradePilotFetch(context, path, { timeoutMs: 5_000 }), path);
+}
+
+/**
+ * `POST /link` — SGB-TP menukar authorization code (PKCE) ke TradePilot.id
+ * dan menyimpan penautan. `displayLabel` = email nasabah yang SUDAH disamarkan.
+ */
+export async function linkLiveTradePilotAccount(
+  context: TradePilotRequestContext,
+  input: { code: string; codeVerifier: string; redirectUri: string; displayLabel: string | null },
+): Promise<TradePilotLinkStatus & { alreadyLinked: boolean }> {
+  const path = "/link";
+  return parse(
+    linkStatusSchema.extend({ alreadyLinked: z.boolean() }),
+    await tradePilotFetch(context, path, { body: input, method: "POST", timeoutMs: 20_000 }),
+    path,
+  );
+}
+
+/** `DELETE /link` — putuskan penautan (idempoten). */
+export async function unlinkLiveTradePilotAccount(
+  context: TradePilotRequestContext,
+): Promise<TradePilotLinkStatus> {
+  const path = "/link";
+  return parse(linkStatusSchema, await tradePilotFetch(context, path, { method: "DELETE", timeoutMs: 15_000 }), path);
 }

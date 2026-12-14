@@ -53,7 +53,7 @@ export const idClientArea: AppMessages["clientArea"] = {
     equityRatioLabel: "Equity Ratio",
   },
   homeTikTok: {
-    description: "Tonton video terbaru pilihan dari Solid Prime.",
+    description: "Tonton video terbaru pilihan dari Solid Gold Berjangka.",
     frameTitle: "Video TikTok Solid Prime",
     fullscreenLabel: "Layar penuh",
     muteLabel: "Matikan suara",
@@ -61,7 +61,7 @@ export const idClientArea: AppMessages["clientArea"] = {
     playLabel: "Putar",
     seekLabel: "Posisi video",
     unmuteLabel: "Nyalakan suara",
-    openVideoLabel: "Buka video di TikTok",
+    openVideoLabel: "Buka @solidgold_news",
     playerUnavailable:
       "Video tidak dapat diputar di sini. Coba lagi atau buka langsung di TikTok.",
     retryPlayer: "Coba lagi",
@@ -242,11 +242,6 @@ export const idClientArea: AppMessages["clientArea"] = {
         id: "home",
         label: "Dashboard",
         href: "#overview",
-      },
-      {
-        id: "market",
-        label: "Pasar & Transaksi",
-        href: "#market",
       },
       {
         id: "trade-pilot",

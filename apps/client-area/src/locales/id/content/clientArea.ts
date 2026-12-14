@@ -54,7 +54,7 @@ export const idClientArea: AppMessages["clientArea"] = {
   },
   homeTikTok: {
     description: "Tonton video terbaru pilihan dari Solid Gold Berjangka.",
-    frameTitle: "Video YouTube Solid Prime",
+    frameTitle: "Video TikTok Solid Prime",
     fullscreenLabel: "Layar penuh",
     muteLabel: "Matikan suara",
     pauseLabel: "Jeda",
@@ -286,6 +286,35 @@ export const idClientArea: AppMessages["clientArea"] = {
       missingRealDescription:
         "Pilih akun Demo untuk tetap menggunakan Trade Pilot, atau buka akun Real terlebih dahulu.",
       berandaBack: "Kembali ke Beranda",
+    },
+    link: {
+      sectionTitle: "Akun Terhubung",
+      providerName: "TradePilot.id",
+      cardDescription:
+        "Hubungkan akun TradePilot.id Anda untuk memakai Trade Pilot di client area.",
+      connect: "Hubungkan",
+      connecting: "Mengarahkan...",
+      disconnect: "Putuskan",
+      disconnectConfirm: "Yakin putuskan",
+      disconnectError: "Gagal memutus koneksi. Coba lagi sebentar lagi.",
+      cancel: "Batal",
+      connectedAs: "Terhubung sebagai {account}",
+      connectedSince: "Sejak {date}",
+      requiredBadge: "Wajib",
+      requiredTitle: "Hubungkan akun TradePilot.id",
+      requiredDescription:
+        "Untuk memakai Trade Pilot, hubungkan dulu akun TradePilot.id Anda. Belum punya akun? Anda bisa mendaftar di halaman berikutnya.",
+      privacyNote:
+        "Kami hanya membagikan identitas tersamar (mis. j***@gmail.com) ke TradePilot.id. Email dan nomor akun Anda tidak dikirim.",
+      results: {
+        linked: "Akun TradePilot.id berhasil terhubung.",
+        cancelled: "Penautan dibatalkan.",
+        conflict: "Akun TradePilot.id ini sudah terhubung ke nasabah lain.",
+        invalid:
+          "Proses penautan kedaluwarsa atau tidak valid. Silakan ulangi.",
+        unavailable:
+          "TradePilot.id sedang tidak dapat dihubungi. Coba lagi sebentar lagi.",
+      },
     },
     navigation: {
       label: "Navigasi Trade Pilot",
@@ -1201,15 +1230,15 @@ export const idClientArea: AppMessages["clientArea"] = {
     copyLabel: "Salin kode",
     copyLinkLabel: "Salin link",
     copiedLabel: "Tersalin",
-    stepsTitle: "Cara Kerja Referral Code",
+    stepsTitle: "Cara Kerja Program Referral SG Solid",
     steps: [
-      "Dapatkan link atau kode referal dari akun SG Solid Anda.",
+      "Dapatkan link atau kode referral dari akun SG Solid Anda.",
       "Bagikan kepada calon pengguna.",
       "Pengguna mendaftar akun trading melalui referral Anda.",
       "Anda memperoleh komisi dari aktivitas trading sesuai ketentuan yang berlaku.",
     ],
     closing:
-      "Segera bergabung dan mulai bagikan link Anda untuk mendapatkan keuntungan. Daftarkan diri Anda sekarang dan maksimalkan peluang melalui Referral Code.",
+      "Segera bergabung dengan Program Referral dan mulai bagikan link Anda untuk mendapatkan keuntungan. Daftarkan diri Anda sekarang dan maksimalkan peluang melalui Program Referral SG Solid.",
   },
   withdrawalHistoryPage: {
     title: "Riwayat Withdrawal",

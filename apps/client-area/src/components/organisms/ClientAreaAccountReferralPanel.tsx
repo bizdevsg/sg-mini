@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
@@ -51,17 +52,16 @@ export function ClientAreaAccountReferralPanel({
         <span>{clientArea.accountPage.backLabel}</span>
       </Link>
 
-      <header className="border-b border-white/10 pb-7">
-        <p className="text-xs font-bold uppercase tracking-[0.24em] text-yellow-400">
-          {referralPage.hero.eyebrow}
-        </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-white">
-          {referralPage.hero.title}
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-400 sm:text-base">
-          {referralPage.hero.description}
-        </p>
-      </header>
+      <div className="overflow-hidden rounded-3xl border border-white/10">
+        <Image
+          src="/assets/referral-banner.webp"
+          alt={referralPage.hero.title.replace("\n", " ")}
+          width={1712}
+          height={640}
+          priority
+          className="h-auto w-full"
+        />
+      </div>
 
       <section
         aria-labelledby="referral-access-title"
@@ -126,38 +126,43 @@ export function ClientAreaAccountReferralPanel({
         </div>
       </section>
 
-      <section aria-labelledby="referral-steps-title">
+      <section
+        aria-labelledby="referral-steps-title"
+        className="rounded-[2rem] bg-zinc-900 px-6 py-8 sm:px-10"
+      >
         <h2
           id="referral-steps-title"
-          className="text-xl font-bold text-white sm:text-2xl"
+          className="text-center text-xl font-bold text-white sm:text-2xl"
         >
           {referralPage.stepsTitle}
         </h2>
-        <div className="mt-5 border-l border-white/15">
+        <ol className="mx-auto mt-8 max-w-4xl">
           {referralPage.steps.map((step, index) => (
-            <div key={step} className="relative pb-6 pl-8 last:pb-0">
-              <span className="absolute -left-3 top-0 grid h-6 w-6 place-items-center rounded-full border border-yellow-500/40 bg-zinc-950 text-[11px] font-bold text-yellow-400">
+            <li
+              key={step}
+              className="flex items-start gap-4 border-b border-dashed border-yellow-500/60 py-5 last:border-b-0 sm:items-center"
+            >
+              <span className="w-6 shrink-0 text-2xl font-bold text-yellow-400">
                 {index + 1}
               </span>
-              <p className="text-sm leading-6 text-zinc-300 sm:text-base">
+              <p className="text-sm leading-6 text-zinc-100 sm:text-lg">
                 {step}
               </p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
-      <footer className="flex flex-col gap-5 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-2xl text-sm leading-7 text-zinc-400">
+      <footer className="flex flex-col items-center gap-8 pt-2 text-center">
+        <p className="max-w-4xl text-base leading-8 text-white sm:text-xl">
           {referralPage.closing}
         </p>
         <Link
           href={referralUrl}
           prefetch={false}
-          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-yellow-400 px-6 text-sm font-bold text-zinc-950 transition hover:bg-yellow-300"
+          className="inline-flex min-h-14 w-full max-w-sm items-center justify-center rounded-full bg-gradient-to-b from-yellow-400 to-orange-400 px-8 text-lg font-bold text-zinc-950 transition hover:brightness-110"
         >
           {referralPage.hero.cta}
-          <FontAwesomeIcon icon={["fas", "arrow-up-right-from-square"]} />
         </Link>
       </footer>
     </div>
