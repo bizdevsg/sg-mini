@@ -231,7 +231,18 @@ function useSaiAccountSummary(mode: AccountMode, enabled: boolean) {
 
   const state = useMemo<AccountSummaryState>(() => {
     if (!account) {
-      return { status: status === "connecting" ? "loading" : "error" };
+      // The stream has no account (still connecting, or the upstream socket is
+      // down): fall back to SGB's own HTTP snapshot, which is already polled for
+      // the positions, so the card is never empty while that endpoint works.
+      if (positionsState.status === "ready") {
+        return positionsState;
+      }
+
+      if (status === "connecting" || positionsState.status === "loading") {
+        return { status: "loading" };
+      }
+
+      return positionsState;
     }
 
     // Wait for the first positions request so the Transaksi list does not
