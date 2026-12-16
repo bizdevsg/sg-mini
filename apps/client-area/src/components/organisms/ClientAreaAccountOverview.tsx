@@ -1,17 +1,25 @@
 "use client";
 
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Check, ChevronDown } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpFromLine,
+  Check,
+  ChevronDown,
+  ChevronRight,
+  CircleDollarSign,
+  Eye,
+  EyeOff,
+  X,
+} from "lucide-react";
+import Link from "next/link";
 import { useId, useState } from "react";
 
 import { ClientAreaAccountValueCard } from "@/components/atoms/ClientAreaAccountValueCard";
 import { AppDownloadModalTriggerButton } from "@/components/molecules/AppDownloadModalTriggerButton";
 import { ClientAreaAccountMetricRow } from "@/components/molecules/ClientAreaAccountMetricRow";
 import { useClientAreaProfile } from "@/components/providers/ClientAreaProfileProvider";
-import {
-  formatSignedUsd,
-  formatUsd,
-} from "@/components/organisms/client-area.shared";
+import { resolveLocalizedHref } from "@/components/organisms/client-area.shared";
 import type {
   AccountMode,
   AccountSnapshot,
@@ -19,7 +27,6 @@ import type {
 } from "@/components/organisms/client-area.types";
 import type { AccountSummaryState } from "@/hooks/useAccountSummary";
 import { getMessages, type AppLocale } from "@/locales";
-import type { AccountSummaryCard } from "@/types/account-summary";
 
 type ClientAreaAccountOverviewProps = {
   accountMode: AccountMode;
@@ -33,62 +40,65 @@ type ClientAreaAccountOverviewProps = {
   summaryState: AccountSummaryState;
 };
 
-const EMPTY_VALUE = "Belum tersedia";
-
 const ACCOUNT_METRICS: Array<{
   key:
-  | "marginRequired"
-  | "callMarginPlace"
-  | "autoLiquidation"
-  | "effectiveMargin"
-  | "equityRatio";
+    | "marginRequired"
+    | "callMarginPlace"
+    | "autoLiquidation"
+    | "effectiveMargin"
+    | "equityRatio";
   labelKey:
-  | "marginRequiredLabel"
-  | "callMarginPlaceLabel"
-  | "autoLiquidationLabel"
-  | "effectiveMarginLabel"
-  | "equityRatioLabel";
+    | "marginRequiredLabel"
+    | "callMarginPlaceLabel"
+    | "autoLiquidationLabel"
+    | "effectiveMarginLabel"
+    | "equityRatioLabel";
 }> = [
-    {
-      key: "marginRequired",
-      labelKey: "marginRequiredLabel",
-    },
-    {
-      key: "callMarginPlace",
-      labelKey: "callMarginPlaceLabel",
-    },
-    {
-      key: "autoLiquidation",
-      labelKey: "autoLiquidationLabel",
-    },
-    {
-      key: "effectiveMargin",
-      labelKey: "effectiveMarginLabel",
-    },
-    {
-      key: "equityRatio",
-      labelKey: "equityRatioLabel",
-    },
-  ];
+  {
+    key: "marginRequired",
+    labelKey: "marginRequiredLabel",
+  },
+  {
+    key: "effectiveMargin",
+    labelKey: "effectiveMarginLabel",
+  },
+  {
+    key: "callMarginPlace",
+    labelKey: "callMarginPlaceLabel",
+  },
+  {
+    key: "equityRatio",
+    labelKey: "equityRatioLabel",
+  },
+  {
+    key: "autoLiquidation",
+    labelKey: "autoLiquidationLabel",
+  },
+];
 
-function resolveMetricValue(
-  summary: AccountSummaryCard | null,
-  metricKey: (typeof ACCOUNT_METRICS)[number]["key"],
-) {
-  const value = summary?.[metricKey];
+function MoneyValue({
+  value,
+  signed = false,
+}: {
+  value: number;
+  signed?: boolean;
+}) {
+  const formatted = Math.abs(value).toLocaleString("en-US", {
+    minimumFractionDigits: 4,
+    maximumFractionDigits: 4,
+  });
+  const main = formatted.slice(0, -2);
+  const fraction = formatted.slice(-2);
+  const sign = signed ? (value >= 0 ? "+" : "-") : "";
 
-  if (value === null || value === undefined) {
-    return EMPTY_VALUE;
-  }
-
-  if (metricKey === "equityRatio") {
-    return `${value.toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })}%`;
-  }
-
-  return formatUsd(value);
+  return (
+    <>
+      {sign}$ {main}
+      <sup className="ml-0.5 align-super text-[0.55em] font-bold">
+        {fraction}
+      </sup>
+    </>
+  );
 }
 
 function AccountValueSkeleton({
@@ -99,7 +109,7 @@ function AccountValueSkeleton({
   return (
     <span
       aria-hidden="true"
-      className={`mx-auto block animate-pulse rounded-full bg-black/15 motion-reduce:animate-none ${className}`}
+      className={`block max-w-full animate-pulse rounded-full bg-white/15 motion-reduce:animate-none ${className}`}
     />
   );
 }
@@ -117,7 +127,8 @@ export function ClientAreaAccountOverview({
 }: ClientAreaAccountOverviewProps) {
   const profile = useClientAreaProfile();
   const accountMetricsId = useId();
-  const [areAccountMetricsOpen, setAreAccountMetricsOpen] = useState(false);
+  const [areAccountMetricsOpen, setAreAccountMetricsOpen] = useState(true);
+  const [isBalanceHidden, setIsBalanceHidden] = useState(false);
   const summary = summaryState.status === "ready" ? summaryState.account : null;
   const isLoading = summaryState.status === "loading";
   const messages = getMessages(locale).clientArea.accountOverview;
@@ -154,261 +165,308 @@ export function ClientAreaAccountOverview({
           {messages.loading}
         </span>
       ) : null}
-      <div
-        className="relative h-fit overflow-hidden rounded-3xl border border-yellow-400/30 bg-cover bg-center bg-no-repeat p-5 text-black shadow-2xl"
-        style={{ backgroundImage: "url('/assets/bg-profile.webp')" }}
-      >
-        <div className="relative mb-4 flex items-center justify-between gap-4">
-          <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <div className="relative">
-              <button
-                type="button"
-                aria-expanded={isAccountMenuOpen}
-                aria-haspopup="menu"
-                onClick={onToggleAccountMode}
-                className={`flex min-w-44 items-center gap-2 rounded-xl border bg-zinc-950/50 px-2 py-2 text-left text-white shadow-lg transition-colors ${accountMode === "demo"
-                  ? "border-red-500/70 hover:border-red-400"
-                  : "border-yellow-400/70 hover:border-yellow-300"
-                  }`}
-              >
-                <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-black ${accountMode === "demo"
-                    ? "bg-green-500/50 text-green-100"
-                    : "bg-yellow-400/50 text-yellow-100"
-                    }`}
-                >
-                  {accountMode === "demo" ? "D" : "R"}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[10px] font-bold uppercase tracking-wider text-zinc-300">
-                    {currentAccount.typeLabel}
-                  </span>
-                  <span className="block truncate text-xs font-semibold text-white">
-                    {activeAccountId ?? messages.unavailableAccount}
-                  </span>
-                </span>
-                <ChevronDown
-                  className={`h-4 w-4 shrink-0 text-zinc-300 transition-transform duration-300 motion-reduce:transition-none ${isAccountMenuOpen ? "rotate-180" : "rotate-0"}`}
-                />
-              </button>
-
-              <div
-                aria-hidden={!isAccountMenuOpen}
-                inert={!isAccountMenuOpen}
-                role="menu"
-                className={`absolute left-0 top-[calc(100%+0.5rem)] z-20 w-64 max-w-[calc(100vw-4rem)] origin-top-left rounded-2xl border border-white/10 bg-zinc-950 p-2 text-white shadow-2xl transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none ${isAccountMenuOpen
-                  ? "visible pointer-events-auto translate-y-0 scale-100 opacity-100"
-                  : "invisible pointer-events-none -translate-y-2 scale-95 opacity-0"
-                  }`}
-              >
-                <p className="px-2 pb-2 pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-500">
-                  {messages.availableAccounts}
-                </p>
-                <div className="space-y-1">
-                  {accountOptions.map((option) => {
-                    const isActive = accountMode === option.mode;
-                    const isAvailable = Boolean(option.accountId);
-
-                    return (
-                      <button
-                        key={option.mode}
-                        type="button"
-                        role="menuitemradio"
-                        aria-checked={isActive}
-                        disabled={!isAvailable}
-                        onClick={() => onSelectAccountMode(option.mode)}
-                        className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition ${isActive
-                          ? "border-yellow-400/50 bg-yellow-400/10"
-                          : "border-transparent hover:border-white/10 hover:bg-white/5"
-                          } disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-transparent disabled:hover:bg-transparent`}
-                      >
-                        <span
-                          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-black ${option.mode === "demo"
-                            ? "bg-green-500/50 text-green-100"
-                            : "bg-yellow-400/15 text-yellow-100"
-                            }`}
-                        >
-                          {option.mode === "demo" ? "D" : "R"}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-xs font-bold text-white">
-                            {option.label}
-                          </span>
-                          <span className="block truncate text-[11px] text-zinc-400">
-                            {option.accountId ?? messages.unavailableAccount}
-                          </span>
-                        </span>
-                        {isActive ? (
-                          <Check className="h-4 w-4 shrink-0 text-yellow-400" />
-                        ) : null}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-black/20 bg-zinc-900 shadow sm:h-13 sm:w-13">
-            <FontAwesomeIcon
-              icon={["fas", "user"]}
-              className="text-yellow-400"
-            />
-          </div>
-        </div>
-
-        <div className="relative grid gap-2 sm:gap-2.5">
-          {hasNoRealAccount ? null : (
-            <>
-              <ClientAreaAccountValueCard
-                label={messages.balanceLabel}
-                surfaceClassName="bg-orange-500/70"
-                value={
-                  isLoading ? (
-                    <AccountValueSkeleton />
-                  ) : summary?.balance == null ? (
-                    EMPTY_VALUE
-                  ) : (
-                    formatUsd(summary.balance)
-                  )
-                }
-                valueClassName="text-neutral-950"
-              />
-              <ClientAreaAccountValueCard
-                label={messages.floatingPlLabel}
-                surfaceClassName="bg-white/50"
-                value={
-                  isLoading ? (
-                    <AccountValueSkeleton className="h-6 w-28" />
-                  ) : floatingPl === null ? (
-                    EMPTY_VALUE
-                  ) : (
-                    formatSignedUsd(floatingPl)
-                  )
-                }
-                valueClassName={
-                  floatingPl === null || isLoading
-                    ? "text-neutral-950"
-                    : floatingPl >= 0
-                      ? "text-emerald-600"
-                      : "text-red-600"
-                }
-              />
-              <ClientAreaAccountValueCard
-                label={messages.equityLabel}
-                surfaceClassName="bg-orange-500/70"
-                value={
-                  isLoading ? (
-                    <AccountValueSkeleton className="h-6 w-36" />
-                  ) : summary?.equity == null ? (
-                    EMPTY_VALUE
-                  ) : (
-                    formatUsd(summary.equity)
-                  )
-                }
-                valueClassName="text-neutral-950"
-              />
-            </>
-          )}
-          {summaryState.status === "error" ? (
-            <p className="flex items-center justify-between gap-3 rounded-xl bg-white/60 px-3 py-2 text-xs font-semibold text-red-700">
-              <span>{messages.error}</span>
-              <button
-                type="button"
-                onClick={onRetry}
-                className="cursor-pointer rounded-full bg-black px-3 py-1 text-[11px] font-bold text-yellow-400 transition hover:bg-zinc-800"
-              >
-                {messages.retry}
-              </button>
-            </p>
-          ) : null}
-          {hasNoRealAccount ? (
-            <div
-              role="note"
-              className="space-y-2 m-0 rounded-xl border border-amber-500/40 bg-white/70 px-3 py-3 text-neutral-900"
-            >
-              <p className="text-sm font-extrabold">
-                {messages.realAccountDisclaimerTitle}
-              </p>
-              <p className="text-sm font-medium leading-6 text-neutral-700">
-                {messages.realAccountDisclaimerBody}
-              </p>
-              <AppDownloadModalTriggerButton
-                locale={locale}
-                label={messages.openRealAccountCta}
-                variant="dark"
-                size="sm"
-                className="w-full !px-4 !text-sm"
-              />
-            </div>
-          ) : null}
-          {summaryState.status === "unavailable" && !hasNoRealAccount ? (
-            <p className="rounded-xl bg-white/60 px-3 py-2 text-xs font-semibold text-neutral-800">
-              {messages.unavailable}
-            </p>
-          ) : null}
-        </div>
-      </div>
-
-      {shouldShowAccountMetrics ? (
-        <div
-          className="relative overflow-hidden rounded-3xl border border-yellow-400/30 bg-cover bg-center bg-no-repeat p-5 text-black shadow-2xl"
-          style={{ backgroundImage: "url('/assets/bg-profile.webp')" }}
+      <div className="relative h-fit rounded-[28px] border border-yellow-400 bg-linear-to-br from-zinc-950/50 via-black/50 to-zinc-950/50 backdrop-blur-xs p-5 text-white">
+        <button
+          type="button"
+          aria-controls={accountMetricsId}
+          aria-expanded={areAccountMetricsOpen}
+          onClick={() => setAreAccountMetricsOpen((open) => !open)}
+          className="absolute -right-px -top-px z-10 flex items-center gap-2 rounded-bl-[28px] rounded-tr-[28px] border-b border-l border-yellow-400 bg-black pb-2 pl-2 pr-0 pt-0"
         >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-full top-0 h-5 w-5"
+            style={{
+              background:
+                "radial-gradient(circle at 0 100%, transparent 19px, #facc15 19px, #facc15 20px, #000 20px)",
+            }}
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 top-full h-5 w-5"
+            style={{
+              background:
+                "radial-gradient(circle at 0 100%, transparent 19px, #facc15 19px, #facc15 20px, #000 20px)",
+            }}
+          />
+          <div className="rounded-full border border-yellow-400 bg-gradient-to-b from-yellow-300 to-orange-400 py-1 px-3 text-left text-xs font-extrabold leading-tight text-black">
+            <p className="text-center text-wrap max-w-20">Account Summary</p>
+          </div>
+        </button>
+
+        <div className="relative w-fit">
           <button
-            aria-controls={accountMetricsId}
-            aria-expanded={areAccountMetricsOpen}
-            aria-label={
-              areAccountMetricsOpen
-                ? messages.collapseAccountMetrics
-                : messages.expandAccountMetrics
-            }
-            className="relative flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-1 py-1 text-left text-sm font-extrabold text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-700 lg:hidden"
-            onClick={() => setAreAccountMetricsOpen((open) => !open)}
             type="button"
+            aria-expanded={isAccountMenuOpen}
+            aria-haspopup="menu"
+            onClick={onToggleAccountMode}
+            className="flex items-center gap-4 rounded-full bg-linear-to-b from-orange-700 to-orange-800 px-3 py-1.5 text-xxs font-extrabold uppercase tracking-tight text-white shadow-lg"
           >
-            <span>{messages.accountMetricsTitle}</span>
-            <ChevronDown
+            {currentAccount.typeLabel}
+            <ChevronRight
               aria-hidden="true"
-              className={`h-5 w-5 shrink-0 transition-transform duration-300 motion-reduce:transition-none ${areAccountMetricsOpen ? "rotate-180" : "rotate-0"
-                }`}
+              className={`h-3.5 w-3.h-3.5 transition-transform duration-300 motion-reduce:transition-none ${isAccountMenuOpen ? "rotate-90" : "rotate-270"}`}
+              strokeWidth={3}
             />
           </button>
 
-          <p className="relative hidden px-1 py-1 text-sm font-extrabold text-neutral-900 lg:block">
-            {messages.accountMetricsTitle}
-          </p>
-
-          <hr className="border border-zinc-500/20 mt-3" />
-
           <div
-            className={`relative grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${areAccountMetricsOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"} lg:grid-rows-[1fr] lg:opacity-100`}
-            id={accountMetricsId}
+            aria-hidden={!isAccountMenuOpen}
+            inert={!isAccountMenuOpen}
+            role="menu"
+            className={`absolute left-0 top-[calc(100%+0.5rem)] z-20 w-64 max-w-[calc(100vw-4rem)] origin-top-left rounded-2xl border border-white/10 bg-zinc-950 p-2 text-white shadow-2xl transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none ${
+              isAccountMenuOpen
+                ? "visible pointer-events-auto translate-y-0 scale-100 opacity-100"
+                : "invisible pointer-events-none -translate-y-2 scale-95 opacity-0"
+            }`}
           >
-            <div className="min-h-0 overflow-hidden">
-              <div className="grid grid-cols-2 px-1 font-semibold text-neutral-900">
-                {ACCOUNT_METRICS.map((metric, index) => (
-                  <ClientAreaAccountMetricRow
-                    key={metric.key}
-                    className={
-                      index === ACCOUNT_METRICS.length - 1
-                        ? "col-span-2"
-                        : undefined
-                    }
-                    label={messages[metric.labelKey]}
-                    value={
-                      isLoading ? (
-                        <AccountValueSkeleton className="h-5 w-24 sm:w-28" />
-                      ) : (
-                        resolveMetricValue(summary, metric.key)
-                      )
-                    }
-                    withDivider={index !== ACCOUNT_METRICS.length - 1}
-                  />
-                ))}
-              </div>
+            <p className="px-2 pb-2 pt-1 text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-500">
+              {messages.availableAccounts}
+            </p>
+            <div className="space-y-1">
+              {accountOptions.map((option) => {
+                const isActive = accountMode === option.mode;
+                const isAvailable = Boolean(option.accountId);
+
+                return (
+                  <button
+                    key={option.mode}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={isActive}
+                    disabled={!isAvailable}
+                    onClick={() => onSelectAccountMode(option.mode)}
+                    className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition ${
+                      isActive
+                        ? "border-yellow-400/50 bg-yellow-400/10"
+                        : "border-transparent hover:border-white/10 hover:bg-white/5"
+                    } disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-transparent disabled:hover:bg-transparent`}
+                  >
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs font-black ${
+                        option.mode === "demo"
+                          ? "bg-green-500/50 text-green-100"
+                          : "bg-yellow-400/15 text-yellow-100"
+                      }`}
+                    >
+                      {option.mode === "demo" ? "D" : "R"}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs font-bold text-white">
+                        {option.label}
+                      </span>
+                      <span className="block truncate text-[11px] text-zinc-400">
+                        {option.accountId ?? messages.unavailableAccount}
+                      </span>
+                    </span>
+                    {isActive ? (
+                      <Check className="h-4 w-4 shrink-0 text-yellow-400" />
+                    ) : null}
+                  </button>
+                );
+              })}
             </div>
+          </div>
+        </div>
+
+        <p className="mt-2 truncate text-xl font-extrabold leading-none text-white">
+          {activeAccountId ?? messages.unavailableAccount}
+        </p>
+
+        <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
+          <div className="min-w-0">
+            {hasNoRealAccount ? null : (
+              <>
+                <span className="block text-xs font-bold uppercase text-zinc-400">
+                  {messages.balanceLabel}
+                </span>
+                <div className="mt-1 flex items-center gap-4">
+                  <span className="text-2xl font-black leading-tight text-white">
+                    {isLoading ? (
+                      <AccountValueSkeleton className="h-9 w-40" />
+                    ) : isBalanceHidden ? (
+                      "$ ••••••"
+                    ) : summary?.balance == null ? (
+                      messages.emptyValue
+                    ) : (
+                      <MoneyValue value={summary.balance} />
+                    )}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label={
+                      isBalanceHidden ? "Show balance" : "Hide balance"
+                    }
+                    aria-pressed={isBalanceHidden}
+                    onClick={() => setIsBalanceHidden((hidden) => !hidden)}
+                    className="shrink-0 text-yellow-400"
+                  >
+                    {isBalanceHidden ? (
+                      <EyeOff aria-hidden="true" className="h-6 w-6" />
+                    ) : (
+                      <Eye aria-hidden="true" className="h-6 w-6" />
+                    )}
+                  </button>
+                </div>
+                <div className="mt-3 grid grid-cols-2 gap-x-4">
+                  <div className="min-w-0">
+                    <span className="block text-xs font-bold uppercase text-zinc-400">
+                      {messages.floatingPlLabel}
+                    </span>
+                    <span
+                      className={`mt-1 flex items-center gap-1 text-base font-black leading-tight ${
+                        floatingPl === null || isLoading
+                          ? "text-white"
+                          : floatingPl >= 0
+                            ? "text-emerald-400"
+                            : "text-red-400"
+                      }`}
+                    >
+                      {isLoading ? (
+                        <AccountValueSkeleton className="h-6 w-28" />
+                      ) : floatingPl === null ? (
+                        messages.emptyValue
+                      ) : (
+                        <>
+                          {floatingPl >= 0 ? (
+                            <ArrowUp
+                              aria-hidden="true"
+                              className="h-5 w-5 shrink-0"
+                              strokeWidth={3}
+                            />
+                          ) : (
+                            <ArrowDown
+                              aria-hidden="true"
+                              className="h-5 w-5 shrink-0"
+                              strokeWidth={3}
+                            />
+                          )}
+                          <MoneyValue value={floatingPl} signed />
+                        </>
+                      )}
+                    </span>
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-xs font-bold uppercase text-zinc-400">
+                      {messages.equityLabel}
+                    </span>
+                    <span className="mt-1 block text-base font-black leading-tight text-white">
+                      {isLoading ? (
+                        <AccountValueSkeleton className="h-6 w-28" />
+                      ) : summary?.equity == null ? (
+                        messages.emptyValue
+                      ) : (
+                        <MoneyValue value={summary.equity} />
+                      )}
+                    </span>
+                  </div>
+                </div>
+              </>
+            )}
+            {summaryState.status === "error" ? (
+              <p className="flex items-center justify-between gap-3 rounded-xl bg-white/60 px-3 py-2 text-xs font-semibold text-red-700">
+                <span>{messages.error}</span>
+                <button
+                  type="button"
+                  onClick={onRetry}
+                  className="cursor-pointer rounded-full bg-black px-3 py-1 text-[11px] font-bold text-yellow-400 transition hover:bg-zinc-800"
+                >
+                  {messages.retry}
+                </button>
+              </p>
+            ) : null}
+            {hasNoRealAccount ? (
+              <div
+                role="note"
+                className="m-0 space-y-2 rounded-xl border border-amber-500/40 bg-white/70 px-3 py-3 text-neutral-900"
+              >
+                <p className="text-sm font-extrabold">
+                  {messages.realAccountDisclaimerTitle}
+                </p>
+                <p className="text-sm font-medium leading-6 text-neutral-700">
+                  {messages.realAccountDisclaimerBody}
+                </p>
+                <AppDownloadModalTriggerButton
+                  locale={locale}
+                  label={messages.openRealAccountCta}
+                  variant="dark"
+                  size="sm"
+                  className="w-full !px-4 !text-sm"
+                />
+              </div>
+            ) : null}
+            {summaryState.status === "unavailable" && !hasNoRealAccount ? (
+              <p className="rounded-xl bg-white/60 px-3 py-2 text-xs font-semibold text-neutral-800">
+                {messages.unavailable}
+              </p>
+            ) : null}
+          </div>
+          {/* <div className="flex flex-col gap-3 self-end">
+            <Link
+              href={resolveLocalizedHref(
+                locale,
+                "/client-area/account/deposit",
+              )}
+              className="flex h-16 w-20 flex-col items-center justify-center gap-0.5 rounded-2xl border border-yellow-400 bg-gradient-to-b from-yellow-300 to-orange-400 text-xs font-extrabold text-black"
+            >
+              <CircleDollarSign
+                aria-hidden="true"
+                className="h-6 w-6"
+                strokeWidth={2}
+              />
+              {messages.depositAction}
+            </Link>
+            <Link
+              href={resolveLocalizedHref(
+                locale,
+                "/client-area/account/withdrawal",
+              )}
+              className="flex h-16 w-20 flex-col items-center justify-center gap-0.5 rounded-2xl border border-yellow-400 bg-gradient-to-b from-yellow-300 to-orange-400 text-xs font-extrabold text-black"
+            >
+              <ArrowUpFromLine
+                aria-hidden="true"
+                className="h-6 w-6"
+                strokeWidth={2}
+              />
+              {messages.withdrawAction}
+            </Link>
+          </div> */}
+        </div>
+      </div>
+
+      {shouldShowAccountMetrics && areAccountMetricsOpen ? (
+        <div
+          className="relative rounded-[28px] border border-yellow-400 bg-linear-to-b from-zinc-900/50 via-black/50 to-black/50 backdrop-blur-xs p-5 text-white"
+          id={accountMetricsId}
+        >
+          <h2 className="text-sm font-extrabold uppercase text-white">
+            {messages.accountMetricsTitle}
+          </h2>
+          <div className="mt-3 grid grid-cols-2 gap-3 font-semibold">
+            {ACCOUNT_METRICS.map((metric, index) => {
+              const isLast = index === ACCOUNT_METRICS.length - 1;
+              const rawValue = summary?.[metric.key];
+
+              return (
+                <ClientAreaAccountMetricRow
+                  key={metric.key}
+                  className={isLast ? "col-span-2" : undefined}
+                  label={messages[metric.labelKey]}
+                  valueClassName={isLast ? "text-yellow-400" : "text-white"}
+                  value={
+                    isLoading ? (
+                      <AccountValueSkeleton className="h-5 w-24 sm:w-28" />
+                    ) : rawValue === null || rawValue === undefined ? (
+                      messages.emptyValue
+                    ) : metric.key === "equityRatio" ? (
+                      `$ ${rawValue.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %`
+                    ) : (
+                      <MoneyValue value={rawValue} />
+                    )
+                  }
+                />
+              );
+            })}
           </div>
         </div>
       ) : null}

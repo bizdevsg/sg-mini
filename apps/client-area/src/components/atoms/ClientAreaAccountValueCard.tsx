@@ -14,8 +14,8 @@ export function ClientAreaAccountValueCard({
   valueClassName,
 }: ClientAreaAccountValueCardProps) {
   return (
-    <div className={`min-w-0 rounded-xl px-3 py-2 text-center ${surfaceClassName}`}>
-      <span className="block text-xs font-bold uppercase tracking-tight text-neutral-800">
+    <div className={`min-w-0 rounded-xl px-1 py-2 text-left ${surfaceClassName}`}>
+      <span className="block text-xs font-bold uppercase tracking-tight text-zinc-400">
         {label}
       </span>
       <span

@@ -29,7 +29,10 @@ export const enClientArea: AppMessages["clientArea"] = {
     unavailableTitle: "Data Unavailable",
   },
   accountOverview: {
-    accountMetricsTitle: "Account Margin Details",
+    emptyValue: "Not available",
+    depositAction: "Deposit History",
+    withdrawAction: "Withdrawal History",
+    accountMetricsTitle: "Account Summary",
     availableAccounts: "Available accounts",
     collapseAccountMetrics: "Close account margin details",
     error: "Account data could not be loaded.",
@@ -317,9 +320,12 @@ export const enClientArea: AppMessages["clientArea"] = {
       results: {
         linked: "Your TradePilot.id account is now connected.",
         cancelled: "Connection cancelled.",
-        conflict: "This TradePilot.id account is already connected to another customer.",
-        invalid: "The connection request expired or is invalid. Please try again.",
-        unavailable: "TradePilot.id cannot be reached right now. Please try again shortly.",
+        conflict:
+          "This TradePilot.id account is already connected to another customer.",
+        invalid:
+          "The connection request expired or is invalid. Please try again.",
+        unavailable:
+          "TradePilot.id cannot be reached right now. Please try again shortly.",
       },
     },
     navigation: {
@@ -1225,31 +1231,66 @@ export const enClientArea: AppMessages["clientArea"] = {
     },
   },
   referralPage: {
-    title: "Referral Code",
+    title: "Referral Program",
     description:
-      "Invite friends to join and earn rewards from their trading activity.",
+      "Join SG SOLID Circle to invite friends and track referral activity in one place.",
     hero: {
-      eyebrow: "Referral Code",
-      title: "Invite Friends,\nEarn Rewards",
+      eyebrow: "Referral Program",
+      title: "One Connection, More Opportunities.",
       description:
-        "Share the opportunity with your network and enjoy commissions from active referrals.",
-      cta: "Register Now",
+        "Join SG SOLID Circle to invite friends and track referral activity in one place.",
     },
-    accessTitle: "Your referral code and link",
-    codeLabel: "Referral Code",
-    linkLabel: "Referral link",
-    copyLabel: "Copy code",
-    copyLinkLabel: "Copy link",
-    copiedLabel: "Copied",
-    stepsTitle: "How the SG Solid Referral Program Works",
+    stepsTitle: "How to Join the SG Solid Circle Referral Program",
+    registrationDescription:
+      "Join the Referral Program and start sharing your link to earn benefits. Register now and make the most of opportunities through the SG Solid Referral Program.",
+    registrationLabel: "Register Now",
+    registration: {
+      steps: ["Upload Documents", "Fill in Form", "Agreement"],
+      title: "Upload Your Tax ID Photo",
+      correct: "Correct",
+      incorrect: "Incorrect",
+      instructions: [
+        "Keep the entire tax ID card within the photo frame.",
+        "Make sure the information is clear, in focus, and free of glare.",
+        "Make sure the tax ID belongs to you, not someone else.",
+      ],
+      upload: "Upload",
+      replace: "Change file",
+      remove: "Remove",
+      selected: "Selected file:",
+      previewAlt: "Preview of the selected tax ID photo",
+      next: "Continue",
+      pending:
+        "The file has not been submitted. The next step is not yet available.",
+      agreementTitle: "PT Solid Gold Berjangka Referral Terms and Conditions",
+      agreementIntroduction: "Please read and understand the following terms and conditions of the PT. Solid Gold Berjangka Referral Program before continuing your registration.",
+      agreementUnavailable:
+        "This draft agreement is in Indonesian and requires review: clause 1.5 is incomplete and customer identity is not yet connected. Registration cannot be completed and your information has not been submitted.",
+      bank: {
+        information:
+          "Enter your bank account details for referral registration. The information has not been submitted or added to your accounts.",
+        currency: "Bank Account Currency",
+        name: "Bank Name",
+        select: "Select a bank",
+        cancel: "Cancel",
+        confirm: "OK",
+        number: "Account Number",
+        owner: "Account Holder Name",
+        branch: "Bank Branch Name",
+        placeholder: "Enter your bank branch name",
+        back: "Back",
+      },
+    },
     steps: [
-      "Get your referral link or code from your SG Solid account.",
-      "Share it with potential users.",
-      "The user registers a trading account through your referral.",
-      "You receive commissions from their trading activity based on the applicable terms.",
+      "Have an SG Solid live account",
+      "Complete the form & documents",
+      "Wait for SG Solid approval",
+      "Start sharing your SG Solid Circle referral code",
     ],
-    closing:
-      "Join and start sharing your link to unlock more opportunities. Register now and maximize your earning potential with Referral Code.",
+    noticeTitle: "SG Solid Clients Only",
+    noticeDescription:
+      "Applications are only open to clients with a live account that meets the requirements.",
+    termsLabel: "Program terms & conditions",
   },
   withdrawalHistoryPage: {
     title: "Withdrawal History",

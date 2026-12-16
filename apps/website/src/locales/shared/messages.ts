@@ -226,7 +226,10 @@ export type AppMessages = {
       emptyBody: string;
       close: string;
       defaultTitle: string;
+      previousPage: string;
+      nextPage: string;
     };
+    breakingNewsLabel: string;
     commitments: {
       title: string;
       items: string[];

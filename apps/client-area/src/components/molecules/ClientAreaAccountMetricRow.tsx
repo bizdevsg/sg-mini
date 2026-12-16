@@ -3,24 +3,26 @@ import type { ReactNode } from "react";
 type ClientAreaAccountMetricRowProps = {
   className?: string;
   label: string;
+  valueClassName?: string;
   value: ReactNode;
-  withDivider: boolean;
 };
 
 export function ClientAreaAccountMetricRow({
   className = "",
   label,
   value,
-  withDivider,
+  valueClassName = "text-white",
 }: ClientAreaAccountMetricRowProps) {
   return (
     <div
-      className={`flex flex-col items-center justify-between gap-3 ${className} ${
-        withDivider ? "border-b border-black/10 py-3" : "py-3"
-      }`}
+      className={`flex min-w-0 flex-col items-start gap-1 rounded-2xl border border-white/20 bg-linear-to-b from-zinc-900/50 to-black/50 px-3 py-2.5 ${className}`}
     >
-      <span className="flex min-w-0 items-center gap-2 text-sm text-neutral-800">{label}</span>
-      <span className="text-right text-lg font-bold text-black sm:text-xl">{value}</span>
+      <span className="text-xs text-zinc-400 sm:text-sm">{label}</span>
+      <span
+        className={`break-all text-sm font-extrabold sm:text-base ${valueClassName}`}
+      >
+        {value}
+      </span>
     </div>
   );
 }

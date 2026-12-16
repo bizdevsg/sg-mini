@@ -86,7 +86,7 @@ function getActualValueColorClassName(actual: string, previous: string) {
 function CountryFlag({ currency }: { currency: string }) {
   return (
     <div
-      className={`fib fi-${getCountryFlagCode(currency)} h-5 w-6 md:h-6 md:w-7 shrink-0 overflow-hidden rounded-[2px]`}
+      className={`fib fi-${getCountryFlagCode(currency)} h-5 w-6 shrink-0 overflow-hidden rounded`}
       aria-label={currency}
       title={currency}
     />

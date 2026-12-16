@@ -212,6 +212,9 @@ export type AppMessages = {
       unavailableTitle: string;
     };
     accountOverview: {
+      emptyValue: string;
+      depositAction: string;
+      withdrawAction: string;
       accountMetricsTitle: string;
       availableAccounts: string;
       collapseAccountMetrics: string;
@@ -1114,17 +1117,32 @@ export type AppMessages = {
         eyebrow: string;
         title: string;
         description: string;
-        cta: string;
       };
-      accessTitle: string;
-      codeLabel: string;
-      linkLabel: string;
-      copyLabel: string;
-      copyLinkLabel: string;
-      copiedLabel: string;
       stepsTitle: string;
       steps: string[];
-      closing: string;
+      registrationDescription: string;
+      registrationLabel: string;
+      registration: {
+        steps: string[];
+        title: string;
+        correct: string;
+        incorrect: string;
+        instructions: string[];
+        upload: string;
+        replace: string;
+        remove: string;
+        selected: string;
+        previewAlt: string;
+        next: string;
+        pending: string;
+        agreementTitle: string;
+        agreementIntroduction: string;
+        agreementUnavailable: string;
+        bank: { information: string; currency: string; name: string; number: string; owner: string; branch: string; placeholder: string; back: string; select: string; cancel: string; confirm: string };
+      };
+      noticeTitle: string;
+      noticeDescription: string;
+      termsLabel: string;
     };
     withdrawalHistoryPage: {
       title: string;

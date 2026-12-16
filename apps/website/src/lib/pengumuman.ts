@@ -170,3 +170,31 @@ export async function getPengumuman(page = 1): Promise<PengumumanResult> {
     clearTimeout(timeout);
   }
 }
+
+const PENGUMUMAN_MAX_PAGES = 10;
+
+// API memaginasi hasil (20 per halaman), jadi ambil semua halaman agar
+// pagination di halaman informasi bisa dilakukan penuh di sisi klien.
+export async function getAllPengumuman(): Promise<PengumumanResult> {
+  const firstPage = await getPengumuman(1);
+  const lastPage = Math.min(
+    firstPage.meta?.last_page ?? 1,
+    PENGUMUMAN_MAX_PAGES,
+  );
+
+  if (firstPage.source === "empty" || lastPage <= 1) {
+    return firstPage;
+  }
+
+  const remainingPages = await Promise.all(
+    Array.from({ length: lastPage - 1 }, (_, index) =>
+      getPengumuman(index + 2),
+    ),
+  );
+
+  return {
+    items: [firstPage, ...remainingPages].flatMap((result) => result.items),
+    meta: firstPage.meta,
+    source: "api",
+  };
+}
