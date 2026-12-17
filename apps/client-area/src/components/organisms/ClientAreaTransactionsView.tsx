@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 
 import { useClientAreaAccountMode } from "@/components/providers/ClientAreaAccountModeProvider";
-import { useAccountSummarySource } from "@/components/providers/ClientAreaAccountSummarySourceProvider";
 import { getDashboardCopy } from "@/components/organisms/client-area.shared";
 import { toPositionItem } from "@/components/organisms/client-area-open-positions";
 import { toTradeHistoryItem } from "@/components/organisms/client-area-trade-history";
@@ -33,15 +32,9 @@ export function ClientAreaTransactionsView({
   const copy = getDashboardCopy(locale);
   const { accountMode } = useClientAreaAccountMode();
   const { state, retry } = useLiveAccountSummary(accountMode);
-  const accountSummarySource = useAccountSummarySource();
-  // With the websocket source the total comes straight from the stream's
-  // account event. A symbol filter shows only some rows, so it keeps the row sum.
-  const accountFloating =
-    accountSummarySource === "websocket" &&
-    !filterSymbol &&
-    state.status === "ready"
-      ? state.account.floatingPl
-      : null;
+  // The total is the sum of the rows: each row's P/L follows the live price
+  // feed, while the account stream's own total can lag behind it.
+  const accountFloating = null;
   const allPositions = useMemo(
     () =>
       state.status === "ready"

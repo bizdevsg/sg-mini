@@ -107,7 +107,7 @@ function ClientAreaEconomicCalendarCardMobile({
 
   return (
     <div
-      className={`rounded-2xl border border-white/8 bg-zinc-500/10 p-3 backdrop-blur-sm md:hidden${
+      className={`rounded-2xl border border-white/8 bg-zinc-950/75 p-3 backdrop-blur-sm md:hidden${
         compact ? " xl:block" : ""
       }`}
     >
@@ -136,21 +136,21 @@ function ClientAreaEconomicCalendarCardMobile({
         </div>
 
         <div className="grid w-full gap-2 text-xs sm:grid-cols-3">
-          <div className="bg-zinc-500/20 p-2 rounded">
+          <div className="bg-zinc-900/50 p-2 rounded-lg">
             <div className={`${statRowClassName} text-yellow-500`}>
               <span className="block font-semibold">{previousLabel}:</span>
               <span className="block">{event.previous}</span>
             </div>
           </div>
 
-          <div className="bg-zinc-500/20 p-2 rounded">
+          <div className="bg-zinc-900/50 p-2 rounded-lg">
             <div className={`${statRowClassName} text-yellow-500`}>
               <span className="block font-semibold">{forecastLabel}:</span>
               <span className="block">{event.forecast}</span>
             </div>
           </div>
 
-          <div className="bg-zinc-500/20 p-2 rounded">
+          <div className="bg-zinc-900/50 p-2 rounded-lg">
             <div
               className={`${statRowClassName} ${getActualValueColorClassName(
                 event.actual,

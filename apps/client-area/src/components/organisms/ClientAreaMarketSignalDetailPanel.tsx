@@ -87,7 +87,14 @@ export function ClientAreaMarketSignalDetailPanel({
   const biasLabel = isSell
     ? detailCopy.biasDownLabel
     : detailCopy.biasUpLabel;
-  const theme = isSell
+  // The API flags expiry; a missing flag means the latest signal is still live.
+  const isExpired = item.isExpired === true;
+  const theme = isExpired
+    ? {
+      border: "border-zinc-500/20",
+      button: "bg-zinc-700 text-zinc-300",
+    }
+    : isSell
     ? {
       border: "border-red-500/10",
       button: "bg-red-600 hover:bg-red-500 text-white",
@@ -177,9 +184,11 @@ export function ClientAreaMarketSignalDetailPanel({
       <div className="relative space-y-6 overflow-hidden rounded-3xl border border-white/10 bg-zinc-900/50 p-5 backdrop-blur-md sm:p-8">
         <div
           className={`pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${
-            isSell
-              ? "from-red-500/0 via-red-500 to-red-500/0"
-              : "from-green-500/0 via-green-500 to-green-500/0"
+            isExpired
+              ? "from-zinc-500/0 via-zinc-500 to-zinc-500/0"
+              : isSell
+                ? "from-red-500/0 via-red-500 to-red-500/0"
+                : "from-green-500/0 via-green-500 to-green-500/0"
           }`}
         />
 
@@ -191,11 +200,24 @@ export function ClientAreaMarketSignalDetailPanel({
         />
 
         <div>
-          <p className="mb-1.5 text-sm text-zinc-400">{detailCopy.biasLabel}</p>
-          <ClientAreaMarketInsightBiasIndicator
-            direction={biasDirection}
-            label={biasLabel}
-          />
+          <div className="mb-1.5 flex items-center gap-2">
+            <p className="text-sm text-zinc-400">{detailCopy.biasLabel}</p>
+            <span
+              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
+                isExpired
+                  ? "border-zinc-500/40 bg-zinc-700/50 text-zinc-300"
+                  : "border-green-500/40 bg-green-500/10 text-green-300"
+              }`}
+            >
+              {isExpired ? detailCopy.expiredLabel : detailCopy.activeLabel}
+            </span>
+          </div>
+          <div className={isExpired ? "opacity-60 grayscale" : undefined}>
+            <ClientAreaMarketInsightBiasIndicator
+              direction={biasDirection}
+              label={biasLabel}
+            />
+          </div>
         </div>
 
         {/* Bid / Ask price */}
@@ -221,8 +243,13 @@ export function ClientAreaMarketSignalDetailPanel({
 
         <ClientAreaMarketSignalSummaryCard
           buttonClassName={theme.button}
+          buttonDisabled={isExpired}
           buttonLabel={
-            isSell ? detailCopy.sellActionLabel : detailCopy.buyActionLabel
+            isExpired
+              ? detailCopy.expiredLabel
+              : isSell
+                ? detailCopy.sellActionLabel
+                : detailCopy.buyActionLabel
           }
           borderClassName={theme.border}
           entryLabel={detailCopy.entryLabel}

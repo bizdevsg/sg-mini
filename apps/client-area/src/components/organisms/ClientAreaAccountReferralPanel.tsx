@@ -38,7 +38,7 @@ export function ClientAreaAccountReferralPanel({
 
       <div
         className="relative flex min-h-[220px] items-center overflow-hidden rounded-3xl border border-yellow-600/70 bg-black bg-cover bg-bottom sm:min-h-[240px] lg:aspect-[4.4/1]"
-        style={{ backgroundImage: "url('/assets/solid-circle-bg.png')" }}
+        style={{ backgroundImage: "url('/assets/solid-circle-bg.webp')" }}
       >
         <div className=" z-10 w-full space-y-2 p-6 sm:max-w-[68%] sm:p-8 lg:px-[4.5%] lg:py-8">
           <p className="text-sm font-semibold uppercase tracking-wide text-yellow-400 sm:text-lg">
@@ -60,7 +60,7 @@ export function ClientAreaAccountReferralPanel({
 
         <div className="pointer-events-none absolute bottom-[10%] right-0 h-[80%] w-1/2 opacity-30 sm:right-[1%] sm:w-[30%] sm:opacity-100">
           <Image
-            src="/assets/solid-circle-icon.png"
+            src="/assets/solid-circle-icon.webp"
             alt=""
             aria-hidden="true"
             fill

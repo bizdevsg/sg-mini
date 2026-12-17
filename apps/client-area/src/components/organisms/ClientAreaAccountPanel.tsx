@@ -2,8 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import type { IconProp } from "@fortawesome/fontawesome-svg-core";
+import {
+  ArrowDownToLine,
+  ArrowUpFromLine,
+  ChevronRight,
+  FileClock,
+  Lock,
+  UserPen,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 
 import { ClientAreaFundTransferUnavailableModal } from "@/components/molecules/ClientAreaFundTransferUnavailableModal";
 import { resolveLocalizedHref } from "@/components/organisms/client-area.shared";
@@ -17,49 +25,39 @@ type ClientAreaAccountPanelProps = {
 type AccountMenuItem = {
   disabled?: boolean;
   href?: string;
-  helperText: string;
-  icon: IconProp;
+  icon: LucideIcon;
   label: string;
   onClick?: () => void;
 };
 
 function AccountMenuRow({
   disabled = false,
-  helperText,
   href,
-  icon,
+  icon: Icon,
   label,
   onClick,
 }: AccountMenuItem) {
-  const className = `group flex w-full items-center gap-4 px-1 py-4 text-left transition-colors sm:px-2 ${
-    disabled
-      ? "cursor-not-allowed opacity-50"
-      : "hover:bg-white/[0.025]"
+  const className = `group flex w-full items-center gap-4 rounded-2xl bg-zinc-900/50 px-5 py-5 text-left shadow-md shadow-black/20 transition-colors sm:px-6 ${
+    disabled ? "cursor-not-allowed opacity-50" : "hover:bg-[#2b2c31]"
   }`;
   const content = (
     <>
-      <FontAwesomeIcon
-        icon={icon}
-        className={`w-5 shrink-0 text-base text-zinc-500 transition-colors ${
-          disabled ? "" : "group-hover:text-yellow-400"
-        }`}
+      <Icon
+        aria-hidden="true"
+        className="h-6 w-6 shrink-0 text-yellow-400"
+        strokeWidth={1.5}
       />
-      <span className="min-w-0 flex-1">
-        <span className="block text-base font-semibold text-zinc-100">
-          {label}
-        </span>
-        <span className="mt-1 block text-sm leading-5 text-zinc-500">
-          {helperText}
-        </span>
+      <span className="min-w-0 flex-1 truncate text-base font-bold text-white">
+        {label}
       </span>
-      <FontAwesomeIcon
-        icon={["fas", disabled ? "lock" : "chevron-right"]}
-        className={`mr-1 shrink-0 text-xs text-zinc-600 transition ${
-          disabled
-            ? ""
-            : "group-hover:translate-x-0.5 group-hover:text-yellow-400"
-        }`}
-      />
+      {disabled ? (
+        <Lock aria-hidden="true" className="h-4 w-4 shrink-0 text-zinc-500" />
+      ) : (
+        <ChevronRight
+          aria-hidden="true"
+          className="h-5 w-5 shrink-0 text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-yellow-400"
+        />
+      )}
     </>
   );
 
@@ -98,8 +96,7 @@ export function ClientAreaAccountPanel({
   const items: AccountMenuItem[] = [
     {
       href: resolveLocalizedHref(locale, "/client-area/account/profile"),
-      helperText: accountPage.menuDescriptions.profile,
-      icon: ["fas", "user"],
+      icon: UserPen,
       label: accountPage.menuItems.profile,
     },
     {
@@ -107,8 +104,7 @@ export function ClientAreaAccountPanel({
       href: CLIENT_AREA_REFERRAL_ENABLED
         ? resolveLocalizedHref(locale, "/client-area/account/kode-referal")
         : undefined,
-      helperText: accountPage.menuDescriptions.referral,
-      icon: ["fas", "user-group"],
+      icon: Users,
       label: accountPage.menuItems.referral,
     },
     {
@@ -116,44 +112,27 @@ export function ClientAreaAccountPanel({
         locale,
         "/client-area/account/daily-statement",
       ),
-      helperText: accountPage.menuDescriptions.dailyStatement,
-      icon: ["fas", "file-invoice-dollar"],
+      icon: FileClock,
       label: accountPage.menuItems.dailyStatement,
     },
     {
-      helperText: accountPage.menuDescriptions.withdrawal,
-      icon: ["fas", "arrow-up-from-bracket"],
+      icon: ArrowUpFromLine,
       label: accountPage.menuItems.withdrawal,
       onClick: () => setActiveTransferModal("withdrawal"),
     },
     {
-      helperText: accountPage.menuDescriptions.deposit,
-      icon: ["fas", "circle-down"],
+      icon: ArrowDownToLine,
       label: accountPage.menuItems.deposit,
       onClick: () => setActiveTransferModal("deposit"),
     },
   ];
 
   return (
-    <section aria-labelledby="account-services-title">
-      <div>
-        <div className="mb-4 flex items-end justify-between gap-4">
-          <div>
-            <h2 id="account-services-title" className="text-xl font-bold text-white sm:text-2xl">
-              {accountPage.accountCenter.servicesTitle}
-            </h2>
-            <p className="mt-1 text-sm text-zinc-500">
-              {accountPage.accountCenter.servicesDescription}
-            </p>
-          </div>
-        </div>
-
-        <div className="divide-y divide-white/10 border-y border-white/10">
+    <section aria-label={accountPage.accountCenter.servicesTitle}>
+      <div className="rounded-[28px] border border-white/10 bg-zinc-950/80 p-3 sm:p-4">
+        <div className="space-y-3 sm:space-y-4">
           {items.map((item) => (
-            <AccountMenuRow
-              key={item.label}
-              {...item}
-            />
+            <AccountMenuRow key={item.label} {...item} />
           ))}
         </div>
       </div>

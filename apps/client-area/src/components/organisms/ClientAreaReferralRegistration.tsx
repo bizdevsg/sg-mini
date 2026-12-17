@@ -10,7 +10,7 @@ import { ClientAreaTradePilotActionButton } from "@/components/atoms/ClientAreaT
 import { ChevronDown } from "lucide-react";
 
 const BANKS = [
-  { name: "Bank BCA", icon: "/assets/icon-bank/logo bank bca-01.png" },
+  { name: "Bank BCA", icon: "/assets/icon-bank/logo bank bca-01.webp" },
   {
     name: "Bank Mandiri",
     icon: "/assets/icon-bank/Bank_Mandiri_logo_2016.svg.webp",
@@ -19,12 +19,12 @@ const BANKS = [
     name: "Bank BNI",
     icon: "/assets/icon-bank/Bank_Negara_Indonesia_logo_(2004)_(cropped).svg.webp",
   },
-  { name: "Bank CIMB Niaga", icon: "/assets/icon-bank/1023.KL-a086521a.png" },
+  { name: "Bank CIMB Niaga", icon: "/assets/icon-bank/1023.KL-a086521a.webp" },
   {
     name: "Bank Artha Graha International",
-    icon: "/assets/icon-bank/Bank_Artha_Graha_Internasional-2 1.png",
+    icon: "/assets/icon-bank/Bank_Artha_Graha_Internasional-2 1.webp",
   },
-  { name: "Bank BRI", icon: "/assets/icon-bank/BRI_2025 1.png" },
+  { name: "Bank BRI", icon: "/assets/icon-bank/BRI_2025 1.webp" },
 ];
 
 const AGREEMENT_HEADINGS = new Set([

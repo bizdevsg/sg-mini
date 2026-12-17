@@ -3,23 +3,17 @@
 import {
   ArrowDown,
   ArrowUp,
-  ArrowUpFromLine,
   Check,
-  ChevronDown,
   ChevronRight,
-  CircleDollarSign,
   Eye,
   EyeOff,
   X,
 } from "lucide-react";
-import Link from "next/link";
 import { useId, useState } from "react";
 
-import { ClientAreaAccountValueCard } from "@/components/atoms/ClientAreaAccountValueCard";
 import { AppDownloadModalTriggerButton } from "@/components/molecules/AppDownloadModalTriggerButton";
 import { ClientAreaAccountMetricRow } from "@/components/molecules/ClientAreaAccountMetricRow";
 import { useClientAreaProfile } from "@/components/providers/ClientAreaProfileProvider";
-import { resolveLocalizedHref } from "@/components/organisms/client-area.shared";
 import type {
   AccountMode,
   AccountSnapshot,
@@ -165,13 +159,13 @@ export function ClientAreaAccountOverview({
           {messages.loading}
         </span>
       ) : null}
-      <div className="relative h-fit rounded-[28px] border border-yellow-400 bg-linear-to-br from-zinc-950/50 via-black/50 to-zinc-950/50 backdrop-blur-xs p-5 text-white">
+      <div className="relative h-fit rounded-[28px] border border-yellow-400 bg-black bg-[url('/assets/BALANCE-CARD-HOME-DESKTOP.webp')] bg-cover bg-center p-5 text-white">
         <button
           type="button"
           aria-controls={accountMetricsId}
           aria-expanded={areAccountMetricsOpen}
           onClick={() => setAreAccountMetricsOpen((open) => !open)}
-          className="absolute -right-px -top-px z-10 flex items-center gap-2 rounded-bl-[28px] rounded-tr-[28px] border-b border-l border-yellow-400 bg-black pb-2 pl-2 pr-0 pt-0"
+          className="absolute -right-px -top-px z-10 flex items-center gap-2 rounded-bl-[28px] rounded-tr-[28px] border-b border-l border-yellow-400 bg-black pb-2 pl-2 pr-0 pt-0 cursor-pointer"
         >
           <span
             aria-hidden="true"
@@ -189,7 +183,10 @@ export function ClientAreaAccountOverview({
                 "radial-gradient(circle at 0 100%, transparent 19px, #facc15 19px, #facc15 20px, #000 20px)",
             }}
           />
-          <div className="rounded-full border border-yellow-400 bg-gradient-to-b from-yellow-300 to-orange-400 py-1 px-3 text-left text-xs font-extrabold leading-tight text-black">
+          <div className="flex items-center rounded-full border border-yellow-400 bg-gradient-to-b from-yellow-300 to-orange-400 py-1 px-1 text-left text-xs font-extrabold leading-tight text-black">
+            <div className="bg-black rounded-full w-7 h-7 flex items-center justify-center">
+              <X className="text-white stroke-3 h-4 w-4" />
+            </div>
             <p className="text-center text-wrap max-w-20">Account Summary</p>
           </div>
         </button>
@@ -295,7 +292,9 @@ export function ClientAreaAccountOverview({
                   <button
                     type="button"
                     aria-label={
-                      isBalanceHidden ? "Show balance" : "Hide balance"
+                      isBalanceHidden
+                        ? messages.showBalanceLabel
+                        : messages.hideBalanceLabel
                     }
                     aria-pressed={isBalanceHidden}
                     onClick={() => setIsBalanceHidden((hidden) => !hidden)}
@@ -315,7 +314,7 @@ export function ClientAreaAccountOverview({
                     </span>
                     <span
                       className={`mt-1 flex items-center gap-1 text-base font-black leading-tight ${
-                        floatingPl === null || isLoading
+                        floatingPl === null || isLoading || isBalanceHidden
                           ? "text-white"
                           : floatingPl >= 0
                             ? "text-emerald-400"
@@ -324,6 +323,8 @@ export function ClientAreaAccountOverview({
                     >
                       {isLoading ? (
                         <AccountValueSkeleton className="h-6 w-28" />
+                      ) : isBalanceHidden ? (
+                        "$ ••••••"
                       ) : floatingPl === null ? (
                         messages.emptyValue
                       ) : (
@@ -353,6 +354,8 @@ export function ClientAreaAccountOverview({
                     <span className="mt-1 block text-base font-black leading-tight text-white">
                       {isLoading ? (
                         <AccountValueSkeleton className="h-6 w-28" />
+                      ) : isBalanceHidden ? (
+                        "$ ••••••"
                       ) : summary?.equity == null ? (
                         messages.emptyValue
                       ) : (
@@ -401,42 +404,12 @@ export function ClientAreaAccountOverview({
               </p>
             ) : null}
           </div>
-          {/* <div className="flex flex-col gap-3 self-end">
-            <Link
-              href={resolveLocalizedHref(
-                locale,
-                "/client-area/account/deposit",
-              )}
-              className="flex h-16 w-20 flex-col items-center justify-center gap-0.5 rounded-2xl border border-yellow-400 bg-gradient-to-b from-yellow-300 to-orange-400 text-xs font-extrabold text-black"
-            >
-              <CircleDollarSign
-                aria-hidden="true"
-                className="h-6 w-6"
-                strokeWidth={2}
-              />
-              {messages.depositAction}
-            </Link>
-            <Link
-              href={resolveLocalizedHref(
-                locale,
-                "/client-area/account/withdrawal",
-              )}
-              className="flex h-16 w-20 flex-col items-center justify-center gap-0.5 rounded-2xl border border-yellow-400 bg-gradient-to-b from-yellow-300 to-orange-400 text-xs font-extrabold text-black"
-            >
-              <ArrowUpFromLine
-                aria-hidden="true"
-                className="h-6 w-6"
-                strokeWidth={2}
-              />
-              {messages.withdrawAction}
-            </Link>
-          </div> */}
         </div>
       </div>
 
       {shouldShowAccountMetrics && areAccountMetricsOpen ? (
         <div
-          className="relative rounded-[28px] border border-yellow-400 bg-linear-to-b from-zinc-900/50 via-black/50 to-black/50 backdrop-blur-xs p-5 text-white"
+          className="relative rounded-[28px] border border-yellow-400 bg-black bg-[url('/assets/BALANCE-CARD-HOME-DESKTOP.webp')] bg-cover bg-center p-5 text-white"
           id={accountMetricsId}
         >
           <h2 className="text-sm font-extrabold uppercase text-white">

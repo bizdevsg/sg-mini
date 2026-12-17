@@ -54,6 +54,8 @@ export const idClientArea: AppMessages["clientArea"] = {
     autoLiquidationLabel: "Auto Liquidation",
     effectiveMarginLabel: "Effective Margin",
     equityRatioLabel: "Equity Ratio",
+    showBalanceLabel: "Tampilkan saldo",
+    hideBalanceLabel: "Sembunyikan saldo",
   },
   homeTikTok: {
     description: "Tonton video terbaru pilihan dari Solid Gold Berjangka.",
@@ -73,7 +75,7 @@ export const idClientArea: AppMessages["clientArea"] = {
     marketMovementDescription:
       "Pantau harga terkini dari berbagai instrumen favorit.",
     allTransactionsLabel: "Semua Transaksi",
-    liveChartLabel: "Live Chart",
+    liveChartLabel: "Chart Live",
     viewTransactionsLabel: "Lihat Transaksi",
     panel: {
       buySell: "Buy / Sell",
@@ -84,7 +86,7 @@ export const idClientArea: AppMessages["clientArea"] = {
       historyEmpty: "Belum ada riwayat transaksi untuk akun ini.",
       historyError: "Riwayat belum bisa dimuat.",
       historyLoading: "Memuat riwayat...",
-      viewAllHistoryLabel: "Lihat semua riwayat",
+      viewAllHistoryLabel: "Lihat Selengkapnya...",
       next: "Berikutnya",
       page: "Halaman",
       positionsEmpty: "Belum ada posisi terbuka untuk akun ini.",
@@ -92,7 +94,7 @@ export const idClientArea: AppMessages["clientArea"] = {
       positionsLoading: "Memuat posisi...",
       previous: "Sebelumnya",
       retry: "Coba lagi",
-      tabs: { open: "Open Position", history: "Trade History" },
+      tabs: { open: "Posisi Terbuka", history: "Riwayat Transaksi" },
       totalFloating: "Total Floating P/L",
       totalPositions: "Total Posisi",
       unavailable: "Akun untuk mode ini tidak tersedia.",
@@ -237,6 +239,7 @@ export const idClientArea: AppMessages["clientArea"] = {
     label: "Navigasi client",
     navigationLabel: "Navigasi",
     backToWebsite: "Kembali ke Home",
+    upgradePromoLabel: "Upgrade Akun: unduh aplikasi Solid Gold",
     tradeCta: "Trade",
     navItems: [
       {
@@ -274,7 +277,7 @@ export const idClientArea: AppMessages["clientArea"] = {
   tradePilotPage: {
     loadingLabel: "Memuat Trade Pilot...",
     comingSoon: {
-      title: "Coming Soon",
+      title: "Segera Hadir",
       description:
         "Fitur baru sedang kami persiapkan untuk memberikan pengalaman yang lebih lengkap.",
     },
@@ -332,9 +335,9 @@ export const idClientArea: AppMessages["clientArea"] = {
       partnerLabel: "Layanan Teknologi Mitra PT Solid Gold Berjangka.",
       description:
         "Perangkat bantu navigasi pasar, analisis data, dan simulasi risiko berbasis kecerdasan buatan yang dikembangkan dan dioperasikan oleh TradePilot.id.",
-      poweredByLabel: "Powered by TradePilot.id",
+      poweredByLabel: "Didukung oleh TradePilot.id",
       quotaLabel: "Kuota Analisis",
-      quotaUnlimitedLabel: "Unlimited",
+      quotaUnlimitedLabel: "Tanpa batas",
       quotaResetLabel: "Reset {date}",
       sessionLabel: "Sesi Aktif",
       sessionClosedValue: "Pasar Tutup",
@@ -440,7 +443,7 @@ export const idClientArea: AppMessages["clientArea"] = {
         disclaimerFallback:
           "Hasil analisis TradePilot bersifat informasi dan edukasi, bukan ajakan atau jaminan keuntungan. Perdagangan berjangka memiliki risiko tinggi.",
         relevanceLabel: "Relevan hingga {time}",
-        pendingLabel: "Pending",
+        pendingLabel: "Menunggu",
         bullishLabel: "Bullish",
         bearishLabel: "Bearish",
         sidewaysLabel: "Sideways",
@@ -593,9 +596,9 @@ export const idClientArea: AppMessages["clientArea"] = {
       fundamentalContext: {
         title: "Konteks Fundamental",
         description: "Berita & event terkait analisis ini.",
-        refreshLabel: "Refresh fundamental",
+        refreshLabel: "Perbarui fundamental",
         latestNewsLabel: "Berita Terkini",
-        economicCalendarLabel: "Economic Insight",
+        economicCalendarLabel: "Kalender Ekonomi",
         learnLabel: "Pelajari",
         newsEmptyLabel: "Belum ada berita untuk ditampilkan.",
       },
@@ -630,9 +633,9 @@ export const idClientArea: AppMessages["clientArea"] = {
         tradingCapitalLabel: "Modal trading",
         lossLimitLabel: "Batas rugi",
         riskStyleLabel: "Gaya Risiko",
-        conservativeLabel: "Conservative",
+        conservativeLabel: "Konservatif",
         moderateLabel: "Moderat",
-        aggressiveLabel: "Aggressive",
+        aggressiveLabel: "Agresif",
         intradayNote:
           "Perhitungan ini khusus untuk posisi intraday (day trade); posisi overnight tidak tercakup.",
         snapshotLabel: "Snapshot candle analisis diambil",
@@ -671,7 +674,7 @@ export const idClientArea: AppMessages["clientArea"] = {
         initialEntryDescription: "Harga entry awal",
         stopLossLabel: "Stop Loss",
         finalStopLossDescription: "Satu SL final",
-        riskBudgetLabel: "Risk budget",
+        riskBudgetLabel: "Anggaran risiko",
         riskBudgetDescription: "{percentage}% dari batas {limit}",
         targetProfitLabel: "Target Profit",
         takeProfitOneShortLabel: "TP1",
@@ -854,11 +857,11 @@ export const idClientArea: AppMessages["clientArea"] = {
       stats: {
         totalAnalysis: "Total analisis",
         stillValid: "Masih valid",
-        expired: "Expired",
+        expired: "Kedaluwarsa",
         stopLoss: "Stop Loss",
         takeProfitOne: "Take Profit 1",
         takeProfitTwo: "Take Profit 2",
-        invalid: "Invalid",
+        invalid: "Tidak valid",
       },
       consistentTimeframeLabel: "Timeframe paling konsisten",
       mostExpiredLabel: "Paling sering expired",
@@ -871,13 +874,13 @@ export const idClientArea: AppMessages["clientArea"] = {
       viewHistoryLabel: "Lihat riwayat",
       timeframePerformanceTitle: "Performa per timeframe",
       timeframePerformanceDescription:
-        "Win rate membandingkan TP dengan TP + SL. Setup expired hanya masuk ke completion rate.",
+        "Win rate membandingkan TP dengan TP + SL. Setup kedaluwarsa hanya masuk ke completion rate.",
       timeframeColumnLabel: "Timeframe",
       sampleColumnLabel: "Sampel",
       validColumnLabel: "Masih valid",
-      expiredColumnLabel: "Expired",
+      expiredColumnLabel: "Kedaluwarsa",
       winRateColumnLabel: "Win rate",
-      completionColumnLabel: "Completion",
+      completionColumnLabel: "Penyelesaian",
     },
     guide: {
       title: "Panduan Trade Pilot",
@@ -887,9 +890,9 @@ export const idClientArea: AppMessages["clientArea"] = {
   },
   topbar: {
     activeLocaleLabel: "Aktif",
-    supportLabel: "Download Aplikasi Solid",
+    supportLabel: "Unduh Aplikasi Solid",
     supportPhone: "021-50996650",
-    logoutLabel: "Log Out",
+    logoutLabel: "Keluar",
     logoutModal: {
       title: "Keluar dari Client Area?",
       description:
@@ -964,7 +967,7 @@ export const idClientArea: AppMessages["clientArea"] = {
   },
   accountPage: {
     activeAccount: "Akun aktif",
-    backLabel: "Back",
+    backLabel: "Kembali",
     pendingSectionNote:
       "Detail untuk section ini menyusul. Untuk sekarang fokusnya baru di Data Pribadi.",
     saveLabel: "Simpan",
@@ -988,7 +991,7 @@ export const idClientArea: AppMessages["clientArea"] = {
       unavailable: "Data ini belum tersedia untuk ditampilkan.",
     },
     viewOnly: {
-      badge: "Secure",
+      badge: "Terverifikasi",
       profileLabel: "Profil Nasabah",
       personalDescription: "Identitas dan informasi kontak utama",
       purposeDescription: "Profil investasi dan tujuan transaksi",
@@ -1007,9 +1010,9 @@ export const idClientArea: AppMessages["clientArea"] = {
     },
     menuItems: {
       profile: "Profil",
-      referral: "Referral Code",
+      referral: "Referral Solid Circle",
       dailyStatement: "Daily Statement",
-      withdrawal: "Withdrawal",
+      withdrawal: "Penarikan",
       deposit: "Deposit",
     },
     accountCenter: {
@@ -1177,7 +1180,7 @@ export const idClientArea: AppMessages["clientArea"] = {
     preparingLabel: "Menyiapkan PDF",
     tabs: {
       account: "Account Statement",
-      open: "Open Position",
+      open: "Posisi Terbuka",
       settled: "Settled Statement",
     },
     status: {
@@ -1195,7 +1198,7 @@ export const idClientArea: AppMessages["clientArea"] = {
     labels: {
       accountNumber: "Account No.",
       aeCode: "AE Code",
-      date: "Date",
+      date: "Tanggal",
       previousBalance: "Previous Balance",
       marginMovement: "Margin In/Out",
       storageRollover: "Storage/Rollover",
@@ -1211,9 +1214,9 @@ export const idClientArea: AppMessages["clientArea"] = {
       marginRequired: "Margin Required",
       effectiveMargin: "Effective Margin",
       equityRate: "Equity Rate",
-      openPrice: "Open Price",
+      openPrice: "Harga Buka",
       marketPrice: "Market Price",
-      closePrice: "Close Price",
+      closePrice: "Harga Tutup",
     },
   },
   referralPage: {
@@ -1240,7 +1243,7 @@ export const idClientArea: AppMessages["clientArea"] = {
         "Informasi di NPWP harus terbaca jelas, tidak buram, dan tidak memantulkan cahaya.",
         "Pastikan NPWP milik Anda sendiri, bukan milik orang lain.",
       ],
-      upload: "Upload",
+      upload: "Unggah",
       replace: "Ganti file",
       remove: "Hapus",
       selected: "File dipilih:",
@@ -1288,7 +1291,7 @@ export const idClientArea: AppMessages["clientArea"] = {
       destinationBank: "Bank Tujuan Utama",
     },
     list: {
-      requestId: "Request ID",
+      requestId: "ID Permintaan",
       requestDate: "Tanggal Request",
       processedDate: "Diproses",
       destination: "Tujuan Dana",
@@ -1320,7 +1323,7 @@ export const idClientArea: AppMessages["clientArea"] = {
       sourceBank: "Bank Pengirim Utama",
     },
     list: {
-      requestId: "Request ID",
+      requestId: "ID Permintaan",
       requestDate: "Tanggal Request",
       processedDate: "Diproses",
       source: "Sumber Dana",
@@ -1366,6 +1369,7 @@ export const idClientArea: AppMessages["clientArea"] = {
     todayLabel: "Hari Ini",
     yesterdayLabel: "Kemarin",
     expiredLabel: "Kedaluwarsa",
+    activeLabel: "Aktif",
     viewInsightLabel: "Lihat Insight",
     insightTitle: "Market Insight",
     scrollLeftLabel: "Geser ke kiri",

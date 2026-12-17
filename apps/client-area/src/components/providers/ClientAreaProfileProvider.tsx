@@ -107,7 +107,11 @@ export function ClientAreaProfileProvider({
     [],
   );
 
-  const isProfileReady = customerProfileState.status === "ready";
+  // The photo does not depend on the full customer profile: accounts whose
+  // registration is incomplete get 409/404 there but can still have a photo.
+  // Wait until the profile request has settled (any outcome) so the two calls
+  // stay sequential through the shared request queue.
+  const isProfileReady = customerProfileState.status !== "loading";
 
   // The photo is optional: any failure (404 = no photo, network, etc.) simply
   // leaves photoUrl null so the placeholder icon stays. Fetched through the
