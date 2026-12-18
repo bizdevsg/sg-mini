@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ClientAreaNewsView } from "@/components/organisms/ClientAreaNewsView";
+import { ClientAreaRegulerNewsView } from "@/components/organisms/ClientAreaRegulerNewsView";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import { getNewsFeed } from "@/lib/news";
@@ -38,7 +38,7 @@ export default async function ClientAreaNewsPage({
   ]);
 
   return (
-    <ClientAreaNewsView
+    <ClientAreaRegulerNewsView
       articles={articles}
       breakingNews={breakingNews}
       locale={locales}

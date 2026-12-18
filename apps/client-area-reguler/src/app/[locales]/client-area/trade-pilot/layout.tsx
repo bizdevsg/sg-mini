@@ -5,9 +5,9 @@ import {
   assertValidLocale,
   type ClientAreaSubpageProps,
 } from "@/app/[locales]/client-area/client-area-page.shared";
-import { ClientAreaShell } from "@/components/organisms/ClientAreaShell";
-import { ClientAreaTradePilotAccessDenied } from "@/components/organisms/ClientAreaTradePilotAccessDenied";
-import { ClientAreaTradePilotComingSoon } from "@/components/organisms/ClientAreaTradePilotComingSoon";
+import { ClientAreaRegulerShell } from "@/components/organisms/ClientAreaRegulerShell";
+import { ClientAreaRegulerTradePilotAccessDenied } from "@/components/organisms/ClientAreaRegulerTradePilotAccessDenied";
+import { ClientAreaRegulerTradePilotComingSoon } from "@/components/organisms/ClientAreaRegulerTradePilotComingSoon";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { isTradePilotEnabled } from "@/lib/client-area-config";
 import {
@@ -35,18 +35,18 @@ export default async function ClientAreaTradePilotLayout({
       getMessages(locales).clientArea.tradePilotPage.comingSoon;
 
     return (
-      <ClientAreaShell
+      <ClientAreaRegulerShell
         activeTab="trade-pilot"
         locale={locales}
         showHeaderTicker={false}
       >
         <div className="trade-pilot-theme">
-          <ClientAreaTradePilotComingSoon
+          <ClientAreaRegulerTradePilotComingSoon
             description={comingSoonCopy.description}
             title={comingSoonCopy.title}
           />
         </div>
-      </ClientAreaShell>
+      </ClientAreaRegulerShell>
     );
   }
 
@@ -68,7 +68,7 @@ export default async function ClientAreaTradePilotLayout({
     : accessCopy.deniedDescription;
 
   return (
-    <ClientAreaShell
+    <ClientAreaRegulerShell
       activeTab="trade-pilot"
       locale={locales}
       showHeaderTicker={false}
@@ -77,7 +77,7 @@ export default async function ClientAreaTradePilotLayout({
         {access.allowed && requestedModeAvailable ? (
           children
         ) : (
-          <ClientAreaTradePilotAccessDenied
+          <ClientAreaRegulerTradePilotAccessDenied
             berandaBack={accessCopy.berandaBack}
             description={deniedDescription}
             href={`/${locales}/client-area`}
@@ -85,6 +85,6 @@ export default async function ClientAreaTradePilotLayout({
           />
         )}
       </div>
-    </ClientAreaShell>
+    </ClientAreaRegulerShell>
   );
 }

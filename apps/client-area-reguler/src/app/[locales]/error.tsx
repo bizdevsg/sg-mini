@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-import { ButtonLink } from "@/components/atoms/ButtonLink";
-import { FallbackPanel } from "@/components/organisms/FallbackPanel";
+import { ClientAreaRegulerButtonLink } from "@/components/atoms/ClientAreaRegulerButtonLink";
+import { ClientAreaRegulerFallbackPanel } from "@/components/organisms/ClientAreaRegulerFallbackPanel";
 import {
   getRouteFallbackCopy,
   resolveFallbackLocaleFromPathname,
@@ -29,7 +29,7 @@ export default function LocalizedError({
 
   return (
     <main className="mx-auto w-full max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
-      <FallbackPanel
+      <ClientAreaRegulerFallbackPanel
         badge={copy.siteError.badge}
         title={copy.siteError.title}
         description={copy.siteError.description}
@@ -48,9 +48,9 @@ export default function LocalizedError({
           </button>
         }
         secondaryAction={
-          <ButtonLink href={`/${locale}`} variant="dark">
+          <ClientAreaRegulerButtonLink href={`/${locale}`} variant="dark">
             {copy.siteError.secondaryLabel}
-          </ButtonLink>
+          </ClientAreaRegulerButtonLink>
         }
       />
     </main>

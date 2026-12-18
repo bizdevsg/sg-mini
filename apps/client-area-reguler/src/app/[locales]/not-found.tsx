@@ -3,8 +3,8 @@
 import { PUBLIC_WEBSITE_URL } from "@/lib/env";
 import { usePathname } from "next/navigation";
 
-import { ButtonLink } from "@/components/atoms/ButtonLink";
-import { FallbackPanel } from "@/components/organisms/FallbackPanel";
+import { ClientAreaRegulerButtonLink } from "@/components/atoms/ClientAreaRegulerButtonLink";
+import { ClientAreaRegulerFallbackPanel } from "@/components/organisms/ClientAreaRegulerFallbackPanel";
 import {
   getRouteFallbackCopy,
   resolveFallbackLocaleFromPathname,
@@ -17,18 +17,18 @@ export default function LocalizedNotFound() {
 
   return (
     <main className="mx-auto w-full max-w-8xl px-5 py-12 sm:px-8 sm:py-16 mt-5">
-      <FallbackPanel
+      <ClientAreaRegulerFallbackPanel
         badge={copy.badge}
         code="404"
         title={copy.title}
         description={copy.description}
         primaryAction={
-          <ButtonLink href={`/${locale}`}>{copy.primaryLabel}</ButtonLink>
+          <ClientAreaRegulerButtonLink href={`/${locale}`}>{copy.primaryLabel}</ClientAreaRegulerButtonLink>
         }
         secondaryAction={
-          <ButtonLink href={`${PUBLIC_WEBSITE_URL}/${locale}/news`} variant="dark">
+          <ClientAreaRegulerButtonLink href={`${PUBLIC_WEBSITE_URL}/${locale}/news`} variant="dark">
             {copy.secondaryLabel}
-          </ButtonLink>
+          </ClientAreaRegulerButtonLink>
         }
       />
     </main>

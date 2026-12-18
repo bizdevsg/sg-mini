@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ClientAreaAccountView } from "@/components/organisms/ClientAreaAccountView";
+import { ClientAreaRegulerAccountView } from "@/components/organisms/ClientAreaRegulerAccountView";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import {
@@ -33,5 +33,5 @@ export default async function ClientAreaAccountPage({
   await requireClientAreaSession(locales);
   const breakingNews = await getClientAreaBreakingNews(locales);
 
-  return <ClientAreaAccountView breakingNews={breakingNews} locale={locales} />;
+  return <ClientAreaRegulerAccountView breakingNews={breakingNews} locale={locales} />;
 }

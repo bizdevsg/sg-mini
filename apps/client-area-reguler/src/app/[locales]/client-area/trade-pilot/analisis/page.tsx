@@ -6,7 +6,7 @@ import {
   generateClientAreaStaticParams,
   type ClientAreaSubpageProps,
 } from "@/app/[locales]/client-area/client-area-page.shared";
-import { ClientAreaTradePilotPanel } from "@/components/organisms/ClientAreaTradePilotPanel";
+import { ClientAreaRegulerTradePilotPanel } from "@/components/organisms/ClientAreaRegulerTradePilotPanel";
 import {
   createEmptyEconomicCalendarRange,
   getEconomicCalendarRange,
@@ -56,7 +56,7 @@ export default async function ClientAreaTradePilotAnalysisPage({
     ]);
 
   return (
-    <ClientAreaTradePilotPanel
+    <ClientAreaRegulerTradePilotPanel
       copy={tradePilotPage.analysis}
       bootstrap={bootstrap}
       initialAnalysisId={firstParam(query.analysisId)}

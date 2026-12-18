@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
-import { ClientAreaLoginPage } from "@/components/organisms/ClientAreaLoginPage";
+import { ClientAreaRegulerLoginPage } from "@/components/organisms/ClientAreaRegulerLoginPage";
 import { redirectAuthenticatedClientAreaUser } from "@/lib/client-area-auth";
 import { PUBLIC_RECAPTCHA_SITE_KEY } from "@/lib/env";
 import { buildPrivateMetadata } from "@/lib/metadata";
@@ -63,7 +63,7 @@ export default async function ClientAreaLoginRoute({
   const requestHostname = resolveRequestHostname(requestHeaders);
 
   return (
-    <ClientAreaLoginPage
+    <ClientAreaRegulerLoginPage
       isRecaptchaEnabled={isRecaptchaEnabled(requestHostname)}
       isRecaptchaRequired={isRecaptchaRequired(requestHostname)}
       locale={locales}

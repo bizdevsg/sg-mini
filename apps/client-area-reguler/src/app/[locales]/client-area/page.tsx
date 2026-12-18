@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { ClientAreaDashboard } from "@/components/organisms/ClientAreaDashboard";
+import { ClientAreaRegulerDashboard } from "@/components/organisms/ClientAreaRegulerDashboard";
 import { getBannerRecords } from "@/lib/banner";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
@@ -74,7 +74,7 @@ export default async function ClientAreaPage({
     ]);
 
   return (
-    <ClientAreaDashboard
+    <ClientAreaRegulerDashboard
       breakingNews={breakingNews}
       economicCalendarEvents={economicCalendarToday.events}
       initialBanners={initialBanners}

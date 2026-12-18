@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
-import { ClientAreaAccountReferralView } from "@/components/organisms/ClientAreaAccountReferralView";
+import { ClientAreaRegulerAccountReferralView } from "@/components/organisms/ClientAreaRegulerAccountReferralView";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import { CLIENT_AREA_REFERRAL_ENABLED } from "@/lib/client-area-features";
@@ -52,7 +52,7 @@ export default async function ClientAreaAccountReferralPage({
   const breakingNews = await getClientAreaBreakingNews(locales);
 
   return (
-    <ClientAreaAccountReferralView
+    <ClientAreaRegulerAccountReferralView
       breakingNews={breakingNews}
       locale={locales}
     />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ClientAreaAccountDepositHistoryView } from "@/components/organisms/ClientAreaAccountDepositHistoryView";
+import { ClientAreaRegulerAccountDepositHistoryView } from "@/components/organisms/ClientAreaRegulerAccountDepositHistoryView";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import { buildPrivateMetadata } from "@/lib/metadata";
@@ -44,7 +44,7 @@ export default async function ClientAreaAccountDepositHistoryPage({
   const breakingNews = await getClientAreaBreakingNews(locales);
 
   return (
-    <ClientAreaAccountDepositHistoryView
+    <ClientAreaRegulerAccountDepositHistoryView
       breakingNews={breakingNews}
       locale={locales}
     />
