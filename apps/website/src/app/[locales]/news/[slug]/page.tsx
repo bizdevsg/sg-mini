@@ -51,9 +51,9 @@ function resolveDetailArticle(
 
   return feedArticle
     ? {
-      article: createNewsDetailFromFeedArticle(feedArticle, locale),
-      matchedFeedArticle: feedArticle,
-    }
+        article: createNewsDetailFromFeedArticle(feedArticle, locale),
+        matchedFeedArticle: feedArticle,
+      }
     : null;
 }
 
@@ -64,7 +64,10 @@ export async function generateMetadata({
   assertValidLocale(locales);
 
   const [{ article: detailedArticle }, { articles: feedArticles }] =
-    await Promise.all([getNewsArticleBySlug(locales, slug), getNewsFeed(locales)]);
+    await Promise.all([
+      getNewsArticleBySlug(locales, slug),
+      getNewsFeed(locales),
+    ]);
   const article = resolveDetailArticle(
     locales,
     slug,
@@ -124,9 +127,13 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
       candidate.category === article.article.category,
   );
 
-  const relatedArticles = (
-    relatedCandidates.length ? relatedCandidates : nonCurrentArticles
-  ).slice(0, 4);
+  // Utamakan artikel sedekat kategori, lalu isi sisa slot (maks. 4) dengan artikel terbaru lain.
+  const relatedArticles = [
+    ...relatedCandidates,
+    ...nonCurrentArticles.filter(
+      (candidate) => !relatedCandidates.includes(candidate),
+    ),
+  ].slice(0, 4);
 
   const latestArticles = nonCurrentArticles.slice(0, 4);
 
