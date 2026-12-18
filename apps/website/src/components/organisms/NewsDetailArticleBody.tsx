@@ -2,14 +2,19 @@ import { ScrollReveal } from "../molecules/ScrollReveal";
 
 type NewsDetailArticleBodyProps = {
   bodyHtml: string;
+  justify?: boolean;
 };
 
-export function NewsDetailArticleBody({ bodyHtml }: NewsDetailArticleBodyProps) {
+export function NewsDetailArticleBody({
+  bodyHtml,
+  justify = false,
+}: NewsDetailArticleBodyProps) {
   return (
     <ScrollReveal effect="fade-right">
       <article
         className={[
           "text-sm leading-7 text-zinc-200 sm:text-base sm:leading-8",
+          justify ? "text-justify" : "",
           "[&_*]:text-inherit",
           "[&_h1]:mb-5 [&_h1]:text-2xl [&_h1]:font-semibold [&_h1]:leading-tight [&_h1]:text-white sm:[&_h1]:text-3xl",
           "[&_h2]:mb-4 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:leading-tight [&_h2]:text-white sm:[&_h2]:text-2xl",
