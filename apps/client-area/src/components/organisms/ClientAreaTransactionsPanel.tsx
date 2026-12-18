@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ClientAreaTransactionNotice } from "@/components/atoms/ClientAreaTransactionNotice";
 import { ClientAreaTransactionEmptyState } from "@/components/molecules/ClientAreaTransactionEmptyState";
 import { ClientAreaTransactionPagination } from "@/components/molecules/ClientAreaTransactionPagination";
+import { ClientAreaTransactionSkeleton } from "@/components/molecules/ClientAreaTransactionSkeleton";
 import { ClientAreaSectionHeader } from "@/components/molecules/ClientAreaSectionHeader";
 import { ClientAreaTransactionSummary } from "@/components/molecules/ClientAreaTransactionSummary";
 import { ClientAreaTradeHistoryRow } from "@/components/molecules/ClientAreaTradeHistoryRow";
@@ -108,9 +109,7 @@ export function ClientAreaTransactionsPanel({
       )}
 
       <div
-        className={
-          listOnly ? "" : "rounded-lg border border-zinc-500/20 p-4"
-        }
+        className={listOnly ? "" : "rounded-lg border border-zinc-500/20 p-4"}
       >
         {activeTab === "open" ? (
           <div className="space-y-4">
@@ -129,12 +128,12 @@ export function ClientAreaTransactionsPanel({
             >
               {positionsStatus === "ready"
                 ? positions.map((item) => (
-                  <ClientAreaTransactionRow
-                    key={item.id}
-                    item={item}
-                    locale={locale}
-                  />
-                ))
+                    <ClientAreaTransactionRow
+                      key={item.id}
+                      item={item}
+                      locale={locale}
+                    />
+                  ))
                 : null}
 
               {positionsStatus === "ready" && positions.length === 0 ? (
@@ -146,19 +145,24 @@ export function ClientAreaTransactionsPanel({
                   }
                   imageAlt={labels.emptyImageAlt}
                   message={labels.positionsEmpty}
-                  onAction={transactionFilter ? onShowAllTransactions : undefined}
+                  onAction={
+                    transactionFilter ? onShowAllTransactions : undefined
+                  }
                   title={labels.emptyTitle}
                 />
               ) : null}
               {positionsStatus === "loading" ? (
-                <ClientAreaTransactionNotice>
-                  {labels.positionsLoading}
-                </ClientAreaTransactionNotice>
+                <ClientAreaTransactionSkeleton
+                  count={listOnly ? 3 : 2}
+                  label={labels.positionsLoading}
+                />
               ) : null}
               {positionsStatus === "unavailable" ? (
-                <ClientAreaTransactionNotice>
-                  {labels.unavailable}
-                </ClientAreaTransactionNotice>
+                <ClientAreaTransactionEmptyState
+                  imageAlt={labels.emptyImageAlt}
+                  message={labels.unavailable}
+                  title={labels.emptyTitle}
+                />
               ) : null}
               {positionsStatus === "error" ? (
                 <ClientAreaTransactionNotice
@@ -195,12 +199,12 @@ export function ClientAreaTransactionsPanel({
 
             {historyStatus === "ready"
               ? transactionHistory.map((item) => (
-                <ClientAreaTradeHistoryRow
-                  key={item.id}
-                  item={item}
-                  locale={locale}
-                />
-              ))
+                  <ClientAreaTradeHistoryRow
+                    key={item.id}
+                    item={item}
+                    locale={locale}
+                  />
+                ))
               : null}
 
             {historyStatus === "ready" && transactionHistory.length === 0 ? (
