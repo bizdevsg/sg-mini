@@ -114,7 +114,19 @@ export function ClientAreaTransactionsPanel({
       >
         {activeTab === "open" ? (
           <div className="space-y-4">
-            <div className="space-y-3">
+            {/* Mode listOnly (Home): tinggi minimal setara 3 card (~165px + gap 12px)
+                supaya layout tidak melompat saat data kosong/sedikit. */}
+            <div
+              className={
+                listOnly
+                  ? `flex flex-col gap-3 sm:min-h-[519px] ${
+                      positionsStatus === "ready" && positions.length > 0
+                        ? "justify-start"
+                        : "justify-center"
+                    }`
+                  : "space-y-3"
+              }
+            >
               {positionsStatus === "ready"
                 ? positions.map((item) => (
                   <ClientAreaTransactionRow
