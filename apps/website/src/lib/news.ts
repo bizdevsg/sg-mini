@@ -287,7 +287,18 @@ function sanitizeArticleHtml(content: string) {
       /\s+(href|src)\s*=\s*(?:"\s*javascript:[\s\S]*?"|'\s*javascript:[\s\S]*?'|javascript:[^\s>]+)/gi,
       "",
     )
-    .replace(/\s+style\s*=\s*(?:"[\s\S]*?"|'[\s\S]*?'|[^\s>]+)/gi, "")
+    // Buang semua inline style kecuali text-align (agar justify/center dari CMS tetap jalan).
+    .replace(
+      /\s+style\s*=\s*(?:"([\s\S]*?)"|'([\s\S]*?)'|[^\s>]+)/gi,
+      (_match, doubleQuoted?: string, singleQuoted?: string) => {
+        const value = doubleQuoted ?? singleQuoted ?? "";
+        const align = value.match(
+          /text-align\s*:\s*(left|right|center|justify)/i,
+        );
+
+        return align ? ` style="text-align: ${align[1].toLowerCase()}"` : "";
+      },
+    )
     .replace(/\s+class\s*=\s*(?:"[\s\S]*?"|'[\s\S]*?'|[^\s>]+)/gi, "")
     .replace(/\s+color\s*=\s*(?:"[\s\S]*?"|'[\s\S]*?'|[^\s>]+)/gi, "")
     .replace(/<\/?font\b[^>]*>/gi, "");
