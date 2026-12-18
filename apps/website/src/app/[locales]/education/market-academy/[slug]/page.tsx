@@ -154,7 +154,10 @@ export default async function MarketAcademyDetailPage({
       </ScrollReveal>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <NewsDetailArticleBody bodyHtml={resolvedArticle.article.bodyHtml} />
+        <NewsDetailArticleBody
+          bodyHtml={resolvedArticle.article.bodyHtml}
+          justify
+        />
 
         <NewsDetailSidebar
           relatedArticles={relatedArticles}
