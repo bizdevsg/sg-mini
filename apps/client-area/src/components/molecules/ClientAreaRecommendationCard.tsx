@@ -39,9 +39,10 @@ export function ClientAreaRecommendationCard({
   const symbolCode = item.code ?? item.name;
 
   const content = (
-    <>
-      <div className="flex items-center gap-3 sm:gap-4">
-        <div className="flex min-w-0 items-center gap-2.5">
+    <div className="flex flex-col gap-3.5">
+      {/* Baris atas: identitas instrumen + perubahan harga */}
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
           {symbolCode ? (
             <LiveQuoteInstrumentIcon symbol={symbolCode} img_variant="sm" />
           ) : (
@@ -52,7 +53,7 @@ export function ClientAreaRecommendationCard({
             </div>
           )}
           <div className="min-w-0">
-            <h3 className="truncate text-xs font-extrabold text-zinc-200 sm:text-sm">
+            <h3 className="truncate text-sm font-extrabold text-zinc-100">
               {item.symbol}
             </h3>
             <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
@@ -68,28 +69,36 @@ export function ClientAreaRecommendationCard({
           </div>
         </div>
 
-        <div className="min-w-0 flex-1 border-l border-zinc-800/50 pl-3 sm:pl-4">
+        <span
+          className={`inline-flex shrink-0 items-center gap-1 rounded-full bg-white/[0.05] px-2 py-1 text-xs font-bold ${signal?.className ?? "text-zinc-500"}`}
+        >
+          {SignalIcon ? <SignalIcon className="h-3 w-3" /> : null}
+          {item.change === null ? "-" : formatSignedPercent(item.change)}
+        </span>
+      </div>
+
+      {/* Baris bawah: harga penuh + status live */}
+      <div className="flex items-end justify-between gap-3 border-t border-zinc-800/60 pt-3">
+        <div className="min-w-0">
           <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
             {priceLabel}
           </p>
-          <p className="truncate text-base font-bold tracking-tight text-zinc-100 sm:text-xl">
+          <p className="whitespace-nowrap text-xl font-bold tracking-tight text-zinc-100">
             {item.bid === null ? "-" : formatUsd(item.bid)}
           </p>
         </div>
 
-        <div className="shrink-0 text-right">
-          <span
-            className={`flex items-center justify-end gap-1 text-xs font-bold sm:text-sm ${signal?.className ?? "text-zinc-500"}`}
-          >
-            {SignalIcon ? <SignalIcon className="h-3 w-3" /> : null}
-            {item.change === null ? "-" : formatSignedPercent(item.change)}
+        {item.bid !== null ? (
+          <span className="mb-1 inline-flex shrink-0 items-center gap-1.5 text-[10px] font-medium text-zinc-500">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400 motion-reduce:animate-none"
+            />
+            {liveTickLabel}
           </span>
-          {item.bid !== null ? (
-            <span className="text-[9px] text-zinc-500">{liveTickLabel}</span>
-          ) : null}
-        </div>
+        ) : null}
       </div>
-    </>
+    </div>
   );
 
   const className = `group relative w-full overflow-hidden rounded-2xl border bg-zinc-900/80 p-4 text-left transition-all ${isSelected

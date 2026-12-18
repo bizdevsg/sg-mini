@@ -10,7 +10,10 @@ import { ClientAreaDesktopSidebarNav } from "@/components/molecules/ClientAreaDe
 import { ClientAreaDateTime } from "@/components/molecules/ClientAreaDateTime";
 import { ClientAreaLiveToast } from "@/components/molecules/ClientAreaLiveToast";
 import { ClientAreaLogoutModal } from "@/components/molecules/ClientAreaLogoutModal";
-import { ClientAreaNotificationMenu } from "@/components/molecules/ClientAreaNotificationMenu";
+import {
+  ClientAreaNotificationMenu,
+  type ClientAreaNewsNotification,
+} from "@/components/molecules/ClientAreaNotificationMenu";
 import { ClientAreaProfileMenu } from "@/components/molecules/ClientAreaProfileMenu";
 import { useClientAreaProfile } from "@/components/providers/ClientAreaProfileProvider";
 import { getSidebarIconMap } from "@/components/organisms/client-area.shared";
@@ -22,6 +25,7 @@ import { PUBLIC_WEBSITE_URL } from "@/lib/env";
 type ClientAreaAdminFrameProps = {
   children: ReactNode;
   locale: AppLocale;
+  newsNotifications?: ClientAreaNewsNotification[];
   tradePilotEnabled: boolean;
 };
 
@@ -55,6 +59,7 @@ function resolveActiveTab(pathname: string): TabId {
 export function ClientAreaAdminFrame({
   children,
   locale,
+  newsNotifications,
   tradePilotEnabled,
 }: ClientAreaAdminFrameProps) {
   const profile = useClientAreaProfile();
@@ -175,6 +180,7 @@ export function ClientAreaAdminFrame({
               activeLiveSessions={activeLiveSessions}
               copy={clientArea.topbar.notifications}
               locale={locale}
+              newsNotifications={newsNotifications}
             />
 
             <HeaderActions

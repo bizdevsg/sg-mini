@@ -9,7 +9,23 @@ import {
   EyeOff,
   X,
 } from "lucide-react";
-import { useId, useState } from "react";
+import { useId, useState, useSyncExternalStore } from "react";
+
+const MOBILE_VIEWPORT_QUERY = "(max-width: 767px)";
+
+function subscribeMobileViewport(onChange: () => void) {
+  const mediaQuery = window.matchMedia(MOBILE_VIEWPORT_QUERY);
+  mediaQuery.addEventListener("change", onChange);
+  return () => mediaQuery.removeEventListener("change", onChange);
+}
+
+function getMobileViewportSnapshot() {
+  return window.matchMedia(MOBILE_VIEWPORT_QUERY).matches;
+}
+
+function getMobileViewportServerSnapshot() {
+  return false;
+}
 
 import { AppDownloadModalTriggerButton } from "@/components/molecules/AppDownloadModalTriggerButton";
 import { ClientAreaAccountMetricRow } from "@/components/molecules/ClientAreaAccountMetricRow";
@@ -121,7 +137,17 @@ export function ClientAreaAccountOverview({
 }: ClientAreaAccountOverviewProps) {
   const profile = useClientAreaProfile();
   const accountMetricsId = useId();
-  const [areAccountMetricsOpen, setAreAccountMetricsOpen] = useState(true);
+  // Default: tertutup di mobile, terbuka di desktop. Setelah user menekan toggle,
+  // pilihan manualnya yang dipakai.
+  const isMobileViewport = useSyncExternalStore(
+    subscribeMobileViewport,
+    getMobileViewportSnapshot,
+    getMobileViewportServerSnapshot,
+  );
+  const [manualAccountMetricsOpen, setManualAccountMetricsOpen] = useState<
+    boolean | null
+  >(null);
+  const areAccountMetricsOpen = manualAccountMetricsOpen ?? !isMobileViewport;
   const [isBalanceHidden, setIsBalanceHidden] = useState(false);
   const summary = summaryState.status === "ready" ? summaryState.account : null;
   const isLoading = summaryState.status === "loading";
@@ -164,7 +190,7 @@ export function ClientAreaAccountOverview({
           type="button"
           aria-controls={accountMetricsId}
           aria-expanded={areAccountMetricsOpen}
-          onClick={() => setAreAccountMetricsOpen((open) => !open)}
+          onClick={() => setManualAccountMetricsOpen(!areAccountMetricsOpen)}
           className="absolute -right-px -top-px z-10 flex items-center gap-2 rounded-bl-[28px] rounded-tr-[28px] border-b border-l border-yellow-400 bg-black pb-2 pl-2 pr-0 pt-0 cursor-pointer"
         >
           <span

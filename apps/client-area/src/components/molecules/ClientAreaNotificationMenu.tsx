@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Bell, BellOff, CheckCheck, Radio } from "lucide-react";
+import { Bell, BellOff, CheckCheck, Newspaper, Radio } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 import type { AppLocale, AppMessages } from "@/locales";
@@ -17,10 +17,19 @@ const MAX_STORED_NOTIFICATIONS = 100;
 type ClientAreaNotificationCopy =
   AppMessages["clientArea"]["topbar"]["notifications"];
 
+export type ClientAreaNewsNotification = {
+  id: string;
+  publishedAt: string;
+  slug: string;
+  summary: string;
+  title: string;
+};
+
 type ClientAreaNotificationMenuProps = {
   activeLiveSessions: ClientAreaActiveLiveSession[];
   copy: ClientAreaNotificationCopy;
   locale: AppLocale;
+  newsNotifications?: ClientAreaNewsNotification[];
 };
 
 type ClientAreaNotificationItem = {
@@ -28,9 +37,37 @@ type ClientAreaNotificationItem = {
   href: string;
   id: string;
   isActive: boolean;
+  kind: "live" | "news";
+  sortTime: number;
   timeLabel: string;
   title: string;
 };
+
+function getStoredNotificationTime(notification: StoredLiveNotification) {
+  const hour = String(notification.hour).padStart(2, "0");
+  const minute = String(notification.minute).padStart(2, "0");
+  const time = new Date(
+    `${notification.dateKey}T${hour}:${minute}:00+07:00`,
+  ).getTime();
+
+  return Number.isNaN(time) ? 0 : time;
+}
+
+function formatNewsTimeLabel(publishedAt: string, locale: AppLocale) {
+  const date = new Date(publishedAt);
+
+  if (Number.isNaN(date.getTime())) return "";
+
+  return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-US", {
+    day: "numeric",
+    hour: "2-digit",
+    hourCycle: "h23",
+    minute: "2-digit",
+    month: "short",
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+  }).format(date);
+}
 
 type StoredLiveNotification = Pick<
   ClientAreaActiveLiveSession,
@@ -179,6 +216,7 @@ export function ClientAreaNotificationMenu({
   activeLiveSessions,
   copy,
   locale,
+  newsNotifications = [],
 }: ClientAreaNotificationMenuProps) {
   const pathname = usePathname();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -191,9 +229,9 @@ export function ClientAreaNotificationMenu({
     () => new Set(activeLiveSessions.map((session) => session.occurrenceId)),
     [activeLiveSessions],
   );
-  const items = useMemo<ClientAreaNotificationItem[]>(
-    () =>
-      notificationHistory.map((notification) => {
+  const items = useMemo<ClientAreaNotificationItem[]>(() => {
+    const liveItems = notificationHistory.map<ClientAreaNotificationItem>(
+      (notification) => {
         const isActive = activeNotificationIds.has(notification.occurrenceId);
 
         return {
@@ -203,6 +241,8 @@ export function ClientAreaNotificationMenu({
           href: notification.href,
           id: notification.occurrenceId,
           isActive,
+          kind: "live",
+          sortTime: getStoredNotificationTime(notification),
           timeLabel: isActive
             ? copy.scheduledLive.timeLabel
             : formatHistoryTimeLabel(notification, locale),
@@ -214,9 +254,31 @@ export function ClientAreaNotificationMenu({
             notification.channelName,
           ),
         };
-      }),
-    [activeNotificationIds, copy, locale, notificationHistory],
-  );
+      },
+    );
+    const newsItems = newsNotifications.map<ClientAreaNotificationItem>(
+      (article) => {
+        const publishedTime = new Date(article.publishedAt).getTime();
+
+        return {
+          description: article.summary,
+          href: `/${locale}/client-area/news/${article.slug}`,
+          id: `news-${article.id}`,
+          isActive: false,
+          kind: "news",
+          sortTime: Number.isNaN(publishedTime) ? 0 : publishedTime,
+          timeLabel: formatNewsTimeLabel(article.publishedAt, locale),
+          title: article.title,
+        };
+      },
+    );
+
+    // Live yang sedang berlangsung selalu di atas, sisanya urut terbaru.
+    return [...liveItems, ...newsItems].sort((left, right) => {
+      if (left.isActive !== right.isActive) return left.isActive ? -1 : 1;
+      return right.sortTime - left.sortTime;
+    });
+  }, [activeNotificationIds, copy, locale, newsNotifications, notificationHistory]);
   const unreadCount = useMemo(
     () => items.filter((item) => !readIds.includes(item.id)).length,
     [items, readIds],
@@ -361,15 +423,23 @@ export function ClientAreaNotificationMenu({
               const itemContent = (
                 <>
                   <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${item.isActive ? "bg-red-500/15 text-red-400" : "bg-white/[0.05] text-zinc-500"}`}
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${item.isActive ? "bg-red-500/15 text-red-400" : item.kind === "news" ? "bg-amber-500/10 text-amber-400" : "bg-white/[0.05] text-zinc-500"}`}
                   >
-                    <Radio className="h-4 w-4" />
+                    {item.kind === "news" ? (
+                      <Newspaper className="h-4 w-4" />
+                    ) : (
+                      <Radio className="h-4 w-4" />
+                    )}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-bold text-zinc-100">
+                    <span
+                      className={`text-xs font-bold text-zinc-100 ${item.kind === "news" ? "line-clamp-2" : "block"}`}
+                    >
                       {item.title}
                     </span>
-                    <span className="mt-1 block text-[11px] leading-4 text-zinc-400">
+                    <span
+                      className={`mt-1 text-[11px] leading-4 text-zinc-400 ${item.kind === "news" ? "line-clamp-2" : "block"}`}
+                    >
                       {item.description}
                     </span>
                   </span>
@@ -385,9 +455,9 @@ export function ClientAreaNotificationMenu({
                   href={item.href}
                   key={item.id}
                   onClick={() => markAsRead(item.id)}
-                  rel="noreferrer"
+                  rel={item.kind === "live" ? "noreferrer" : undefined}
                   role="menuitem"
-                  target="_blank"
+                  target={item.kind === "live" ? "_blank" : undefined}
                 >
                   {itemContent}
                 </a>

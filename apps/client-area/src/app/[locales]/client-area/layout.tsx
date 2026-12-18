@@ -18,7 +18,10 @@ import {
 import { getClientAreaSessionState } from "@/lib/client-area-auth";
 import { getWebsiteFeatureConfig } from "@/lib/client-area-config";
 import { ACCOUNT_SUMMARY_SOURCE } from "@/lib/env";
+import { getNewsFeed } from "@/lib/news";
 import { getMessages, isSupportedLocale, type AppLocale } from "@/locales";
+
+const NEWS_NOTIFICATION_LIMIT = 5;
 
 type ClientAreaLayoutProps = {
   children: ReactNode;
@@ -83,6 +86,18 @@ export default async function ClientAreaLayout({
     );
   }
 
+  // Berita terbaru ikut tampil di menu notifikasi; gagal ambil feed tidak boleh memblokir layout.
+  const newsFeed = await getNewsFeed(locale, NEWS_NOTIFICATION_LIMIT).catch(
+    () => ({ articles: [] }),
+  );
+  const newsNotifications = newsFeed.articles.map((article) => ({
+    id: article.id,
+    publishedAt: article.publishedAt,
+    slug: article.slug,
+    summary: article.summary,
+    title: article.title,
+  }));
+
   return (
     <ClientAreaAccountModeProvider
       key="signed-in"
@@ -92,6 +107,7 @@ export default async function ClientAreaLayout({
         <ClientAreaAccountSummarySourceProvider source={ACCOUNT_SUMMARY_SOURCE}>
           <PageTemplate
             locale={locale}
+            newsNotifications={newsNotifications}
             tradePilotEnabled={featureConfig.tradePilotEnabled}
           >
             <ClientAreaSessionTimeout locale={locale} />
