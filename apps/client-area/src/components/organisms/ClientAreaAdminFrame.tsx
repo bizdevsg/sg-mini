@@ -10,7 +10,10 @@ import { ClientAreaDesktopSidebarNav } from "@/components/molecules/ClientAreaDe
 import { ClientAreaDateTime } from "@/components/molecules/ClientAreaDateTime";
 import { ClientAreaLiveToast } from "@/components/molecules/ClientAreaLiveToast";
 import { ClientAreaLogoutModal } from "@/components/molecules/ClientAreaLogoutModal";
-import { ClientAreaNotificationMenu } from "@/components/molecules/ClientAreaNotificationMenu";
+import {
+  ClientAreaNotificationMenu,
+  type ClientAreaNewsNotification,
+} from "@/components/molecules/ClientAreaNotificationMenu";
 import { ClientAreaProfileMenu } from "@/components/molecules/ClientAreaProfileMenu";
 import { useClientAreaProfile } from "@/components/providers/ClientAreaProfileProvider";
 import { getSidebarIconMap } from "@/components/organisms/client-area.shared";
@@ -22,6 +25,7 @@ import { PUBLIC_WEBSITE_URL } from "@/lib/env";
 type ClientAreaAdminFrameProps = {
   children: ReactNode;
   locale: AppLocale;
+  newsNotifications?: ClientAreaNewsNotification[];
   tradePilotEnabled: boolean;
 };
 
@@ -55,6 +59,7 @@ function resolveActiveTab(pathname: string): TabId {
 export function ClientAreaAdminFrame({
   children,
   locale,
+  newsNotifications,
   tradePilotEnabled,
 }: ClientAreaAdminFrameProps) {
   const profile = useClientAreaProfile();
@@ -129,7 +134,7 @@ export function ClientAreaAdminFrame({
           </a>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-3">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600">
             {clientArea.sidebar.navigationLabel}
           </p>
@@ -175,6 +180,7 @@ export function ClientAreaAdminFrame({
               activeLiveSessions={activeLiveSessions}
               copy={clientArea.topbar.notifications}
               locale={locale}
+              newsNotifications={newsNotifications}
             />
 
             <HeaderActions
@@ -204,8 +210,9 @@ export function ClientAreaAdminFrame({
       </div>
 
       <div
-        className={`fixed inset-0 z-50 lg:hidden ${isMobileSidebarOpen ? "pointer-events-auto" : "pointer-events-none"
-          }`}
+        className={`fixed inset-0 z-50 lg:hidden ${
+          isMobileSidebarOpen ? "pointer-events-auto" : "pointer-events-none"
+        }`}
         aria-hidden={!isMobileSidebarOpen}
         inert={!isMobileSidebarOpen}
       >
@@ -213,12 +220,14 @@ export function ClientAreaAdminFrame({
           type="button"
           aria-label={messages.navbar.closeMenuLabel}
           onClick={() => setIsMobileSidebarOpen(false)}
-          className={`absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity duration-300 ease-out motion-reduce:transition-none ${isMobileSidebarOpen ? "opacity-100" : "opacity-0"
-            }`}
+          className={`absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity duration-300 ease-out motion-reduce:transition-none ${
+            isMobileSidebarOpen ? "opacity-100" : "opacity-0"
+          }`}
         />
         <aside
-          className={`absolute inset-y-0 left-0 flex w-[min(88vw,20rem)] flex-col border-r border-white/10 bg-zinc-950 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${isMobileSidebarOpen ? "translate-x-0" : "-translate-x-full"
-            }`}
+          className={`absolute inset-y-0 left-0 flex w-[min(88vw,20rem)] flex-col border-r border-white/10 bg-zinc-950 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
+            isMobileSidebarOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
         >
           <div className="flex h-20 items-center justify-between border-b border-white/8 px-5">
             <a
@@ -245,7 +254,7 @@ export function ClientAreaAdminFrame({
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto px-3 py-5">
+          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-3 py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-600">
               {clientArea.sidebar.navigationLabel}
             </p>

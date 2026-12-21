@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import { ClientAreaScrollArrowButton } from "@/components/atoms/ClientAreaScrollArrowButton";
 import { ClientAreaMarketInsightCard } from "@/components/molecules/ClientAreaMarketInsightCard";
@@ -26,6 +26,20 @@ export function ClientAreaMarketInsightSection({
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
+  // When the API gives no expiry flag, only the newest signal of a category counts as active.
+  const newestIdByCategory = useMemo(() => {
+    const newest = new Map<string, number>();
+
+    for (const item of items) {
+      const key = item.categorySlug || item.categoryName;
+
+      if (!newest.has(key)) {
+        newest.set(key, item.id);
+      }
+    }
+
+    return newest;
+  }, [items]);
 
   const updateScrollAvailability = () => {
     const scrollEl = scrollRef.current;
@@ -109,6 +123,11 @@ export function ClientAreaMarketInsightSection({
                 className="w-full shrink-0 snap-start snap-always sm:w-auto sm:snap-normal"
               >
                 <ClientAreaMarketInsightCard
+                  isExpired={
+                    item.isExpired ??
+                    newestIdByCategory.get(item.categorySlug || item.categoryName) !==
+                      item.id
+                  }
                   item={item}
                   locale={locale}
                 />

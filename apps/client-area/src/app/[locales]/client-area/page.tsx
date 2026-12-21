@@ -9,7 +9,7 @@ import {
   createEmptyEconomicCalendarRange,
   getEconomicCalendarRange,
 } from "@/lib/economic-calendar";
-import { getMarketSignalFeedByCategory } from "@/lib/market-signal";
+import { getMarketSignalFeed } from "@/lib/market-signal";
 import { getTikTokVideo } from "@/lib/tiktok-video";
 import {
   getMessages,
@@ -51,6 +51,9 @@ export async function generateMetadata({
   });
 }
 
+/** Market Insight shows the newest signals across all categories. */
+const LATEST_MARKET_SIGNAL_COUNT = 6;
+
 export default async function ClientAreaPage({
   params,
 }: ClientAreaPageProps) {
@@ -69,7 +72,7 @@ export default async function ClientAreaPage({
       getEconomicCalendarRange("today").catch(() =>
         createEmptyEconomicCalendarRange("today"),
       ),
-      getMarketSignalFeedByCategory(),
+      getMarketSignalFeed(),
       getTikTokVideo(),
     ]);
 
@@ -79,7 +82,7 @@ export default async function ClientAreaPage({
       economicCalendarEvents={economicCalendarToday.events}
       initialBanners={initialBanners}
       locale={locales}
-      marketSignals={marketSignalFeed.items}
+      marketSignals={marketSignalFeed.items.slice(0, LATEST_MARKET_SIGNAL_COUNT)}
       tikTokVideo={tikTokVideo.data}
     />
   );

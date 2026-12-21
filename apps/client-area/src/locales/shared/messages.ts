@@ -212,6 +212,9 @@ export type AppMessages = {
       unavailableTitle: string;
     };
     accountOverview: {
+      emptyValue: string;
+      depositAction: string;
+      withdrawAction: string;
       accountMetricsTitle: string;
       availableAccounts: string;
       collapseAccountMetrics: string;
@@ -234,6 +237,8 @@ export type AppMessages = {
       autoLiquidationLabel: string;
       effectiveMarginLabel: string;
       equityRatioLabel: string;
+      showBalanceLabel: string;
+      hideBalanceLabel: string;
     };
     homeTikTok: {
       description: string;
@@ -396,6 +401,7 @@ export type AppMessages = {
       label: string;
       navigationLabel: string;
       backToWebsite: string;
+      upgradePromoLabel: string;
       tradeCta: string;
       navItems: Array<{
         id: string;
@@ -1211,6 +1217,7 @@ export type AppMessages = {
       todayLabel: string;
       yesterdayLabel: string;
       expiredLabel: string;
+      activeLabel: string;
       viewInsightLabel: string;
       insightTitle: string;
       scrollLeftLabel: string;

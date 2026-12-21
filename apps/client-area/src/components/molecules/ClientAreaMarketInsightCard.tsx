@@ -10,11 +10,13 @@ import { getMessages, type AppLocale } from "@/locales";
 import type { MarketSignalRecord } from "@/lib/market-signal";
 
 type ClientAreaMarketInsightCardProps = {
+  isExpired?: boolean;
   item: MarketSignalRecord;
   locale: AppLocale;
 };
 
 export function ClientAreaMarketInsightCard({
+  isExpired = false,
   item,
   locale,
 }: ClientAreaMarketInsightCardProps) {
@@ -24,7 +26,15 @@ export function ClientAreaMarketInsightCard({
   const biasDirection = isSell ? "down" : "up";
   const biasLabel = isSell ? copy.biasDownLabel : copy.biasUpLabel;
 
-  const theme = isSell
+  const theme = isExpired
+    ? {
+      card: "from-zinc-800/60 to-zinc-900/50",
+      border: "border-zinc-500/20",
+      timeframe: "bg-zinc-700 text-zinc-300",
+      imageBg: "bg-zinc-900",
+      button: "bg-zinc-700 hover:bg-zinc-600 text-zinc-200",
+    }
+    : isSell
     ? {
       card: "from-red-900/50 to-zinc-900/50",
       border: "border-red-500/10",
@@ -66,9 +76,20 @@ export function ClientAreaMarketInsightCard({
           </div>
 
           <div>
-            <h6 className="font-bold capitalize text-white">
-              {item.categoryName}
-            </h6>
+            <div className="flex items-center gap-2">
+              <h6 className="font-bold capitalize text-white">
+                {item.categoryName}
+              </h6>
+              <span
+                className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${
+                  isExpired
+                    ? "border-zinc-500/40 bg-zinc-700/50 text-zinc-300"
+                    : "border-green-500/40 bg-green-500/10 text-green-300"
+                }`}
+              >
+                {isExpired ? copy.expiredLabel : copy.activeLabel}
+              </span>
+            </div>
 
             {updateLabel ? (
               <p className="text-xs text-zinc-400">
@@ -87,7 +108,7 @@ export function ClientAreaMarketInsightCard({
         ) : null}
       </div>
 
-      <div>
+      <div className={isExpired ? "opacity-60 grayscale" : undefined}>
         <p className="text-zinc-400 text-sm">{copy.biasLabel}</p>
 
         <ClientAreaMarketInsightBiasIndicator
@@ -98,7 +119,7 @@ export function ClientAreaMarketInsightCard({
 
       {item.imageUrl ? (
         <div
-          className={`relative h-[140px] w-full overflow-hidden rounded-xl ${theme.imageBg}`}
+          className={`relative h-[140px] w-full overflow-hidden rounded-xl ${theme.imageBg} ${isExpired ? "opacity-60 grayscale" : ""}`}
         >
           <Image
             src={item.imageUrl}
@@ -139,7 +160,7 @@ export function ClientAreaMarketInsightCard({
 
         <Link
           href={`/${locale}/client-area/market-signal/${encodeURIComponent(item.categorySlug)}`}
-          className={`shrink-0 rounded-lg px-4 py-1.5 text-xs font-bold text-black transition-colors ${theme.button}`}
+          className={`shrink-0 rounded-lg px-4 py-1.5 text-xs font-bold transition-colors ${isExpired ? "" : "text-black"} ${theme.button}`}
         >
           {copy.viewInsightLabel}
         </Link>

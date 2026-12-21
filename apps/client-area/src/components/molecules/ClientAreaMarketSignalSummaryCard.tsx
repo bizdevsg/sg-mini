@@ -5,6 +5,7 @@ import { ClientAreaMarketSignalStatItem } from "@/components/atoms/ClientAreaMar
 
 type ClientAreaMarketSignalSummaryCardProps = {
   buttonClassName: string;
+  buttonDisabled?: boolean;
   buttonLabel: string;
   borderClassName: string;
   entryLabel: string;
@@ -27,6 +28,7 @@ type ClientAreaMarketSignalSummaryCardProps = {
 
 export function ClientAreaMarketSignalSummaryCard({
   buttonClassName,
+  buttonDisabled = false,
   buttonLabel,
   borderClassName,
   entryLabel,
@@ -115,8 +117,9 @@ export function ClientAreaMarketSignalSummaryCard({
 
         <button
           type="button"
+          disabled={buttonDisabled}
           onClick={onButtonClick}
-          className={`flex w-full items-center justify-center gap-2 px-5 py-3.5 text-center text-sm font-bold transition-colors ${buttonClassName}`}
+          className={`flex w-full items-center justify-center gap-2 px-5 py-3.5 text-center text-sm font-bold transition-colors disabled:cursor-not-allowed ${buttonClassName}`}
         >
           {buttonLabel}
           <ArrowRight className="h-4 w-4" />

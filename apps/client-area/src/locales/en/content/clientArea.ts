@@ -29,7 +29,10 @@ export const enClientArea: AppMessages["clientArea"] = {
     unavailableTitle: "Data Unavailable",
   },
   accountOverview: {
-    accountMetricsTitle: "Account Margin Details",
+    emptyValue: "Not available",
+    depositAction: "Deposit History",
+    withdrawAction: "Withdrawal History",
+    accountMetricsTitle: "Account Summary",
     availableAccounts: "Available accounts",
     collapseAccountMetrics: "Close account margin details",
     error: "Account data could not be loaded.",
@@ -52,6 +55,8 @@ export const enClientArea: AppMessages["clientArea"] = {
     autoLiquidationLabel: "Auto Liquidation",
     effectiveMarginLabel: "Effective Margin",
     equityRatioLabel: "Equity Ratio",
+    showBalanceLabel: "Show balance",
+    hideBalanceLabel: "Hide balance",
   },
   homeTikTok: {
     description: "Watch a featured latest video from Solid Prime.",
@@ -82,7 +87,7 @@ export const enClientArea: AppMessages["clientArea"] = {
       historyEmpty: "There is no trade history for this account yet.",
       historyError: "History could not be loaded.",
       historyLoading: "Loading history...",
-      viewAllHistoryLabel: "View all history",
+      viewAllHistoryLabel: "View More...",
       next: "Next",
       page: "Page",
       positionsEmpty: "There are no open positions for this account.",
@@ -237,6 +242,7 @@ export const enClientArea: AppMessages["clientArea"] = {
     label: "Client navigation",
     navigationLabel: "Navigation",
     backToWebsite: "Back to Home",
+    upgradePromoLabel: "Upgrade your account: download the Solid Gold app",
     tradeCta: "Trade",
     navItems: [
       {
@@ -317,9 +323,12 @@ export const enClientArea: AppMessages["clientArea"] = {
       results: {
         linked: "Your TradePilot.id account is now connected.",
         cancelled: "Connection cancelled.",
-        conflict: "This TradePilot.id account is already connected to another customer.",
-        invalid: "The connection request expired or is invalid. Please try again.",
-        unavailable: "TradePilot.id cannot be reached right now. Please try again shortly.",
+        conflict:
+          "This TradePilot.id account is already connected to another customer.",
+        invalid:
+          "The connection request expired or is invalid. Please try again.",
+        unavailable:
+          "TradePilot.id cannot be reached right now. Please try again shortly.",
       },
     },
     navigation: {
@@ -995,7 +1004,7 @@ export const enClientArea: AppMessages["clientArea"] = {
       unavailable: "This data is not available to display yet.",
     },
     viewOnly: {
-      badge: "Secure",
+      badge: "Verified",
       profileLabel: "Client Profile",
       personalDescription: "Primary identity and contact information",
       purposeDescription: "Investment profile and transaction objectives",
@@ -1014,7 +1023,7 @@ export const enClientArea: AppMessages["clientArea"] = {
     },
     menuItems: {
       profile: "Profile",
-      referral: "Referral Code",
+      referral: "Solid Circle Referral",
       dailyStatement: "Daily Statement",
       withdrawal: "Withdrawal",
       deposit: "Deposit",
@@ -1340,6 +1349,7 @@ export const enClientArea: AppMessages["clientArea"] = {
     todayLabel: "Today",
     yesterdayLabel: "Yesterday",
     expiredLabel: "Expired",
+    activeLabel: "Active",
     viewInsightLabel: "View Insight",
     insightTitle: "Market Insight",
     scrollLeftLabel: "Scroll left",

@@ -35,8 +35,15 @@ function closingPrice(
   quotes: LiveQuotePayload,
   position: OpenPositionCard,
 ): number | null {
-  const tick = quotes[position.productName];
-  const raw = position.side === "buy" ? tick?.sell : tick?.buy;
+  // The feed may key a product with or without the "_BBJ" suffix (the ticker
+  // accepts both), so a position must match either spelling.
+  const name = position.productName;
+  const tick =
+    quotes[name] ??
+    quotes[name.endsWith("_BBJ") ? name.slice(0, -4) : `${name}_BBJ`];
+  // Use the feed's own `price` so every position of a product shows the same
+  // current price; bid/ask only back it up when `price` is missing.
+  const raw = tick?.price || (position.side === "buy" ? tick?.sell : tick?.buy);
   const parsed = Number(raw);
 
   return raw !== undefined && Number.isFinite(parsed) ? parsed : null;
@@ -56,12 +63,40 @@ function snapshotPrices(quotes: LiveQuotePayload, state: ReadyState) {
   return prices;
 }
 
+/** P/L per 1.0 of price move, remembered per position once it can be derived. */
+const plMultiplierByPosition = new Map<string, number>();
+
 /**
- * Moves the snapshot's open positions (and the account figures that depend on
- * floating P/L) by how far the live closing price has moved since the snapshot.
- * The P/L per 1.0 of price is read from the snapshot itself
- * (profitLoss / price move), so no contract size is assumed. Positions where
- * that cannot be derived (no price move yet) keep SGB's own figure.
+ * How much money one full price unit is worth for this position (lot size and
+ * contract size folded together). It is read from SGB's own snapshot
+ * (profitLoss / ((currentPrice - openPrice) * side)), so no contract size is
+ * assumed, and remembered because a fresh position (current == open) cannot
+ * reveal it yet.
+ */
+function resolvePlMultiplier(position: OpenPositionCard, sign: number) {
+  const { currentPrice, openPrice, profitLoss } = position;
+
+  if (currentPrice !== null && openPrice !== null && profitLoss !== null) {
+    const move = (currentPrice - openPrice) * sign;
+
+    if (Math.abs(move) >= 1e-9) {
+      const multiplier = profitLoss / move;
+
+      if (Number.isFinite(multiplier) && multiplier > 0) {
+        plMultiplierByPosition.set(position.id, multiplier);
+        return multiplier;
+      }
+    }
+  }
+
+  return plMultiplierByPosition.get(position.id) ?? null;
+}
+
+/**
+ * Recomputes every open position from its open price and the live closing price:
+ * P/L = (live price - open price) * side * multiplier. The account figures that
+ * depend on floating P/L move by the same difference against SGB's snapshot.
+ * Positions without a live price or a known multiplier keep SGB's own figure.
  */
 function applyLivePrices(
   baseline: Baseline,
@@ -73,37 +108,30 @@ function applyLivePrices(
 
   const positions = state.positions.map((position) => {
     const sign = position.side === "buy" ? 1 : -1;
-    const { currentPrice, openPrice, profitLoss } = position;
-    const before = baseline.prices[position.id];
+    const { openPrice, profitLoss } = position;
     const now = closingPrice(quotes, position);
 
-    if (
-      currentPrice === null ||
-      openPrice === null ||
-      profitLoss === null ||
-      before === undefined ||
-      now === null ||
-      Math.abs(currentPrice - openPrice) < 1e-9
-    ) {
+    if (openPrice === null || profitLoss === null || now === null) {
       return position;
     }
 
-    const plPerPoint = profitLoss / ((currentPrice - openPrice) * sign);
-    const move = now - before;
-    const shift = plPerPoint * move * sign;
+    const multiplier = resolvePlMultiplier(position, sign);
 
-    if (!Number.isFinite(shift) || move === 0) {
+    if (multiplier === null) {
+      return position;
+    }
+
+    const livePl = (now - openPrice) * sign * multiplier;
+    const shift = livePl - profitLoss;
+
+    if (!Number.isFinite(livePl) || Math.abs(shift) < 1e-9) {
       return position;
     }
 
     floatingShift += shift;
     anyPositionMoved = true;
 
-    return {
-      ...position,
-      currentPrice: currentPrice + move,
-      profitLoss: profitLoss + shift,
-    };
+    return { ...position, currentPrice: now, profitLoss: livePl };
   });
 
   // Offsetting positions (a hedge) can move individually while the total stays
@@ -147,6 +175,8 @@ function useHttpLiveAccountSummary(
     refreshMs: ACCOUNT_SUMMARY_FALLBACK_REFRESH_MS,
     enabled,
   });
+  // Position P/L is measured against the public price feed, which
+  // useLiveQuoteStream already prefers over the SAI prices.
   const { quotes } = useLiveQuoteStream();
   const quotesRef = useRef(quotes);
   const [baseline, setBaseline] = useState<Baseline | null>(null);
@@ -259,7 +289,10 @@ function useSaiAccountSummary(mode: AccountMode, enabled: boolean) {
     // stream; only the positions list comes from the HTTP poll.
     return {
       status: "ready",
-      account,
+      // The polled snapshot is moved by the live price feed (floating P/L, equity
+      // and effective margin follow every tick); the stream's own account event
+      // only moves when SAI prices do, so it is the fallback.
+      account: positionsState.status === "ready" ? positionsState.account : account,
       positions,
       settled: positionsState.status === "ready" ? positionsState.settled : [],
     };

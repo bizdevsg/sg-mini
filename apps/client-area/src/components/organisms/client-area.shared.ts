@@ -361,7 +361,7 @@ export function getDashboardCopy(locale: AppLocale): DashboardCopy {
       economicCalendarTitle: "Economic Insight",
       economicCalendarEmpty: "Belum ada agenda ekonomi untuk ditampilkan.",
       economicCalendarHighImpactLabel: "High Impact",
-      viewMoreLabel: "View More...",
+      viewMoreLabel: "Lihat Selengkapnya...",
       transactionTitle: "Transaksi",
       transactionHistoryTitle: "Transaction History",
       newsTitle: "Market News & Insights",
