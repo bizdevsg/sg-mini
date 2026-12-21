@@ -3,12 +3,6 @@ import type { LiveQuotePayload, LiveQuoteTick } from "@/lib/live-quotes";
 import { getLiveQuoteDisplay, getSortedSymbols } from "@/lib/live-quotes";
 import type { NewsFeedArticle } from "@/lib/news.shared";
 import {
-  House,
-  ChartNoAxesCombined,
-  Rocket,
-  Newspaper,
-  BookOpen,
-  CircleUserRound,
   ArrowUp,
   ArrowDown,
   NotebookText,
@@ -639,14 +633,58 @@ export function getQuickActionIconMap(): Record<ActionId, LucideIcon> {
   };
 }
 
-export function getSidebarIconMap(): Record<TabId, LucideIcon> {
+export type SidebarIconSource = {
+  active: string;
+  inactive: string;
+  /** Tinggi gambar dalam px (lebar otomatis mengikuti rasio). */
+  height: number;
+};
+
+const SIDEBAR_ICON_BASE_PATH = "/assets/solid-icon-sidebar";
+
+// Target: glyph (bagian gambar yang terlihat) setinggi ~20px untuk semua ikon.
+// Tiap file punya padding berbeda, jadi tinggi gambar dihitung dari persentase
+// glyph terhadap kanvas (diukur dari piksel non-transparan):
+//   home   72x72, glyph 83%  -> 20 / 0.83 = 24
+//   market 72x72, glyph 90%  -> 20 / 0.90 = 22
+//   news   72x72, glyph 95%  -> 20 / 0.95 = 21
+//   solid  320x531, 100%     -> 20
+//   trade pilot 644x474, 100% -> 16 (lebar ~22px agar tidak terlihat lebih besar)
+function sidebarIcon(
+  activeFile: string,
+  inactiveFile: string,
+  height: number,
+): SidebarIconSource {
   return {
-    home: House,
-    market: ChartNoAxesCombined,
-    "trade-pilot": Rocket,
-    news: Newspaper,
-    ebook: BookOpen,
-    account: CircleUserRound,
+    active: `${SIDEBAR_ICON_BASE_PATH}/active/${activeFile}`,
+    inactive: `${SIDEBAR_ICON_BASE_PATH}/non-active/${inactiveFile}`,
+    height,
+  };
+}
+
+export function getSidebarIconMap(): Record<TabId, SidebarIconSource> {
+  const news = sidebarIcon("Frame 427320346-2.webp", "Frame 427320346.webp", 21);
+
+  return {
+    home: sidebarIcon("cuida_home-outline-2.webp", "cuida_home-outline.webp", 24),
+    market: sidebarIcon(
+      "icon-park-outline_stock-market-2.webp",
+      "icon-park-outline_stock-market.webp",
+      22,
+    ),
+    "trade-pilot": sidebarIcon(
+      "Logo Trade Pilot-7.webp",
+      "Logo Trade Pilot-6.webp",
+      16,
+    ),
+    news,
+    // Tidak ada ikon khusus ebook; memakai ikon berita (ebook tidak tampil di sidebar).
+    ebook: news,
+    account: sidebarIcon(
+      "Logo Solid-black.webp",
+      "Logo Solid-gray.webp",
+      20,
+    ),
   };
 }
 

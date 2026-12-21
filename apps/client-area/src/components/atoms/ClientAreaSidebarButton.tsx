@@ -1,16 +1,18 @@
-import type { LucideIcon } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+
+import type { SidebarIconSource } from "@/components/organisms/client-area.shared";
 
 type ClientAreaSidebarButtonProps = {
   href: string;
-  icon: LucideIcon;
+  icon: SidebarIconSource;
   label: string;
   isActive: boolean;
 };
 
 export function ClientAreaSidebarButton({
   href,
-  icon: Icon,
+  icon,
   label,
   isActive,
 }: ClientAreaSidebarButtonProps) {
@@ -23,11 +25,17 @@ export function ClientAreaSidebarButton({
         : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100"
         }`}
     >
-      <Icon
-        className={`h-5 w-5 shrink-0 transition-colors ${
-          isActive ? "text-black" : "text-zinc-500 group-hover:text-zinc-300"
-        }`}
-      />
+      <span className="flex h-6 w-7 shrink-0 items-center justify-center">
+        <Image
+          src={isActive ? icon.active : icon.inactive}
+          alt=""
+          aria-hidden="true"
+          width={48}
+          height={48}
+          style={{ height: icon.height, width: "auto" }}
+          className="object-contain"
+        />
+      </span>
       <span
         className={`text-sm leading-tight ${isActive ? "font-bold" : "font-medium"}`}
       >
