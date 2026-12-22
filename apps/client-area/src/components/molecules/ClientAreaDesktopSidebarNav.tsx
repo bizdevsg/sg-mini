@@ -1,11 +1,7 @@
 "use client";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  BookOpenText,
-  ChartNoAxesCombined,
-  History,
-} from "lucide-react";
+import { BookOpenText, ChartNoAxesCombined, History } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -97,7 +93,7 @@ export function ClientAreaDesktopSidebarNav({
                       : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100"
                   }`}
                 >
-                  <span className="flex h-6 w-7 shrink-0 items-center justify-center">
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center">
                     <Image
                       src={isActive ? icon.active : icon.inactive}
                       alt=""

@@ -243,6 +243,7 @@ export const enClientArea: AppMessages["clientArea"] = {
     navigationLabel: "Navigation",
     backToWebsite: "Back to Home",
     upgradePromoLabel: "Upgrade your account: download the Solid Gold app",
+    referralPromoLabel: "Invite friends with your code: join the referral program now",
     tradeCta: "Trade",
     navItems: [
       {

@@ -402,6 +402,7 @@ export type AppMessages = {
       navigationLabel: string;
       backToWebsite: string;
       upgradePromoLabel: string;
+      referralPromoLabel: string;
       tradeCta: string;
       navItems: Array<{
         id: string;

@@ -240,6 +240,7 @@ export const idClientArea: AppMessages["clientArea"] = {
     navigationLabel: "Navigasi",
     backToWebsite: "Kembali ke Home",
     upgradePromoLabel: "Upgrade Akun: unduh aplikasi Solid Gold",
+    referralPromoLabel: "Undang teman pakai kodemu: daftar referral sekarang",
     tradeCta: "Trade",
     navItems: [
       {
