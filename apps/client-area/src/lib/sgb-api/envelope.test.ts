@@ -72,4 +72,47 @@ describe("parseSgbEnvelope", async () => {
       true,
     );
   });
+
+  describe("strict session detection (/api/v1/ca/)", () => {
+    const strict = { strictSessionDetection: true };
+    const legacy = (statusCode: number, message: string) => ({
+      success: false,
+      statusCode,
+      message,
+    });
+
+    it("does not end the session on 403 (account belongs to another user)", () => {
+      const byHttp = parseSgbEnvelope(
+        403,
+        legacy(403, "Account belongs to another user"),
+        strict,
+      );
+
+      assert.equal(byHttp.ok, false);
+      assert.equal(byHttp.ok === false && byHttp.sessionExpired, false);
+      assert.equal(byHttp.ok === false && byHttp.httpStatus, 403);
+    });
+
+    it("still ends the session on 401", () => {
+      const result = parseSgbEnvelope(401, legacy(401, "Unauthorized"), strict);
+
+      assert.equal(result.ok === false && result.sessionExpired, true);
+    });
+
+    it("does not guess from message text on other failures", () => {
+      const result = parseSgbEnvelope(
+        400,
+        legacy(400, "Invalid access token"),
+        strict,
+      );
+
+      assert.equal(result.ok === false && result.sessionExpired, false);
+    });
+
+    it("keeps the old behaviour (403 = expired) outside /api/v1/ca/", () => {
+      const result = parseSgbEnvelope(403, null);
+
+      assert.equal(result.ok === false && result.sessionExpired, true);
+    });
+  });
 });

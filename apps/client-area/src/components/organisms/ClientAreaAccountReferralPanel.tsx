@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { ButtonLink } from "@/components/atoms/ButtonLink";
+import { ClientAreaReferralUplineForm } from "@/components/organisms/ClientAreaReferralUplineForm";
 import { resolveLocalizedHref } from "@/components/organisms/client-area.shared";
 import { PUBLIC_WEBSITE_URL } from "@/lib/env";
 import { getMessages, type AppLocale } from "@/locales";
@@ -116,6 +117,8 @@ export function ClientAreaAccountReferralPanel({
               </div>
             </div>
           </section>
+
+          <ClientAreaReferralUplineForm locale={locale} copy={referralPage} />
 
           <section className="rounded-2xl border border-white/10 bg-zinc-900/80 px-5 py-5 sm:px-6">
             <h3 className="text-base font-bold text-white">

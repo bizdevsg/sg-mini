@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { ClientAreaAppDownloadModal } from "@/components/molecules/ClientAreaAppDownloadModal";
 import { resolveLocalizedHref } from "@/components/organisms/client-area.shared";
 import { getAppDownloadModalCopy } from "@/lib/app-download-modal-copy";
+import { CLIENT_AREA_REFERRAL_ENABLED } from "@/lib/client-area-features";
 import { getClientAreaAppStoreLinks } from "@/lib/solidGoldAppLinks";
 import { getMessages, type AppLocale } from "@/locales";
 
@@ -14,7 +15,9 @@ type ClientAreaSidebarPromoProps = {
   locale: AppLocale;
 };
 
-const SLIDE_COUNT = 2;
+// The referral banner only exists while the referral feature is switched on;
+// with one slide there are no dots and nothing rotates.
+const SLIDE_COUNT = CLIENT_AREA_REFERRAL_ENABLED ? 2 : 1;
 const SLIDE_INTERVAL_MS = 6000;
 
 const SLIDE_BASE_CLASS =
@@ -44,7 +47,7 @@ export function ClientAreaSidebarPromo({ locale }: ClientAreaSidebarPromoProps) 
   const modalCopy = getAppDownloadModalCopy(locale);
 
   useEffect(() => {
-    if (isPaused || isOpen) {
+    if (SLIDE_COUNT < 2 || isPaused || isOpen) {
       return;
     }
 
@@ -60,7 +63,11 @@ export function ClientAreaSidebarPromo({ locale }: ClientAreaSidebarPromoProps) 
       <div
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        onFocus={() => setIsPaused(true)}
+        // Only keyboard focus pauses the rotation. After a mouse click on a dot
+        // the button keeps focus, which used to freeze the carousel for good.
+        onFocus={(event) => {
+          if (event.target.matches(":focus-visible")) setIsPaused(true);
+        }}
         onBlur={() => setIsPaused(false)}
       >
         <div className="grid">
@@ -82,44 +89,48 @@ export function ClientAreaSidebarPromo({ locale }: ClientAreaSidebarPromoProps) 
             />
           </button>
 
-          <Link
-            href={resolveLocalizedHref(
-              locale,
-              "/client-area/account/kode-referal/daftar",
-            )}
-            prefetch={false}
-            aria-label={messages.clientArea.sidebar.referralPromoLabel}
-            aria-hidden={activeSlide !== 1}
-            inert={activeSlide !== 1}
-            className={getSlideClass(activeSlide === 1)}
-          >
-            <Image
-              src="/assets/iklan-sidebar-2.webp"
-              alt={messages.clientArea.sidebar.referralPromoLabel}
-              width={450}
-              height={540}
-              sizes="232px"
-              className="h-auto w-full"
-            />
-          </Link>
+          {CLIENT_AREA_REFERRAL_ENABLED ? (
+            <Link
+              href={resolveLocalizedHref(
+                locale,
+                "/client-area/account/kode-referal/daftar",
+              )}
+              prefetch={false}
+              aria-label={messages.clientArea.sidebar.referralPromoLabel}
+              aria-hidden={activeSlide !== 1}
+              inert={activeSlide !== 1}
+              className={getSlideClass(activeSlide === 1)}
+            >
+              <Image
+                src="/assets/iklan-sidebar-2.webp"
+                alt={messages.clientArea.sidebar.referralPromoLabel}
+                width={450}
+                height={540}
+                sizes="232px"
+                className="h-auto w-full"
+              />
+            </Link>
+          ) : null}
         </div>
 
-        <div className="mt-2 flex justify-center gap-1.5">
-          {Array.from({ length: SLIDE_COUNT }, (_, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => setActiveSlide(index)}
-              aria-label={`${index + 1} / ${SLIDE_COUNT}`}
-              aria-current={activeSlide === index ? "true" : undefined}
-              className={`h-1.5 cursor-pointer rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none ${
-                activeSlide === index
-                  ? "w-5 bg-yellow-400"
-                  : "w-1.5 bg-white/25 hover:bg-white/45"
-              }`}
-            />
-          ))}
-        </div>
+        {SLIDE_COUNT > 1 ? (
+          <div className="mt-2 flex justify-center gap-1.5">
+            {Array.from({ length: SLIDE_COUNT }, (_, index) => (
+              <button
+                key={index}
+                type="button"
+                onClick={() => setActiveSlide(index)}
+                aria-label={`${index + 1} / ${SLIDE_COUNT}`}
+                aria-current={activeSlide === index ? "true" : undefined}
+                className={`h-1.5 cursor-pointer rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none ${
+                  activeSlide === index
+                    ? "w-5 bg-yellow-400"
+                    : "w-1.5 bg-white/25 hover:bg-white/45"
+                }`}
+              />
+            ))}
+          </div>
+        ) : null}
       </div>
 
       <ClientAreaAppDownloadModal

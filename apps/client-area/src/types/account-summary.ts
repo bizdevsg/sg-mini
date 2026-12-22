@@ -261,6 +261,31 @@ export function primaryAccountId(accounts: unknown): string | null {
 }
 
 /**
+ * Every live (non-demo) account number in the session's list-account data.
+ * Same rule as accountIdsByMode: any type other than "demo" counts as live.
+ * Unlike sessionHasAccountForMode this fails closed — an unexpected shape
+ * yields an empty list, because it feeds ownership checks on mutating calls.
+ */
+export function liveAccountIds(accounts: unknown): string[] {
+  const parsed = accountListSchema.safeParse(accounts);
+
+  if (!parsed.success) {
+    return [];
+  }
+
+  return parsed.data
+    .filter((entry) => entry.type.trim().toLowerCase() !== "demo")
+    .map((entry) => entry.account);
+}
+
+/** Whether `account` is one of the session's live accounts (exact match after trim). */
+export function isOwnedLiveAccount(accounts: unknown, account: string): boolean {
+  const candidate = account.trim();
+
+  return candidate !== "" && liveAccountIds(accounts).includes(candidate);
+}
+
+/**
  * Whether the customer owns an account of the requested mode, from the
  * list-account data kept in the session. Only "demo" is confirmed as a type
  * value, so "real" means "anything that is not demo". If the list has an

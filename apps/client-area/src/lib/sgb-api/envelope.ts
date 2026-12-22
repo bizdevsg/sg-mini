@@ -27,6 +27,18 @@ export type SgbEnvelopeFailure = {
   errorType?: unknown;
   /** `headers.statusCode` from the body — the server answers HTTP 200 even on failure. */
   statusCode?: unknown;
+  /** The HTTP status of the upstream response. */
+  httpStatus: number;
+};
+
+export type SgbEnvelopeOptions = {
+  /**
+   * For the `/api/v1/ca/*` endpoints: only HTTP/body 401 means the session is
+   * gone. 403 means "this account is not yours" and must not log the customer
+   * out; message sniffing is skipped because business errors (400/409/422) can
+   * contain arbitrary text.
+   */
+  strictSessionDetection?: boolean;
 };
 
 export type SgbEnvelopeResult = SgbEnvelopeSuccess | SgbEnvelopeFailure;
@@ -61,12 +73,21 @@ function asRecord(value: unknown): Record<string, unknown> | null {
   return null;
 }
 
+function isUnauthorizedStatus(value: unknown): boolean {
+  const status = typeof value === "string" ? Number(value) : value;
+
+  return status === 401;
+}
+
 export function parseSgbEnvelope(
   httpStatus: number,
   payload: unknown,
+  options: SgbEnvelopeOptions = {},
 ): SgbEnvelopeResult {
-  if (isAuthenticationStatus(httpStatus)) {
-    return { ok: false, sessionExpired: true, customMessage: false };
+  const strict = options.strictSessionDetection === true;
+
+  if (strict ? isUnauthorizedStatus(httpStatus) : isAuthenticationStatus(httpStatus)) {
+    return { ok: false, sessionExpired: true, customMessage: false, httpStatus };
   }
 
   const record = asRecord(payload);
@@ -81,13 +102,15 @@ export function parseSgbEnvelope(
     if (!isSuccess) {
       return {
         ok: false,
-        sessionExpired:
-          isAuthenticationStatus(headersRecord.statusCode) ||
-          looksLikeSessionExpired(message),
+        sessionExpired: strict
+          ? isUnauthorizedStatus(headersRecord.statusCode)
+          : isAuthenticationStatus(headersRecord.statusCode) ||
+            looksLikeSessionExpired(message),
         customMessage,
         message,
         errorType: headersRecord.errorType,
         statusCode: headersRecord.statusCode,
+        httpStatus,
       };
     }
 
@@ -101,9 +124,13 @@ export function parseSgbEnvelope(
     if (!isSuccess) {
       return {
         ok: false,
-        sessionExpired: looksLikeSessionExpired(message),
+        sessionExpired: strict
+          ? isUnauthorizedStatus(record.statusCode)
+          : looksLikeSessionExpired(message),
         customMessage: false,
         message,
+        statusCode: record.statusCode,
+        httpStatus,
       };
     }
 
@@ -115,5 +142,5 @@ export function parseSgbEnvelope(
     return { ok: true, data: payload, customMessage: false };
   }
 
-  return { ok: false, sessionExpired: false, customMessage: false };
+  return { ok: false, sessionExpired: false, customMessage: false, httpStatus };
 }

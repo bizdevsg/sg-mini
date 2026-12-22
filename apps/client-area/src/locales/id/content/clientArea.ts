@@ -1251,26 +1251,88 @@ export const idClientArea: AppMessages["clientArea"] = {
       selected: "File dipilih:",
       previewAlt: "Pratinjau foto NPWP yang dipilih",
       next: "Lanjut",
-      pending: "File belum dikirim. Tahap berikutnya belum tersedia.",
+      fileRequirements: "Format JPG atau PNG, ukuran maksimal 5 MB.",
+      uploading: "Mengunggah...",
+      account: {
+        label: "Akun live",
+        placeholder: "Pilih akun live",
+        loading: "Memuat akun Anda...",
+        loadError: "Akun Anda belum dapat dimuat.",
+        retry: "Coba lagi",
+        noLiveTitle: "Program ini khusus akun live",
+        noLiveDescription:
+          "Anda belum memiliki akun live, sehingga pendaftaran referral belum dapat dilanjutkan.",
+      },
       agreementTitle: "Syarat dan Ketentuan Referral PT Solid Gold Berjangka",
       agreementIntroduction:
         "Mohon baca dan pahami syarat dan ketentuan Program Referral PT. Solid Gold Berjangka berikut sebelum melanjutkan pendaftaran.",
-      agreementUnavailable:
-        "Draf perjanjian ini masih perlu ditinjau: poin 1.5 belum lengkap dan identitas nasabah belum terhubung. Pendaftaran belum dapat diselesaikan dan data Anda belum dikirim.",
+      agreement: {
+        accept:
+          "Saya telah membaca dan menyetujui syarat dan ketentuan Program Referral di atas.",
+        submit: "Kirim Pendaftaran",
+        submitting: "Mengirim...",
+        successTitle: "Pendaftaran terkirim",
+        successDescription:
+          "Pengajuan Anda sedang menunggu persetujuan Solid. Kode referral baru dapat dibagikan setelah pengajuan disetujui.",
+        timeout:
+          "Server tidak merespons dan kami belum tahu apakah pendaftaran Anda sudah terkirim. Hubungi layanan pelanggan sebelum mencoba lagi.",
+        backToProgram: "Kembali ke Program Referral",
+      },
       bank: {
         information:
-          "Isi informasi rekening bank untuk pendaftaran referral. Data belum dikirim atau ditambahkan ke daftar rekening Anda.",
-        currency: "Kurs Rekening Bank",
-        name: "Nama Bank",
-        select: "Pilih bank",
-        cancel: "Batal",
-        confirm: "OK",
-        number: "Nomor Rekening",
-        owner: "Nama Pemilik Rekening",
-        branch: "Nama Cabang Bank Anda",
-        placeholder: "Masukkan nama cabang bank Anda",
+          "Pilih rekening bank terdaftar yang akan dipakai untuk program referral. Anda tidak perlu mengisi data rekening secara manual.",
+        title: "Rekening Bank",
+        loading: "Memuat rekening bank...",
+        empty:
+          "Belum ada rekening bank terdaftar untuk akun ini. Silakan hubungi layanan pelanggan.",
+        loadError: "Rekening bank belum dapat dimuat.",
+        retry: "Coba lagi",
+        holder: "a.n.",
         back: "Kembali",
       },
+    },
+    contactLabel: "Hubungi layanan pelanggan",
+    errors: {
+      invalid_input:
+        "Data yang dimasukkan belum valid. Periksa kembali lalu coba lagi.",
+      invalid_file:
+        "File tidak dapat diterima. Gunakan foto JPG atau PNG yang asli.",
+      file_too_large: "Ukuran file melebihi 5 MB.",
+      account_forbidden: "Akun ini tidak dapat digunakan untuk program referral.",
+      already_referred: "Akun ini sudah memiliki referral aktif.",
+      referral_unavailable:
+        "Kode referral tidak dapat digunakan. Periksa kembali kode tersebut atau hubungi layanan pelanggan.",
+      request_conflict:
+        "Akun ini sudah mengajukan pendaftaran referral atau sudah disetujui.",
+      bank_unavailable:
+        "Rekening bank ini tidak dapat dipakai. Pilih rekening lain atau hubungi layanan pelanggan.",
+      rate_limited: "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
+      timeout: "Server tidak merespons. Coba lagi beberapa saat lagi.",
+      unavailable: "Layanan sedang tidak tersedia. Coba lagi nanti.",
+      network: "Tidak dapat terhubung. Periksa koneksi Anda lalu coba lagi.",
+    },
+    upline: {
+      title: "Punya kode referral?",
+      description:
+        "Masukkan kode referral dari orang yang mengajak Anda bergabung untuk menghubungkan akun Anda.",
+      accountLabel: "Akun live Anda",
+      accountPlaceholder: "Pilih akun live",
+      noLiveAccount: "Kode referral hanya dapat dipakai untuk akun live.",
+      codeLabel: "Kode referral",
+      codeHint: "Kode referral adalah nomor akun pengajak Anda.",
+      submit: "Kirim kode referral",
+      submitting: "Mengirim...",
+      confirmTitle: "Konfirmasi kode referral",
+      confirmAccount: "Akun Anda",
+      confirmCode: "Kode referral",
+      confirmWarning:
+        "Hubungan referral tidak dapat dibatalkan melalui website. Pastikan data di atas sudah benar.",
+      confirmCancel: "Periksa lagi",
+      confirmSubmit: "Ya, kirim",
+      successTitle: "Kode referral tersimpan",
+      success: "Akun Anda sudah terhubung dengan kode referral tersebut.",
+      timeout:
+        "Server tidak merespons dan kami belum tahu apakah kode Anda sudah tersimpan. Hubungi layanan pelanggan sebelum mencoba lagi.",
     },
     steps: [
       "Miliki akun live Solid",

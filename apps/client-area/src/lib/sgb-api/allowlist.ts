@@ -12,6 +12,12 @@ import type { SgbHostKind } from "./hosts";
  * Do not add entries here for transaction/mutation endpoints (buy/sell,
  * deposit/withdrawal submit, profile update, registration, eKYC, REGOL
  * Legacy, etc.) — those are explicitly out of scope for this view-only portal.
+ *
+ * Approved exceptions (Client Area referral program, /api/v1/ca/*):
+ *   - uploadcustomertax  (optional NPWP photo upload)
+ *   - get/rekening       (read-only; the customer's bank accounts)
+ *   - submit/referral    (enter an upline referral account)
+ *   - request/referral   (apply to share referral codes; pending admin approval)
  */
 export type SgbMethod = "GET" | "POST" | "PUT";
 
@@ -129,6 +135,31 @@ const ALLOWLIST: readonly AllowlistEntry[] = [
     host: "register",
     pattern: /^\/api\/getcustomerbasicinfo$/,
     description: "Info dasar nasabah (baca)",
+  },
+  // Client Area referral program (approved exceptions, see the header comment).
+  {
+    method: "POST",
+    host: "register",
+    pattern: /^\/api\/v1\/ca\/uploadcustomertax$/,
+    description: "Upload foto NPWP (multipart, opsional)",
+  },
+  {
+    method: "POST",
+    host: "register",
+    pattern: /^\/api\/v1\/ca\/get\/rekening$/,
+    description: "Daftar rekening bank nasabah (baca)",
+  },
+  {
+    method: "POST",
+    host: "register",
+    pattern: /^\/api\/v1\/ca\/submit\/referral$/,
+    description: "Kirim kode referral upline",
+  },
+  {
+    method: "POST",
+    host: "register",
+    pattern: /^\/api\/v1\/ca\/request\/referral$/,
+    description: "Ajukan akun untuk membagikan kode referral (menunggu persetujuan admin)",
   },
 ];
 

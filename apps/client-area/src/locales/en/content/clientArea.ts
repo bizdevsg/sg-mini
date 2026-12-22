@@ -1265,27 +1265,87 @@ export const enClientArea: AppMessages["clientArea"] = {
       selected: "Selected file:",
       previewAlt: "Preview of the selected tax ID photo",
       next: "Continue",
-      pending:
-        "The file has not been submitted. The next step is not yet available.",
+      fileRequirements: "JPG or PNG format, maximum 5 MB.",
+      uploading: "Uploading...",
+      account: {
+        label: "Live account",
+        placeholder: "Select a live account",
+        loading: "Loading your accounts...",
+        loadError: "Your accounts could not be loaded.",
+        retry: "Try again",
+        noLiveTitle: "This program is for live accounts only",
+        noLiveDescription:
+          "You do not have a live account yet, so referral registration cannot continue.",
+      },
       agreementTitle: "PT Solid Gold Berjangka Referral Terms and Conditions",
       agreementIntroduction:
         "Please read and understand the following terms and conditions of the PT. Solid Gold Berjangka Referral Program before continuing your registration.",
-      agreementUnavailable:
-        "This draft agreement is in Indonesian and requires review: clause 1.5 is incomplete and customer identity is not yet connected. Registration cannot be completed and your information has not been submitted.",
+      agreement: {
+        accept:
+          "I have read and agree to the Referral Program terms and conditions above.",
+        submit: "Submit Registration",
+        submitting: "Submitting...",
+        successTitle: "Registration submitted",
+        successDescription:
+          "Your application is waiting for approval. You can share your referral code once it is approved.",
+        timeout:
+          "The server did not respond and we do not know whether your registration was sent. Contact customer service before trying again.",
+        backToProgram: "Back to the Referral Program",
+      },
       bank: {
         information:
-          "Enter your bank account details for referral registration. The information has not been submitted or added to your accounts.",
-        currency: "Bank Account Currency",
-        name: "Bank Name",
-        select: "Select a bank",
-        cancel: "Cancel",
-        confirm: "OK",
-        number: "Account Number",
-        owner: "Account Holder Name",
-        branch: "Bank Branch Name",
-        placeholder: "Enter your bank branch name",
+          "Choose the registered bank account to use for the referral program. You do not need to enter bank details manually.",
+        title: "Bank Account",
+        loading: "Loading bank accounts...",
+        empty:
+          "There is no registered bank account for this account yet. Please contact customer service.",
+        loadError: "Your bank accounts could not be loaded.",
+        retry: "Try again",
+        holder: "in the name of",
         back: "Back",
       },
+    },
+    contactLabel: "Contact customer service",
+    errors: {
+      invalid_input: "The information entered is not valid. Check it and try again.",
+      invalid_file:
+        "The file cannot be accepted. Use a genuine JPG or PNG photo.",
+      file_too_large: "The file is larger than 5 MB.",
+      account_forbidden: "This account cannot be used for the referral program.",
+      already_referred: "This account already has an active referral.",
+      referral_unavailable:
+        "This referral code cannot be used. Check the code or contact customer service.",
+      request_conflict:
+        "This account has already applied for the referral program or is already approved.",
+      bank_unavailable:
+        "This bank account cannot be used. Choose another one or contact customer service.",
+      rate_limited: "Too many requests. Wait a moment and try again.",
+      timeout: "The server did not respond. Try again in a moment.",
+      unavailable: "The service is unavailable. Try again later.",
+      network: "Could not connect. Check your connection and try again.",
+    },
+    upline: {
+      title: "Have a referral code?",
+      description:
+        "Enter the referral code from the person who invited you to link your account.",
+      accountLabel: "Your live account",
+      accountPlaceholder: "Select a live account",
+      noLiveAccount: "A referral code can only be used with a live account.",
+      codeLabel: "Referral code",
+      codeHint: "The referral code is the account number of the person who invited you.",
+      submit: "Submit referral code",
+      submitting: "Submitting...",
+      confirmTitle: "Confirm referral code",
+      confirmAccount: "Your account",
+      confirmCode: "Referral code",
+      confirmWarning:
+        "A referral relationship cannot be cancelled through the website. Make sure the details above are correct.",
+      confirmCancel: "Review again",
+      confirmSubmit: "Yes, submit",
+      successTitle: "Referral code saved",
+      success: "Your account is now linked to that referral code.",
+      timeout:
+        "The server did not respond and we do not know whether your code was saved. Contact customer service before trying again.",
     },
     steps: [
       "Have an SG Solid live account",
