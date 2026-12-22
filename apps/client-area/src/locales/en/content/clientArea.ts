@@ -340,10 +340,10 @@ export const enClientArea: AppMessages["clientArea"] = {
       },
     },
     analysis: {
-      title: "TradePilot - AI Market Navigator",
+      title: "TradePilot - Market Navigator",
       partnerLabel: "A Technology Partner Service of PT Solid Gold Berjangka.",
       description:
-        "An artificial intelligence-based tool for market navigation, data analysis, and risk simulation, developed and operated by TradePilot.id.",
+        "A tool for market navigation, data analysis, and risk simulation, developed and operated by TradePilot.id.",
       poweredByLabel: "Powered by TradePilot.id",
       quotaLabel: "Analysis Quota",
       quotaUnlimitedLabel: "Unlimited",
@@ -414,7 +414,7 @@ export const enClientArea: AppMessages["clientArea"] = {
         "TradePilot cannot be reached right now. Credits and history could not be loaded.",
       onboardingTitle: "Welcome to TradePilot",
       onboardingDescription:
-        "TradePilot provides AI-based technical analysis for education and information. Each analysis uses 1 credit for your account mode. Results are not a solicitation or a guarantee of profit; trading decisions remain entirely yours.",
+        "TradePilot provides technical analysis for education and information. Each analysis uses 1 credit for your account mode. Results are not a solicitation or a guarantee of profit; trading decisions remain entirely yours.",
       onboardingDismissLabel: "I understand",
       noAnalysisTitle: "No analysis result yet",
       noAnalysisDescription:
@@ -587,7 +587,7 @@ export const enClientArea: AppMessages["clientArea"] = {
         supportTitle: "Disclaimer",
         supportParagraphs: [
           "TradePilot is a technology partner service developed and operated by TradePilot.id.",
-          "Analysis and simulation results are generated automatically by the TradePilot AI system and are not official statements or recommendations of PT Solid Gold Berjangka.",
+          "Analysis and simulation results are generated automatically by the TradePilot system and are not official statements or recommendations of PT Solid Gold Berjangka.",
           "TradePilot does not execute transactions or manage clients' trading funds.",
           "Use of TradePilot is optional and is not a requirement for opening an account or making transactions.",
           "Credit purchases are made through TradePilot.id and are managed separately from the balances, accounts, and trading margin of PT Solid Gold Berjangka clients.",
@@ -629,7 +629,7 @@ export const enClientArea: AppMessages["clientArea"] = {
         bullishNote:
           "Current data favors an upside scenario — confirm with price action before making a decision.",
         neutralNote:
-          "The AI currently recommends waiting: signals are not strong enough for one direction. Avoid entering until price confirms the buy or sell scenario.",
+          "The current recommendation is to wait: signals are not strong enough for one direction. Avoid entering until price confirms the buy or sell scenario.",
       },
       tradingPlan: {
         title: "Adaptive Trading Plan",
@@ -764,7 +764,7 @@ export const enClientArea: AppMessages["clientArea"] = {
         planAnalysisExpiredMessage:
           "This analysis has resolved or expired. Run a new analysis to get a position recommendation.",
         planRulesSourceLabel:
-          "Calculated from broker trading rules version {version}. Price levels come from the AI analysis; lot, margin and risk use fixed formulas.",
+          "Calculated from broker trading rules version {version}. Price levels come from the analysis; lot, margin and risk use fixed formulas.",
         planPostureLabel: "Recommendation status",
         planReasonsLabel: "Considerations",
         sideBlockedTitle:
@@ -1236,20 +1236,21 @@ export const enClientArea: AppMessages["clientArea"] = {
   referralPage: {
     title: "Referral Program",
     description:
-      "Join SG SOLID Circle to invite friends and track referral activity in one place.",
+      "Join SOLID Circle to invite friends and track referral activity in one place.",
     hero: {
       eyebrow: "Referral Program",
       title: "One Connection, More Opportunities.",
       description:
-        "Join SG SOLID Circle to invite friends and track referral activity in one place.",
+        "Join SOLID Circle to invite friends and track referral activity in one place.",
     },
-    stepsTitle: "How to Join the SG Solid Circle Referral Program",
+    stepsTitle: "How to Join the SOLID Circle Referral Program",
     registrationDescription:
       "Join the Referral Program and start sharing your link to earn benefits. Register now and make the most of opportunities through the SG Solid Referral Program.",
     registrationLabel: "Register Now",
     registration: {
       steps: ["Upload Documents", "Fill in Form", "Agreement"],
       title: "Upload Your Tax ID Photo",
+      subtitle: "(Optional)",
       correct: "Correct",
       incorrect: "Incorrect",
       instructions: [
@@ -1266,7 +1267,8 @@ export const enClientArea: AppMessages["clientArea"] = {
       pending:
         "The file has not been submitted. The next step is not yet available.",
       agreementTitle: "PT Solid Gold Berjangka Referral Terms and Conditions",
-      agreementIntroduction: "Please read and understand the following terms and conditions of the PT. Solid Gold Berjangka Referral Program before continuing your registration.",
+      agreementIntroduction:
+        "Please read and understand the following terms and conditions of the PT. Solid Gold Berjangka Referral Program before continuing your registration.",
       agreementUnavailable:
         "This draft agreement is in Indonesian and requires review: clause 1.5 is incomplete and customer identity is not yet connected. Registration cannot be completed and your information has not been submitted.",
       bank: {
@@ -1288,7 +1290,7 @@ export const enClientArea: AppMessages["clientArea"] = {
       "Have an SG Solid live account",
       "Complete the form & documents",
       "Wait for SG Solid approval",
-      "Start sharing your SG Solid Circle referral code",
+      "Start sharing your SOLID Circle referral code",
     ],
     noticeTitle: "SG Solid Clients Only",
     noticeDescription:

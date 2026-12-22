@@ -4,6 +4,10 @@ import {
   NewsFilterOptionButtonGroup,
   type NewsFilterOption,
 } from "@/components/molecules/NewsFilterOptionButtonGroup";
+import {
+  getModalAnimationClasses,
+  useModalPresence,
+} from "@/hooks/useModalPresence";
 
 type NewsFilterModalProps = {
   isOpen: boolean;
@@ -48,7 +52,10 @@ export function NewsFilterModal({
   onApply,
   onReset,
 }: NewsFilterModalProps) {
-  if (!isOpen) {
+  const { shouldRender, isClosing } = useModalPresence(isOpen);
+  const animation = getModalAnimationClasses(isClosing);
+
+  if (!shouldRender) {
     return null;
   }
 
@@ -61,7 +68,7 @@ export function NewsFilterModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 py-4 backdrop-blur-md"
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 py-4 backdrop-blur-md ${animation.overlay}`}
       onClick={onClose}
     >
       <div
@@ -70,7 +77,7 @@ export function NewsFilterModal({
         aria-labelledby="news-filter-title"
         className={`flex max-h-[calc(100vh-2rem)] w-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0b0c0f]/97 shadow-[0_30px_80px_rgba(0,0,0,0.7)] ${
           hasCategoryFilter ? "max-w-2xl" : "max-w-lg"
-        }`}
+        } ${animation.panel}`}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4 sm:px-6 sm:py-5">

@@ -63,11 +63,17 @@ export function ClientAreaTradePilotMarketSession({ copy }: { copy: ClientAreaTr
         <Info className="h-5 w-5" />
       </button>
 
-      {open && sessions ? (
+      {sessions ? (
         <div
           role="dialog"
           aria-label={copy.sessionHoursTitle}
-          className="absolute right-0 top-full z-40 mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-2xl border border-zinc-700 bg-zinc-900/95 p-4 text-left shadow-xl backdrop-blur-lg"
+          aria-hidden={!open}
+          inert={!open}
+          className={`absolute right-0 top-full z-40 mt-2 w-[min(18rem,calc(100vw-2rem))] origin-top-right rounded-2xl border border-zinc-700 bg-zinc-900/95 p-4 text-left shadow-xl backdrop-blur-lg transition-[opacity,transform,visibility] duration-300 ease-out motion-reduce:transition-none ${
+            open
+              ? "visible translate-y-0 scale-100 opacity-100"
+              : "invisible -translate-y-2 scale-95 opacity-0"
+          }`}
         >
           <p className="text-sm font-semibold text-white">{copy.sessionHoursTitle}</p>
           <ul className="mt-3 space-y-2">

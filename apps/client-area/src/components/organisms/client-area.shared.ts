@@ -3,12 +3,6 @@ import type { LiveQuotePayload, LiveQuoteTick } from "@/lib/live-quotes";
 import { getLiveQuoteDisplay, getSortedSymbols } from "@/lib/live-quotes";
 import type { NewsFeedArticle } from "@/lib/news.shared";
 import {
-  House,
-  ChartNoAxesCombined,
-  Rocket,
-  Newspaper,
-  BookOpen,
-  CircleUserRound,
   ArrowUp,
   ArrowDown,
   NotebookText,
@@ -639,14 +633,42 @@ export function getQuickActionIconMap(): Record<ActionId, LucideIcon> {
   };
 }
 
-export function getSidebarIconMap(): Record<TabId, LucideIcon> {
+export type SidebarIconSource = {
+  active: string;
+  inactive: string;
+  /** Tinggi gambar dalam px (lebar otomatis mengikuti rasio). */
+  height: number;
+};
+
+const SIDEBAR_ICON_BASE_PATH = "/assets/solid-icon-sidebar";
+
+// Semua file ikon sudah disiapkan seragam (kanvas 512x512), jadi dipakai di
+// ukuran yang sama tanpa penyesuaian per ikon.
+const SIDEBAR_ICON_SIZE = 21.6; // 24px dikurangi 10%
+
+function sidebarIcon(
+  activeFile: string,
+  inactiveFile: string,
+  height: number = SIDEBAR_ICON_SIZE,
+): SidebarIconSource {
   return {
-    home: House,
-    market: ChartNoAxesCombined,
-    "trade-pilot": Rocket,
-    news: Newspaper,
-    ebook: BookOpen,
-    account: CircleUserRound,
+    active: `${SIDEBAR_ICON_BASE_PATH}/active/${activeFile}`,
+    inactive: `${SIDEBAR_ICON_BASE_PATH}/non-active/${inactiveFile}`,
+    height,
+  };
+}
+
+export function getSidebarIconMap(): Record<TabId, SidebarIconSource> {
+  const news = sidebarIcon("Frame 1984078847.webp", "Frame 1984078843.webp");
+
+  return {
+    home: sidebarIcon("Frame 1984078840.webp", "Frame 1984078839.webp"),
+    market: sidebarIcon("Frame 1984078846.webp", "Frame 1984078842.webp"),
+    "trade-pilot": sidebarIcon("Frame 1984078845.webp", "Frame 1984078841.webp"),
+    news,
+    // Tidak ada ikon khusus ebook; memakai ikon berita (ebook tidak tampil di sidebar).
+    ebook: news,
+    account: sidebarIcon("Frame 1984078848.webp", "Frame 1984078844.webp"),
   };
 }
 

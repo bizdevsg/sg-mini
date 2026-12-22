@@ -331,10 +331,10 @@ export const idClientArea: AppMessages["clientArea"] = {
       },
     },
     analysis: {
-      title: "TradePilot - AI Market Navigator",
+      title: "TradePilot - Market Navigator",
       partnerLabel: "Layanan Teknologi Mitra PT Solid Gold Berjangka.",
       description:
-        "Perangkat bantu navigasi pasar, analisis data, dan simulasi risiko berbasis kecerdasan buatan yang dikembangkan dan dioperasikan oleh TradePilot.id.",
+        "Perangkat bantu navigasi pasar, analisis data, dan simulasi risiko yang dikembangkan dan dioperasikan oleh TradePilot.id.",
       poweredByLabel: "Didukung oleh TradePilot.id",
       quotaLabel: "Kuota Analisis",
       quotaUnlimitedLabel: "Tanpa batas",
@@ -403,7 +403,7 @@ export const idClientArea: AppMessages["clientArea"] = {
         "TradePilot sedang tidak dapat dihubungi. Kredit dan riwayat belum dapat dimuat.",
       onboardingTitle: "Selamat datang di TradePilot",
       onboardingDescription:
-        "TradePilot memberi analisis teknikal berbasis AI untuk edukasi dan informasi. Setiap analisis memakai 1 kredit sesuai mode akun Anda. Hasil analisis bukan ajakan atau jaminan keuntungan; keputusan transaksi sepenuhnya ada pada Anda.",
+        "TradePilot memberi analisis teknikal untuk edukasi dan informasi. Setiap analisis memakai 1 kredit sesuai mode akun Anda. Hasil analisis bukan ajakan atau jaminan keuntungan; keputusan transaksi sepenuhnya ada pada Anda.",
       onboardingDismissLabel: "Saya mengerti",
       noAnalysisTitle: "Belum ada hasil analisis",
       noAnalysisDescription:
@@ -575,7 +575,7 @@ export const idClientArea: AppMessages["clientArea"] = {
         supportTitle: "Disclaimer",
         supportParagraphs: [
           "TradePilot merupakan layanan teknologi mitra yang dikembangkan dan dioperasikan oleh TradePilot.id.",
-          "Hasil analisis dan simulasi dihasilkan secara otomatis oleh sistem AI TradePilot dan bukan pernyataan atau rekomendasi resmi PT Solid Gold Berjangka.",
+          "Hasil analisis dan simulasi dihasilkan secara otomatis oleh sistem TradePilot dan bukan pernyataan atau rekomendasi resmi PT Solid Gold Berjangka.",
           "TradePilot tidak mengeksekusi transaksi maupun mengelola dana perdagangan nasabah.",
           "Penggunaan TradePilot bersifat opsional dan bukan merupakan persyaratan untuk membuka rekening atau melakukan transaksi.",
           "Pembelian kredit dilakukan melalui TradePilot.id dan dikelola secara terpisah dari saldo, rekening, serta margin perdagangan nasabah PT Solid Gold Berjangka.",
@@ -617,7 +617,7 @@ export const idClientArea: AppMessages["clientArea"] = {
         bullishNote:
           "Data saat ini condong ke skenario kenaikan — konfirmasi dengan price action sebelum mengambil keputusan.",
         neutralNote:
-          "Rekomendasi AI saat ini adalah menunggu: sinyal belum cukup kuat untuk satu arah. Hindari entry sampai harga mengonfirmasi skenario buy atau sell.",
+          "Rekomendasi saat ini adalah menunggu: sinyal belum cukup kuat untuk satu arah. Hindari entry sampai harga mengonfirmasi skenario buy atau sell.",
       },
       tradingPlan: {
         title: "Trading Plan Adaptif",
@@ -751,7 +751,7 @@ export const idClientArea: AppMessages["clientArea"] = {
         planAnalysisExpiredMessage:
           "Analisis ini sudah selesai atau kedaluwarsa. Buat analisis baru untuk mendapatkan rekomendasi posisi.",
         planRulesSourceLabel:
-          "Dihitung dari aturan trading broker versi {version}. Level harga dari analisis AI; lot, margin, dan risiko dihitung dengan rumus pasti.",
+          "Dihitung dari aturan trading broker versi {version}. Level harga dari hasil analisis; lot, margin, dan risiko dihitung dengan rumus pasti.",
         planPostureLabel: "Status rekomendasi",
         planReasonsLabel: "Pertimbangan",
         sideBlockedTitle: "Dana atau batas rugi belum cukup untuk lot minimal",
@@ -1222,20 +1222,21 @@ export const idClientArea: AppMessages["clientArea"] = {
   referralPage: {
     title: "Program Referral",
     description:
-      "Bergabung dengan SG SOLID Circle untuk mengundang teman dan memantau aktivitas referral dalam satu tempat.",
+      "Bergabung dengan SOLID Circle untuk mengundang teman dan memantau aktivitas referral dalam satu tempat.",
     hero: {
       eyebrow: "Program Referral",
       title: "Satu Koneksi, Lebih Banyak Peluang.",
       description:
-        "Bergabung dengan SG SOLID Circle untuk mengundang teman dan memantau aktivitas referral dalam satu tempat.",
+        "Bergabung dengan SOLID Circle untuk mengundang teman dan memantau aktivitas referral dalam satu tempat.",
     },
-    stepsTitle: "Cara Bergabung Program Referral SG Solid Circle",
+    stepsTitle: "Cara Bergabung Program Referral SOLID Circle",
     registrationDescription:
-      "Segera bergabung dengan Program Referral dan mulai bagikan link Anda untuk mendapatkan keuntungan. Daftarkan diri Anda sekarang dan maksimalkan peluang melalui Program Referral SG Solid.",
+      "Segera bergabung dengan Program Referral dan mulai bagikan link Anda untuk mendapatkan keuntungan. Daftarkan diri Anda sekarang dan maksimalkan peluang melalui Program Referral Solid Gold Berjangka.",
     registrationLabel: "Daftar Sekarang",
     registration: {
       steps: ["Upload Dokumen", "Isi Formulir", "Perjanjian"],
       title: "Upload Foto NPWP Anda",
+      subtitle: "(Optional)",
       correct: "Benar",
       incorrect: "Salah",
       instructions: [
@@ -1251,7 +1252,8 @@ export const idClientArea: AppMessages["clientArea"] = {
       next: "Lanjut",
       pending: "File belum dikirim. Tahap berikutnya belum tersedia.",
       agreementTitle: "Syarat dan Ketentuan Referral PT Solid Gold Berjangka",
-      agreementIntroduction: "Mohon baca dan pahami syarat dan ketentuan Program Referral PT. Solid Gold Berjangka berikut sebelum melanjutkan pendaftaran.",
+      agreementIntroduction:
+        "Mohon baca dan pahami syarat dan ketentuan Program Referral PT. Solid Gold Berjangka berikut sebelum melanjutkan pendaftaran.",
       agreementUnavailable:
         "Draf perjanjian ini masih perlu ditinjau: poin 1.5 belum lengkap dan identitas nasabah belum terhubung. Pendaftaran belum dapat diselesaikan dan data Anda belum dikirim.",
       bank: {
@@ -1270,12 +1272,12 @@ export const idClientArea: AppMessages["clientArea"] = {
       },
     },
     steps: [
-      "Miliki akun live SG Solid",
+      "Miliki akun live Solid",
       "Lengkapi formulir & dokumen",
-      "Tunggu persetujuan SG Solid",
-      "Mulai bagikan kode referral SG Solid Circle",
+      "Tunggu persetujuan Solid",
+      "Mulai bagikan kode referral SOLID Circle",
     ],
-    noticeTitle: "Khusus Nasabah SG Solid",
+    noticeTitle: "Khusus Nasabah Solid Gold Berjangka",
     noticeDescription:
       "Pengajuan hanya untuk nasabah dengan akun live yang memenuhi persyaratan.",
     termsLabel: "Syarat & ketentuan program",

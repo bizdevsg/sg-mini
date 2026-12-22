@@ -5,8 +5,8 @@ import {
   BookOpenText,
   ChartNoAxesCombined,
   History,
-  type LucideIcon,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -14,6 +14,7 @@ import { ClientAreaSidebarButton } from "@/components/atoms/ClientAreaSidebarBut
 import {
   TABS,
   resolveClientAreaTabHref,
+  type SidebarIconSource,
 } from "@/components/organisms/client-area.shared";
 import type { TabId } from "@/components/organisms/client-area.types";
 import type { AppMessages, AppLocale } from "@/locales";
@@ -24,7 +25,7 @@ type ClientAreaDesktopSidebarNavProps = {
   activeTab: TabId;
   clientArea: AppMessages["clientArea"];
   locale: AppLocale;
-  sidebarIconMap: Record<TabId, LucideIcon>;
+  sidebarIconMap: Record<TabId, SidebarIconSource>;
   tradePilotEnabled: boolean;
 };
 
@@ -65,7 +66,7 @@ export function ClientAreaDesktopSidebarNav({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col justify-between gap-4">
-      <nav className="space-y-1">
+      <nav className="space-y-2">
         {TABS.map((tab) => {
           const tabLabel =
             clientArea.sidebar.navItems.find((item) => item.id === tab)
@@ -84,31 +85,32 @@ export function ClientAreaDesktopSidebarNav({
           }
 
           if (tab === "trade-pilot") {
-            const Icon = sidebarIconMap[tab];
+            const icon = sidebarIconMap[tab];
             const isActive = activeTab === tab;
 
             return (
               <div key={tab}>
                 <div
-                  className={`group relative flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors duration-200 ${
+                  className={`group relative flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-left transition-colors duration-200 ${
                     isActive
-                      ? "bg-amber-500/12 text-amber-400"
+                      ? "bg-linear-to-b from-[#ffa000] to-[#ffd814] text-black shadow-[0_4px_14px_rgba(255,160,0,0.25)]"
                       : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100"
                   }`}
                 >
+                  <span className="flex h-6 w-7 shrink-0 items-center justify-center">
+                    <Image
+                      src={isActive ? icon.active : icon.inactive}
+                      alt=""
+                      aria-hidden="true"
+                      width={48}
+                      height={48}
+                      style={{ height: icon.height, width: "auto" }}
+                      className="object-contain"
+                    />
+                  </span>
                   <span
-                    className={`absolute inset-y-2 left-0 w-0.5 rounded-full bg-amber-400 transition-opacity ${
-                      isActive ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
-                  <Icon
-                    className={`h-[18px] w-[18px] shrink-0 transition-colors ${
-                      isActive
-                        ? "text-amber-400"
-                        : "text-zinc-500 group-hover:text-zinc-300"
-                    }`}
-                  />
-                  <span className="min-w-0 flex-1 text-sm font-medium leading-tight">
+                    className={`min-w-0 flex-1 text-sm leading-tight ${isActive ? "font-bold" : "font-medium"}`}
+                  >
                     {tabLabel}
                   </span>
                 </div>
@@ -118,7 +120,7 @@ export function ClientAreaDesktopSidebarNav({
                   aria-label={clientArea.tradePilotPage.navigation.label}
                 >
                   <div>
-                    <div className="ml-5 space-y-1 border-l border-white/10 py-1 pl-3">
+                    <div className="ml-6 mt-2 mb-1 space-y-1.5 border-l border-white/10 py-1.5 pl-3">
                       {tradePilotRoutes.map((route) => {
                         const RouteIcon = route.icon;
                         const isRouteActive =
@@ -130,7 +132,7 @@ export function ClientAreaDesktopSidebarNav({
                             key={route.href}
                             href={route.href}
                             aria-current={isRouteActive ? "page" : undefined}
-                            className={`block rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                            className={`block rounded-xl px-3 py-2.5 text-xs font-medium transition-colors ${
                               isRouteActive
                                 ? "bg-trade-pilot/15 text-amber-400"
                                 : "text-zinc-500 hover:bg-white/[0.05] hover:text-zinc-200"

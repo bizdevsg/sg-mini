@@ -5,9 +5,7 @@ import { ClientAreaTradePilotMarketSession } from "@/components/molecules/Client
 import { formatTradePilotDateTime } from "@/lib/trade-pilot/trade-pilot-format";
 
 import type { ClientAreaTradePilotCopy } from "@/lib/client-area-trade-pilot.shared";
-import type {
-  TradePilotCreditBalance,
-} from "@/lib/trade-pilot/trade-pilot.types";
+import type { TradePilotCreditBalance } from "@/lib/trade-pilot/trade-pilot.types";
 
 type ClientAreaTradePilotPageHeaderProps = {
   copy: ClientAreaTradePilotCopy;
@@ -27,28 +25,39 @@ export function ClientAreaTradePilotPageHeader({
   const quotaTooltipLines: string[] = [];
   if (credit?.expired && credit.trialEndsAt) {
     quotaTooltipLines.push(
-      copy.quotaNotice.trialEndedLabel.replace("{date}", formatTradePilotDateTime(credit.trialEndsAt, locale)),
+      copy.quotaNotice.trialEndedLabel.replace(
+        "{date}",
+        formatTradePilotDateTime(credit.trialEndsAt, locale),
+      ),
     );
   } else {
     if (credit?.resetsAt) {
       quotaTooltipLines.push(
-        copy.quotaResetLabel.replace("{date}", formatTradePilotDateTime(credit.resetsAt, locale)),
+        copy.quotaResetLabel.replace(
+          "{date}",
+          formatTradePilotDateTime(credit.resetsAt, locale),
+        ),
       );
     }
     // Masa akses demo (trialEndsAt hanya ada untuk akun demo).
     if (credit?.trialEndsAt) {
       quotaTooltipLines.push(
-        copy.quotaNotice.demoTrialInfo.replace("{date}", formatTradePilotDateTime(credit.trialEndsAt, locale)),
+        copy.quotaNotice.demoTrialInfo.replace(
+          "{date}",
+          formatTradePilotDateTime(credit.trialEndsAt, locale),
+        ),
       );
     }
   }
   // Token unlimited: tidak ada jadwal reset / masa akses yang relevan.
   const quotaTooltip =
-    !credit?.unlimited && quotaTooltipLines.length ? quotaTooltipLines.join(" ") : null;
+    !credit?.unlimited && quotaTooltipLines.length
+      ? quotaTooltipLines.join(" ")
+      : null;
 
   return (
     <div className="relative z-30 flex min-w-0 flex-col gap-4 2xl:flex-row 2xl:items-center 2xl:justify-between">
-      <div className="flex min-w-0 items-start gap-4">
+      <div className="flex min-w-0 items-center gap-4">
         <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 sm:flex">
           {/* Dekoratif: nama produk sudah ada di judul. */}
           <Image
@@ -62,7 +71,9 @@ export function ClientAreaTradePilotPageHeader({
         <div className="min-w-0">
           {/* Tooltip diposisikan terhadap baris judul supaya tidak keluar layar di HP. */}
           <div className="relative flex items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">{copy.title}</h1>
+            <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+              {copy.title}
+            </h1>
             <span className="group flex shrink-0">
               <button
                 type="button"
@@ -93,13 +104,20 @@ export function ClientAreaTradePilotPageHeader({
       <div className="grid w-full min-w-0 gap-3 sm:grid-cols-2 2xl:flex 2xl:w-auto 2xl:shrink-0">
         <div className="relative z-20 flex min-w-0 items-center gap-3 rounded-2xl border border-zinc-500/10 bg-zinc-900/70 px-4 py-2.5 backdrop-blur-lg sm:rounded-full sm:px-5">
           {locked ? (
-            <Lock aria-hidden="true" className="h-7 w-7 shrink-0 text-amber-400" />
+            <Lock
+              aria-hidden="true"
+              className="h-7 w-7 shrink-0 text-amber-400"
+            />
           ) : (
             <CreditCard className="h-7 w-7 shrink-0 text-yellow-400" />
           )}
           <div className="flex min-w-0 flex-col">
             <span className="truncate text-sm font-semibold">
-              {!credit ? "—" : credit.unlimited ? copy.quotaUnlimitedLabel : `${credit.remaining}/${credit.allowance}`}
+              {!credit
+                ? "—"
+                : credit.unlimited
+                  ? copy.quotaUnlimitedLabel
+                  : `${credit.remaining}/${credit.allowance}`}
             </span>
             <span className="text-xs text-zinc-400">{copy.quotaLabel}</span>
           </div>
@@ -110,8 +128,11 @@ export function ClientAreaTradePilotPageHeader({
                 type="button"
                 aria-describedby="trade-pilot-quota-reset"
                 aria-label={quotaTooltip}
-                className={`flex rounded-full transition focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500/50 ${(credit?.remaining ?? 0) < 1 ? "text-amber-400" : "text-yellow-500/60 hover:text-yellow-400"
-                  }`}
+                className={`flex rounded-full transition focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500/50 ${
+                  (credit?.remaining ?? 0) < 1
+                    ? "text-amber-400"
+                    : "text-yellow-500/60 hover:text-yellow-400"
+                }`}
               >
                 <Info className="h-5 w-5" />
               </button>

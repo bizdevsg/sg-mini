@@ -1,6 +1,6 @@
 import {
   ArrowLeftRight,
-  Bot,
+  ChartNoAxesCombined,
   Handshake,
   Info,
   Scale,
@@ -12,9 +12,9 @@ import Image from "next/image";
 
 import type { ClientAreaTradePilotFooterCopy } from "@/lib/client-area-trade-pilot.shared";
 
-// Urutan mengikuti supportParagraphs di locale: mitra, hasil AI, tanpa eksekusi,
+// Urutan mengikuti supportParagraphs di locale: mitra, hasil analisis, tanpa eksekusi,
 // opsional, pembelian kredit, ketidakakuratan. Ubah keduanya bersamaan.
-const POINT_ICONS = [Handshake, Bot, ArrowLeftRight, ToggleRight, Wallet, TriangleAlert];
+const POINT_ICONS = [Handshake, ChartNoAxesCombined, ArrowLeftRight, ToggleRight, Wallet, TriangleAlert];
 
 type ClientAreaTradePilotFooterSectionProps = {
   copy: ClientAreaTradePilotFooterCopy;

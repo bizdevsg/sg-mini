@@ -826,8 +826,14 @@ export type AppMessages = {
           noAdditionalLayersNote: string;
           additionalLayersNote: string;
           layerLabel: string;
-          planPostureLabels: Record<"scaling_allowed" | "entry_only" | "not_recommended", string>;
-          rejectReasonLabels: Record<"day_margin" | "loss_ceiling" | "tier_limit" | "analysis_limit", string>;
+          planPostureLabels: Record<
+            "scaling_allowed" | "entry_only" | "not_recommended",
+            string
+          >;
+          rejectReasonLabels: Record<
+            "day_margin" | "loss_ceiling" | "tier_limit" | "analysis_limit",
+            string
+          >;
           planReasonLabels: Record<string, string>;
           chooseScenarioUsageTitle: string;
           chooseScenarioUsageDescription: string;
@@ -1128,6 +1134,7 @@ export type AppMessages = {
       registration: {
         steps: string[];
         title: string;
+        subtitle: string;
         correct: string;
         incorrect: string;
         instructions: string[];
@@ -1141,7 +1148,19 @@ export type AppMessages = {
         agreementTitle: string;
         agreementIntroduction: string;
         agreementUnavailable: string;
-        bank: { information: string; currency: string; name: string; number: string; owner: string; branch: string; placeholder: string; back: string; select: string; cancel: string; confirm: string };
+        bank: {
+          information: string;
+          currency: string;
+          name: string;
+          number: string;
+          owner: string;
+          branch: string;
+          placeholder: string;
+          back: string;
+          select: string;
+          cancel: string;
+          confirm: string;
+        };
       };
       noticeTitle: string;
       noticeDescription: string;

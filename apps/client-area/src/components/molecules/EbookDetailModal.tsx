@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 
 import { ResilientImage } from "@/components/atoms/ResilientImage";
+import {
+  getModalAnimationClasses,
+  useModalPresence,
+} from "@/hooks/useModalPresence";
 import { htmlToPlainText, type EbookResource } from "@/lib/ebook.shared";
 
 type EbookDetailModalProps = {
@@ -33,9 +37,18 @@ export function EbookDetailModal({
   closeLabel,
   ctaLabel,
   isOpen,
-  item,
+  item: currentItem,
   onClose,
 }: EbookDetailModalProps) {
+  // Parent clears `item` the moment the modal closes; keep the last one so the
+  // content stays intact while the closing animation plays.
+  const [item, setItem] = useState(currentItem);
+  if (currentItem && currentItem !== item) {
+    setItem(currentItem);
+  }
+  const { shouldRender, isClosing } = useModalPresence(isOpen);
+  const animation = getModalAnimationClasses(isClosing);
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -55,7 +68,7 @@ export function EbookDetailModal({
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen || !item) return null;
+  if (!shouldRender || !item) return null;
 
   const paragraphs = htmlToPlainText(
     item.description || item.excerpt || item.title,
@@ -66,14 +79,14 @@ export function EbookDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-end justify-center bg-black/80 p-0 backdrop-blur-md sm:items-center sm:p-6"
+      className={`fixed inset-0 z-[70] flex items-end justify-center bg-black/80 p-0 backdrop-blur-md sm:items-center sm:p-6 ${animation.overlay}`}
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="ebook-detail-title"
-        className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-[#101010] shadow-[0_30px_80px_rgba(0,0,0,0.6)] sm:rounded-3xl md:flex-row"
+        className={`relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-[#101010] shadow-[0_30px_80px_rgba(0,0,0,0.6)] sm:rounded-3xl md:flex-row ${animation.panel}`}
         onClick={(event) => event.stopPropagation()}
       >
         <button

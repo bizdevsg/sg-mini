@@ -100,7 +100,7 @@ export function ClientAreaTradePilotConfidenceModal({
         // Klik di backdrop menutup modal.
         if (event.target === event.currentTarget) onClose();
       }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-3xl overflow-hidden rounded-2xl border border-zinc-800 bg-[#111214] p-0 text-left text-zinc-100 shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+      className="animated-dialog m-auto max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-3xl overflow-hidden rounded-2xl border border-zinc-800 bg-[#111214] p-0 text-left text-zinc-100 shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
     >
       <div className="h-1.5 w-full bg-amber-500" />
       <div className="max-h-[calc(100dvh-2.5rem)] overflow-y-auto px-5 pb-6 pt-6 sm:px-10 sm:pb-8 sm:pt-8">

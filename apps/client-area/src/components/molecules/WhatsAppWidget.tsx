@@ -3,6 +3,10 @@
 import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import {
+  getModalAnimationClasses,
+  useModalPresence,
+} from "@/hooks/useModalPresence";
 import { PUBLIC_WHATSAPP_NUMBER } from "@/lib/env";
 import { buildWhatsAppHref } from "@/lib/whatsapp";
 import { getMessages, type AppLocale } from "@/locales";
@@ -32,6 +36,8 @@ type WhatsAppWidgetProps = {
 export function WhatsAppWidget({ locale }: WhatsAppWidgetProps) {
   const copy = getMessages(locale).clientArea.whatsappWidget;
   const [isOpen, setIsOpen] = useState(false);
+  const { shouldRender, isClosing } = useModalPresence(isOpen);
+  const animation = getModalAnimationClasses(isClosing);
 
   useEffect(() => {
     if (!isOpen) {
@@ -51,11 +57,11 @@ export function WhatsAppWidget({ locale }: WhatsAppWidgetProps) {
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
-      {isOpen ? (
+      {shouldRender ? (
         <div
           role="dialog"
           aria-label={copy.title}
-          className="w-[min(20rem,calc(100vw-2.5rem))] overflow-hidden rounded-2xl bg-[#ece5dd] shadow-[0_16px_48px_rgba(0,0,0,0.45)]"
+          className={`w-[min(20rem,calc(100vw-2.5rem))] origin-bottom-right overflow-hidden rounded-2xl bg-[#ece5dd] shadow-[0_16px_48px_rgba(0,0,0,0.45)] ${animation.panel}`}
         >
           <div className="flex items-center gap-3 bg-[#075e54] px-4 py-3 text-white">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#25D366]">
