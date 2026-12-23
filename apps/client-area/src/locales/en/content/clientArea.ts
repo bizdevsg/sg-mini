@@ -243,7 +243,8 @@ export const enClientArea: AppMessages["clientArea"] = {
     navigationLabel: "Navigation",
     backToWebsite: "Back to Home",
     upgradePromoLabel: "Upgrade your account: download the Solid Gold app",
-    referralPromoLabel: "Invite friends with your code: join the referral program now",
+    referralPromoLabel:
+      "Invite friends with your code: join the referral program now",
     tradeCta: "Trade",
     navItems: [
       {
@@ -341,7 +342,7 @@ export const enClientArea: AppMessages["clientArea"] = {
       },
     },
     analysis: {
-      title: "TradePilot - Market Navigator",
+      title: "TradePilot - Digital Market Navigator",
       partnerLabel: "A Technology Partner Service of PT Solid Gold Berjangka.",
       description:
         "A tool for market navigation, data analysis, and risk simulation, developed and operated by TradePilot.id.",
@@ -1307,11 +1308,13 @@ export const enClientArea: AppMessages["clientArea"] = {
     },
     contactLabel: "Contact customer service",
     errors: {
-      invalid_input: "The information entered is not valid. Check it and try again.",
+      invalid_input:
+        "The information entered is not valid. Check it and try again.",
       invalid_file:
         "The file cannot be accepted. Use a genuine JPG or PNG photo.",
       file_too_large: "The file is larger than 5 MB.",
-      account_forbidden: "This account cannot be used for the referral program.",
+      account_forbidden:
+        "This account cannot be used for the referral program.",
       already_referred: "This account already has an active referral.",
       referral_unavailable:
         "This referral code cannot be used. Check the code or contact customer service.",
@@ -1332,7 +1335,8 @@ export const enClientArea: AppMessages["clientArea"] = {
       accountPlaceholder: "Select a live account",
       noLiveAccount: "A referral code can only be used with a live account.",
       codeLabel: "Referral code",
-      codeHint: "The referral code is the account number of the person who invited you.",
+      codeHint:
+        "The referral code is the account number of the person who invited you.",
       submit: "Submit referral code",
       submitting: "Submitting...",
       confirmTitle: "Confirm referral code",
