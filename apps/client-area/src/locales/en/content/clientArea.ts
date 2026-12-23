@@ -342,7 +342,7 @@ export const enClientArea: AppMessages["clientArea"] = {
       },
     },
     analysis: {
-      title: "TradePilot - Digital Market Navigator",
+      title: "TradePilot - Market Navigator",
       partnerLabel: "A Technology Partner Service of PT Solid Gold Berjangka.",
       description:
         "A tool for market navigation, data analysis, and risk simulation, developed and operated by TradePilot.id.",
