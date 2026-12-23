@@ -179,7 +179,7 @@ export function ClientAreaAccountOverview({
     null;
 
   return (
-    <div className="space-y-3" aria-busy={isLoading}>
+    <div aria-busy={isLoading}>
       {isLoading ? (
         <span className="sr-only" role="status" aria-live="polite">
           {messages.loading}
@@ -433,9 +433,19 @@ export function ClientAreaAccountOverview({
         </div>
       </div>
 
-      {shouldShowAccountMetrics && areAccountMetricsOpen ? (
+      {shouldShowAccountMetrics ? (
         <div
-          className="relative rounded-[28px] border border-yellow-400 bg-black bg-[url('/assets/BALANCE-CARD-HOME-DESKTOP.webp')] bg-cover bg-center p-5 text-white"
+          aria-hidden={!areAccountMetricsOpen}
+          inert={!areAccountMetricsOpen}
+          className={`grid transition-[grid-template-rows] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            areAccountMetricsOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+          }`}
+        >
+        {/* Isi menempel ke bawah: saat tinggi mengecil, panel ikut tergulung naik
+            ke balik kartu saldo (bukan sekadar memudar). */}
+        <div className="flex min-h-0 flex-col justify-end overflow-hidden">
+        <div
+          className="relative mt-3 shrink-0 rounded-[28px] border border-yellow-400 bg-black bg-[url('/assets/BALANCE-CARD-HOME-DESKTOP.webp')] bg-cover bg-center p-5 text-white"
           id={accountMetricsId}
         >
           <h2 className="text-sm font-extrabold uppercase text-white">
@@ -467,6 +477,8 @@ export function ClientAreaAccountOverview({
               );
             })}
           </div>
+        </div>
+        </div>
         </div>
       ) : null}
     </div>

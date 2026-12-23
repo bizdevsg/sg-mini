@@ -3,6 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
+import {
+  getModalAnimationClasses,
+  useModalPresence,
+} from "@/hooks/useModalPresence";
+
 const DISCLAIMER_STORAGE_KEY = "sgb_client_area_disclaimer_session";
 
 type ClientAreaLoginDisclaimerModalProps = {
@@ -20,6 +25,8 @@ export function ClientAreaLoginDisclaimerModal({
 }: ClientAreaLoginDisclaimerModalProps) {
   const acknowledgeButtonRef = useRef<HTMLButtonElement>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const { shouldRender, isClosing } = useModalPresence(isOpen);
+  const animation = getModalAnimationClasses(isClosing);
   const sessionKey = String(sessionIssuedAtMs);
 
   useEffect(() => {
@@ -38,7 +45,7 @@ export function ClientAreaLoginDisclaimerModal({
   }, [sessionKey]);
 
   useEffect(() => {
-    if (!isOpen) {
+    if (!shouldRender) {
       return;
     }
 
@@ -49,9 +56,9 @@ export function ClientAreaLoginDisclaimerModal({
     return () => {
       document.body.style.overflow = previousOverflow;
     };
-  }, [isOpen]);
+  }, [shouldRender]);
 
-  if (!isOpen) {
+  if (!shouldRender) {
     return null;
   }
 
@@ -66,13 +73,15 @@ export function ClientAreaLoginDisclaimerModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/10 p-4 backdrop-blur-xs">
+    <div
+      className={`fixed inset-0 z-[80] flex items-center justify-center bg-black/10 p-4 backdrop-blur-xs ${animation.overlay}`}
+    >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="client-area-disclaimer-title"
         aria-describedby="client-area-disclaimer-description"
-        className="w-full max-w-lg overflow-hidden rounded-3xl border border-amber-500/30 bg-zinc-950/70 backdrop-blur-lg p-6 shadow-[0_24px_80px_rgba(0,0,0,0.7)] sm:p-8"
+        className={`w-full max-w-lg overflow-hidden rounded-3xl border border-amber-500/30 bg-zinc-950/70 backdrop-blur-lg p-6 shadow-[0_24px_80px_rgba(0,0,0,0.7)] sm:p-8 ${animation.panel}`}
       >
         <div className="flex flex-col items-center text-center">
           <div className="flex h-16 w-16 items-center justify-center rounded-full border border-amber-400/25 bg-amber-500/10 text-2xl text-amber-400">

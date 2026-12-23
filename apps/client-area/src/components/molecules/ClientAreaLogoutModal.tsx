@@ -5,6 +5,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { submitClientAreaLogout } from "@/app/actions/clientAreaLogout";
 import { ClientAreaLogoutModalActions } from "@/components/molecules/ClientAreaLogoutModalActions";
+import {
+  getModalAnimationClasses,
+  useModalPresence,
+} from "@/hooks/useModalPresence";
 import { getMessages } from "@/locales";
 import type { AppLocale } from "@/locales";
 import { CLIENT_AREA_LAST_ACTIVITY_STORAGE_KEY } from "@/lib/client-area-session";
@@ -23,6 +27,8 @@ export function ClientAreaLogoutModal({
   redirectPath,
 }: ClientAreaLogoutModalProps) {
   const messages = getMessages(locale).clientArea.topbar.logoutModal;
+  const { shouldRender, isClosing } = useModalPresence(isOpen);
+  const animation = getModalAnimationClasses(isClosing);
 
   useEffect(() => {
     if (!isOpen) {
@@ -42,7 +48,7 @@ export function ClientAreaLogoutModal({
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) {
+  if (!shouldRender) {
     return null;
   }
 
@@ -56,14 +62,14 @@ export function ClientAreaLogoutModal({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+      className={`fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md ${animation.overlay}`}
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="client-area-logout-title"
-        className="relative w-full max-w-md overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl"
+        className={`relative w-full max-w-md overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl ${animation.panel}`}
         onClick={(event) => event.stopPropagation()}
       >
         <button

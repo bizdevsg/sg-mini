@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 
@@ -6,6 +9,10 @@ import type {
   ActionId,
   DashboardCopy,
 } from "@/components/organisms/client-area.types";
+import {
+  getModalAnimationClasses,
+  MODAL_ANIMATION_DURATION_MS,
+} from "@/hooks/useModalPresence";
 import { getMessages, type AppLocale } from "@/locales";
 
 type ClientAreaActionModalProps = {
@@ -199,12 +206,43 @@ export function ClientAreaActionModal({
   locale,
   onClose,
 }: ClientAreaActionModalProps) {
+  const [isClosing, setIsClosing] = useState(false);
+  const closeTimeoutRef = useRef<number | null>(null);
+  const animation = getModalAnimationClasses(isClosing);
+
+  useEffect(
+    () => () => {
+      if (closeTimeoutRef.current !== null) {
+        window.clearTimeout(closeTimeoutRef.current);
+      }
+    },
+    [],
+  );
+
+  // The parent unmounts this modal as soon as onClose runs, so play the closing
+  // animation first and only then hand control back.
+  const handleClose = () => {
+    if (closeTimeoutRef.current !== null) {
+      return;
+    }
+
+    setIsClosing(true);
+    closeTimeoutRef.current = window.setTimeout(
+      onClose,
+      MODAL_ANIMATION_DURATION_MS,
+    );
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
-      <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl">
+    <div
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md ${animation.overlay}`}
+    >
+      <div
+        className={`relative w-full max-w-md overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900 p-6 shadow-2xl ${animation.panel}`}
+      >
         <button
           type="button"
-          onClick={onClose}
+          onClick={handleClose}
           className="absolute right-4 top-4 text-zinc-400 transition hover:text-white"
         >
           <FontAwesomeIcon icon={["fas", "xmark"]} className="text-lg" />
