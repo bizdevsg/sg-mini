@@ -87,7 +87,9 @@ function isStoredLiveNotification(
     typeof notification.dateKey === "string" &&
     /^\d{4}-\d{2}-\d{2}$/.test(notification.dateKey) &&
     typeof notification.hour === "number" &&
+    // Stored history is user-writable; only https links may become <a href>.
     typeof notification.href === "string" &&
+    notification.href.startsWith("https://") &&
     typeof notification.minute === "number" &&
     typeof notification.occurrenceId === "string"
   );
