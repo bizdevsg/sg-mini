@@ -22,7 +22,10 @@ describe("getChartTicks", () => {
   });
 
   it("empty client chart is just 0 and 1", () => {
-    assert.deepEqual(getChartTicks(0, { integerOnly: true, minTop: 1 }), [0, 1]);
+    assert.deepEqual(
+      getChartTicks(0, { integerOnly: true, minTop: 1 }),
+      [0, 1],
+    );
   });
 
   it("keeps whole numbers for client counts and caps the number of gaps", () => {
@@ -57,7 +60,7 @@ describe("getChartTicks", () => {
 
 describe("formatting", () => {
   it("formats the balance and lot like the design", () => {
-    assert.equal(formatReferralBalance(36855), "IDR 36,855");
+    assert.equal(formatReferralBalance(36855), "IDR 36.855");
     assert.equal(formatReferralBalance(Number.NaN), "IDR 0");
     assert.equal(formatReferralLot(0.9), "0.9");
     assert.equal(formatReferralLot(0, 2), "0.00");

@@ -34,7 +34,7 @@ function getSlideClass(isActive: boolean) {
 /**
  * Sidebar ads that take turns. The artwork already contains the copy and the
  * CTA, so each banner is a single target:
- * 1. "Upgrade Akun" opens the app download modal (real accounts are opened
+ * 1. "Buka Akun Live" opens the app download modal (real accounts are opened
  *    through the Solid Gold app).
  * 2. "Undang Teman Pakai Kodemu" goes to the referral registration page.
  */
@@ -80,10 +80,10 @@ export function ClientAreaSidebarPromo({ locale }: ClientAreaSidebarPromoProps) 
             className={`${getSlideClass(activeSlide === 0)} cursor-pointer`}
           >
             <Image
-              src="/assets/iklan-sidebar.webp"
+              src="/assets/iklan-sidebar.png"
               alt={messages.clientArea.sidebar.upgradePromoLabel}
-              width={225}
-              height={248}
+              width={450}
+              height={496}
               sizes="232px"
               className="h-auto w-full"
             />

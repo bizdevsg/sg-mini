@@ -137,7 +137,8 @@ export function getReferralDashboardCopy(locale: AppLocale) {
 
 export function formatReferralBalance(value: number) {
   const safeValue = Number.isFinite(value) ? value : 0;
-  return `IDR ${new Intl.NumberFormat("en-US", {
+  // id-ID groups thousands with a dot ("IDR 36.855") in both UI locales.
+  return `IDR ${new Intl.NumberFormat("id-ID", {
     maximumFractionDigits: 0,
   }).format(safeValue)}`;
 }
@@ -171,8 +172,9 @@ export function getChartTicks(
       const intervals = Math.ceil(target / step - 1e-9);
 
       if (intervals <= maxIntervals) {
-        return Array.from({ length: intervals + 1 }, (_, index) =>
-          Math.round(index * step * 1e6) / 1e6,
+        return Array.from(
+          { length: intervals + 1 },
+          (_, index) => Math.round(index * step * 1e6) / 1e6,
         );
       }
     }
