@@ -7,6 +7,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { ButtonLink } from "@/components/atoms/ButtonLink";
 import { ClientAreaReferralUplineForm } from "@/components/organisms/ClientAreaReferralUplineForm";
 import { resolveLocalizedHref } from "@/components/organisms/client-area.shared";
+import { CLIENT_AREA_REFERRAL_DASHBOARD_PREVIEW } from "@/lib/client-area-features";
+import { getReferralDashboardCopy } from "@/lib/client-area-referral-dashboard.shared";
 import { PUBLIC_WEBSITE_URL } from "@/lib/env";
 import { getMessages, type AppLocale } from "@/locales";
 import { CornerUpLeft } from "lucide-react";
@@ -114,6 +116,19 @@ export function ClientAreaAccountReferralPanel({
                 >
                   {referralPage.registrationLabel}
                 </ButtonLink>
+                {/* Preview only: dummy dashboard, skips live-account/approval. */}
+                {CLIENT_AREA_REFERRAL_DASHBOARD_PREVIEW ? (
+                  <Link
+                    href={resolveLocalizedHref(
+                      locale,
+                      "/client-area/account/kode-referal/dashboard",
+                    )}
+                    prefetch={false}
+                    className="mt-3 inline-block text-sm font-semibold text-yellow-400 underline-offset-4 hover:underline"
+                  >
+                    {getReferralDashboardCopy(locale).title}
+                  </Link>
+                ) : null}
               </div>
             </div>
           </section>
