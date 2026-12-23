@@ -331,10 +331,10 @@ export const idClientArea: AppMessages["clientArea"] = {
       },
     },
     analysis: {
-      title: "TradePilot - AI Market Navigator",
+      title: "TradePilot - Market Navigator",
       partnerLabel: "Layanan Teknologi Mitra PT Solid Gold Berjangka.",
       description:
-        "Perangkat bantu navigasi pasar, analisis data, dan simulasi risiko berbasis kecerdasan buatan yang dikembangkan dan dioperasikan oleh TradePilot.id.",
+        "Perangkat bantu navigasi pasar, analisis data, dan simulasi risiko yang dikembangkan dan dioperasikan oleh TradePilot.id.",
       poweredByLabel: "Didukung oleh TradePilot.id",
       quotaLabel: "Kuota Analisis",
       quotaUnlimitedLabel: "Tanpa batas",
@@ -403,7 +403,7 @@ export const idClientArea: AppMessages["clientArea"] = {
         "TradePilot sedang tidak dapat dihubungi. Kredit dan riwayat belum dapat dimuat.",
       onboardingTitle: "Selamat datang di TradePilot",
       onboardingDescription:
-        "TradePilot memberi analisis teknikal berbasis AI untuk edukasi dan informasi. Setiap analisis memakai 1 kredit sesuai mode akun Anda. Hasil analisis bukan ajakan atau jaminan keuntungan; keputusan transaksi sepenuhnya ada pada Anda.",
+        "TradePilot memberi analisis teknikal untuk edukasi dan informasi. Setiap analisis memakai 1 kredit sesuai mode akun Anda. Hasil analisis bukan ajakan atau jaminan keuntungan; keputusan transaksi sepenuhnya ada pada Anda.",
       onboardingDismissLabel: "Saya mengerti",
       noAnalysisTitle: "Belum ada hasil analisis",
       noAnalysisDescription:
@@ -575,7 +575,7 @@ export const idClientArea: AppMessages["clientArea"] = {
         supportTitle: "Disclaimer",
         supportParagraphs: [
           "TradePilot merupakan layanan teknologi mitra yang dikembangkan dan dioperasikan oleh TradePilot.id.",
-          "Hasil analisis dan simulasi dihasilkan secara otomatis oleh sistem AI TradePilot dan bukan pernyataan atau rekomendasi resmi PT Solid Gold Berjangka.",
+          "Hasil analisis dan simulasi dihasilkan secara otomatis oleh sistem TradePilot dan bukan pernyataan atau rekomendasi resmi PT Solid Gold Berjangka.",
           "TradePilot tidak mengeksekusi transaksi maupun mengelola dana perdagangan nasabah.",
           "Penggunaan TradePilot bersifat opsional dan bukan merupakan persyaratan untuk membuka rekening atau melakukan transaksi.",
           "Pembelian kredit dilakukan melalui TradePilot.id dan dikelola secara terpisah dari saldo, rekening, serta margin perdagangan nasabah PT Solid Gold Berjangka.",
@@ -617,7 +617,7 @@ export const idClientArea: AppMessages["clientArea"] = {
         bullishNote:
           "Data saat ini condong ke skenario kenaikan — konfirmasi dengan price action sebelum mengambil keputusan.",
         neutralNote:
-          "Rekomendasi AI saat ini adalah menunggu: sinyal belum cukup kuat untuk satu arah. Hindari entry sampai harga mengonfirmasi skenario buy atau sell.",
+          "Rekomendasi saat ini adalah menunggu: sinyal belum cukup kuat untuk satu arah. Hindari entry sampai harga mengonfirmasi skenario buy atau sell.",
       },
       tradingPlan: {
         title: "Trading Plan Adaptif",
@@ -751,7 +751,7 @@ export const idClientArea: AppMessages["clientArea"] = {
         planAnalysisExpiredMessage:
           "Analisis ini sudah selesai atau kedaluwarsa. Buat analisis baru untuk mendapatkan rekomendasi posisi.",
         planRulesSourceLabel:
-          "Dihitung dari aturan trading broker versi {version}. Level harga dari analisis AI; lot, margin, dan risiko dihitung dengan rumus pasti.",
+          "Dihitung dari aturan trading broker versi {version}. Level harga dari hasil analisis; lot, margin, dan risiko dihitung dengan rumus pasti.",
         planPostureLabel: "Status rekomendasi",
         planReasonsLabel: "Pertimbangan",
         sideBlockedTitle: "Dana atau batas rugi belum cukup untuk lot minimal",
