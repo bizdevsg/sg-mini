@@ -182,8 +182,8 @@ async function main() {
   }
 
   const uuid = randomUUID();
-  const deviceHeaders = buildSgbDeviceHeaders(uuid);
-  const deviceBodyFields = buildSgbDeviceBodyFields(uuid);
+  const deviceHeaders = await buildSgbDeviceHeaders(uuid);
+  const deviceBodyFields = await buildSgbDeviceBodyFields(uuid);
   const call = <T>(options: {
     method: "GET" | "POST";
     host: "sso" | "trading";

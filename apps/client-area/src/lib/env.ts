@@ -679,3 +679,9 @@ export function getMarketSignalAssetUrl(assetPath: string) {
     resolveAssetUrl(MARKET_SIGNAL_IMAGE_BASE_URL, assetPath),
   );
 }
+
+// Public reCAPTCHA Enterprise key for Client Area login (from the API guide).
+// The web domain must be registered for this key.
+export const PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY =
+  process.env.NEXT_PUBLIC_CLIENT_AREA_RECAPTCHA_ENTERPRISE_SITE_KEY?.trim() ||
+  "6LcC8-QtAAAAAIR4vZtYoWyRDwPi1ScJQPAffeqV";

@@ -2,7 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const DEFAULT_LOCALE = "id";
 const SUPPORTED_LOCALES = new Set(["id", "en"]);
-const RESERVED_SEGMENTS = new Set(["api"]);
+// "r" is the referral short link (/r/{code}), which has no locale.
+const RESERVED_SEGMENTS = new Set(["api", "r"]);
 
 function hasFileExtension(pathname: string) {
   return /\.[^/]+$/.test(pathname);

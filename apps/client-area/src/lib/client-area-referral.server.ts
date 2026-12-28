@@ -121,7 +121,7 @@ export async function callReferralApi<T = unknown>(
       flavor: SGB_FLAVOR,
       mode: "normal",
       token: session.token,
-      deviceHeaders: buildSgbDeviceHeaders(deviceUuid),
+      deviceHeaders: await buildSgbDeviceHeaders(deviceUuid),
       jsonBody: options.jsonBody,
       formData: options.formData,
       timeoutMs: options.timeoutMs,

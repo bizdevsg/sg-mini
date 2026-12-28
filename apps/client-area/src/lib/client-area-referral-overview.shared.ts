@@ -4,14 +4,22 @@ import type { AppLocale } from "@/locales";
  * Referral overview ("Ringkasan Referral"): the clients and leads lists.
  *
  * No v1/ca endpoint returns referral clients/leads yet, so the page renders
- * DUMMY_REFERRAL_CLIENTS / DUMMY_REFERRAL_LEADS. Contact details must already
+ * getDummyReferralClients / DUMMY_REFERRAL_LEADS. Contact details must already
  * be masked at the source (the server, never the browser) when real data
  * replaces the dummy rows.
  */
 
+export type ReferralTransaction = {
+  /** ISO 8601. */
+  at: string;
+  lotSide: number;
+};
+
 export type ReferralClient = {
   email: string;
   id: string;
+  /** Passed validation: counts as a "valid" active client on the dashboard. */
+  isValidated: boolean;
   /** ISO 8601, shown in Asia/Jakarta. */
   lastTransactionAt: string;
   name: string;
@@ -19,6 +27,7 @@ export type ReferralClient = {
   registeredAt: string;
   totalAccounts: number;
   totalLotSide: number;
+  transactions: ReferralTransaction[];
 };
 
 export type ReferralLeadStatus = "no_deposit" | "awaiting_kyc" | "incomplete";
@@ -42,18 +51,117 @@ export const REFERRAL_LEAD_STATUSES: ReferralLeadStatus[] = [
 
 export const REFERRAL_OVERVIEW_PAGE_SIZE = 10;
 
-export const DUMMY_REFERRAL_CLIENTS: ReferralClient[] = [
+/** Derives the per-client totals from the transactions, so they cannot drift. */
+function withTransactionTotals(
+  client: Omit<ReferralClient, "lastTransactionAt" | "totalLotSide">,
+): ReferralClient {
+  const latest = Math.max(
+    ...client.transactions.map(({ at }) => Date.parse(at)),
+  );
+
+  return {
+    ...client,
+    lastTransactionAt: Number.isFinite(latest)
+      ? new Date(latest).toISOString()
+      : "",
+    totalLotSide: client.transactions.reduce(
+      (sum, { lotSide }) => sum + lotSide,
+      0,
+    ),
+  };
+}
+
+const DAY_MS = 86_400_000;
+/** Asia/Jakarta is UTC+7 all year (no daylight saving). */
+const JAKARTA_OFFSET_MS = 7 * 3_600_000;
+
+/** Monday-based week number and weekday (0 = Monday) in Asia/Jakarta. */
+export function getJakartaWeekPosition(time: number) {
+  // 1970-01-01 was a Thursday, three days after that week's Monday.
+  const day = Math.floor((time + JAKARTA_OFFSET_MS) / DAY_MS) + 3;
+
+  return { dayIndex: day % 7, week: Math.floor(day / 7) };
+}
+
+/** [weekday (0 = Monday), lot side] pairs, placed in the current week. */
+type SampleTrade = [number, number];
+
+const SAMPLE_CLIENTS: {
+  email: string;
+  isValidated: boolean;
+  name: string;
+  phone: string;
+  registeredAt: string;
+  totalAccounts: number;
+  trades: SampleTrade[];
+}[] = [
   {
     email: "kres••••@gmail.com",
-    id: "sample-client-1",
-    lastTransactionAt: "2026-10-07T18:31:00+07:00",
+    isValidated: true,
     name: "Kresno N. P.",
     phone: "+62 89•• •••• 1663",
     registeredAt: "2026-04-07T21:51:00+07:00",
     totalAccounts: 1,
-    totalLotSide: 0.9,
+    trades: [[0, 0.9], [1, 0.5], [3, 0.7], [4, 0.4]],
+  },
+  {
+    email: "sari••••@gmail.com",
+    isValidated: true,
+    name: "Sari W.",
+    phone: "+62 812 •••• 7021",
+    registeredAt: "2026-05-18T09:05:00+07:00",
+    totalAccounts: 2,
+    trades: [[1, 0.3], [2, 0.6], [4, 1]],
+  },
+  {
+    email: "budi••••@yahoo.com",
+    isValidated: true,
+    name: "Budi S.",
+    phone: "+62 857 •••• 3390",
+    registeredAt: "2026-07-02T14:40:00+07:00",
+    totalAccounts: 1,
+    trades: [[2, 0.2], [3, 0.4], [5, 0.1]],
+  },
+  {
+    email: "dewi••••@gmail.com",
+    isValidated: false,
+    name: "Dewi A.",
+    phone: "+62 821 •••• 5548",
+    registeredAt: "2026-09-21T11:12:00+07:00",
+    totalAccounts: 1,
+    trades: [[1, 0.2], [3, 0.5], [4, 0.3]],
+  },
+  {
+    email: "agus••••@gmail.com",
+    isValidated: false,
+    name: "Agus P.",
+    phone: "+62 878 •••• 9014",
+    registeredAt: "2026-11-10T16:25:00+07:00",
+    totalAccounts: 1,
+    trades: [[0, 0.1], [4, 0.6], [6, 0.2]],
   },
 ];
+
+/**
+ * Sample clients whose trades fill all seven days of the week containing `now`
+ * (including days still to come), so the charts always have something to show.
+ */
+export function getDummyReferralClients(now: Date): ReferralClient[] {
+  const { week } = getJakartaWeekPosition(now.getTime());
+  const monday = (week * 7 - 3) * DAY_MS - JAKARTA_OFFSET_MS;
+  const tradeHour = 10 * 3_600_000;
+
+  return SAMPLE_CLIENTS.map(({ trades, ...client }, index) =>
+    withTransactionTotals({
+      ...client,
+      id: `sample-client-${index + 1}`,
+      transactions: trades.map(([day, lotSide]) => ({
+        at: new Date(monday + day * DAY_MS + tradeHour).toISOString(),
+        lotSide,
+      })),
+    }),
+  );
+}
 
 export const DUMMY_REFERRAL_LEADS: ReferralLead[] = [
   {

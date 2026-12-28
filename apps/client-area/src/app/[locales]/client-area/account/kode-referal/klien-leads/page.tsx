@@ -7,8 +7,8 @@ import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { CLIENT_AREA_REFERRAL_DASHBOARD_PREVIEW } from "@/lib/client-area-features";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import {
-  DUMMY_REFERRAL_CLIENTS,
   DUMMY_REFERRAL_LEADS,
+  getDummyReferralClients,
   getReferralOverviewCopy,
 } from "@/lib/client-area-referral-overview.shared";
 import { buildPrivateMetadata } from "@/lib/metadata";
@@ -60,7 +60,7 @@ export default async function ReferralClientsLeadsPage({
     >
       {/* Dummy data: v1/ca has no referral clients/leads endpoint yet. */}
       <ClientAreaReferralOverview
-        clients={DUMMY_REFERRAL_CLIENTS}
+        clients={getDummyReferralClients(new Date())}
         isSample
         leads={DUMMY_REFERRAL_LEADS}
         locale={locales}

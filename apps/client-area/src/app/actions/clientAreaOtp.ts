@@ -62,7 +62,7 @@ export async function submitSendOtp(
   }
 
   const deviceUuid = await getOrCreateSgbDeviceUuid();
-  const deviceHeaders = buildSgbDeviceHeaders(deviceUuid);
+  const deviceHeaders = await buildSgbDeviceHeaders(deviceUuid);
 
   try {
     const result = await callSgbApi({
@@ -191,8 +191,8 @@ export async function submitVerifyOtp(
   }
 
   const deviceUuid = await getOrCreateSgbDeviceUuid();
-  const deviceHeaders = buildSgbDeviceHeaders(deviceUuid);
-  const deviceBodyFields = buildSgbDeviceBodyFields(deviceUuid);
+  const deviceHeaders = await buildSgbDeviceHeaders(deviceUuid);
+  const deviceBodyFields = await buildSgbDeviceBodyFields(deviceUuid);
 
   // The unique id of the OTP request — sent as `otp_code` (see note above).
   const otpRequest = await getOtpRequestId(

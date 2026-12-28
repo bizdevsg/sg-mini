@@ -52,7 +52,7 @@ export async function POST(request: Request) {
       method: "GET",
       host: "sso",
       mode: "real",
-      headers: buildSgbDeviceHeaders(deviceUuid),
+      headers: await buildSgbDeviceHeaders(deviceUuid),
     });
     return json({ refreshed: true });
   } catch (error) {

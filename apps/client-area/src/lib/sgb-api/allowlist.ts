@@ -36,6 +36,12 @@ const ALLOWLIST: readonly AllowlistEntry[] = [
     description: "Login (SSO)",
   },
   {
+    method: "POST",
+    host: "sso",
+    pattern: /^\/sso\/login\/v2$/,
+    description: "Login (SSO)",
+  },
+  {
     method: "GET",
     host: "sso",
     pattern: /^\/client\/account-otp$/,

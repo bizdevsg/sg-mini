@@ -34,7 +34,7 @@ export async function getTradePilotRealEquityUsd(): Promise<number | null> {
     const data = await mmFetch<unknown>("/etrade/accountsummary", {
       method: "GET",
       mode: "real",
-      headers: buildSgbDeviceHeaders(deviceUuid),
+      headers: await buildSgbDeviceHeaders(deviceUuid),
     });
     return parseAccountSummary(data)?.equity ?? null;
   } catch (error) {

@@ -34,6 +34,8 @@ export class SgbApiError extends Error {
    * 400/403/409/422/429 apart without ever exposing the raw upstream message.
    */
   readonly httpStatus?: number;
+  /** Raw response body of a failed call. Never log it or send it to the browser. */
+  payload?: unknown;
 
   constructor(
     kind: SgbApiErrorKind,
@@ -88,6 +90,8 @@ export type SgbApiCallResult<T = unknown> = {
   message?: string;
   /** New token from the `csrf` response header, if the server rotated it. */
   newToken?: string;
+  /** Raw response body, for endpoints with fields outside `data`. */
+  payload?: unknown;
 };
 
 function buildUrl(
@@ -192,19 +196,21 @@ export async function callSgbApi<T = unknown>(
     strictSessionDetection: options.path.startsWith("/api/v1/ca/"),
   });
 
+  const fail = (error: SgbApiError) => Object.assign(error, { payload });
+
   if (!envelope.ok) {
     if (envelope.sessionExpired) {
-      throw new SgbApiError(
+      throw fail(new SgbApiError(
         "session_expired",
         envelope.message ?? "Session has been expired",
         "Sesi Anda telah berakhir. Silakan login kembali.",
         undefined,
         newToken,
         envelope.httpStatus,
-      );
+      ));
     }
 
-    throw new SgbApiError(
+    throw fail(new SgbApiError(
       "business",
       envelope.message ??
         `SGB API business error from ${options.host}:${options.path} (statusCode=${String(envelope.statusCode)}, errorType=${String(envelope.errorType)})`,
@@ -214,10 +220,11 @@ export async function callSgbApi<T = unknown>(
       envelope.errorType,
       newToken,
       envelope.httpStatus,
-    );
+    ));
   }
 
   return {
+    payload,
     data: envelope.data as T,
     message: envelope.message,
     newToken,

@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
-  DUMMY_REFERRAL_CLIENTS,
   DUMMY_REFERRAL_LEADS,
   countReferralLeadsByStatus,
   fillReferralTemplate,
   filterReferralClients,
   filterReferralLeads,
   formatReferralDateTime,
+  getDummyReferralClients,
   getReferralOverviewCopy,
   paginateReferralItems,
   type ReferralClient,
@@ -25,6 +25,8 @@ function client(id: string, name: string, registeredAt: string): ReferralClient 
     registeredAt,
     totalAccounts: 1,
     totalLotSide: 1,
+    isValidated: false,
+    transactions: [],
   };
 }
 
@@ -167,8 +169,8 @@ describe("copy and dummy data", () => {
   });
 
   it("matches the design", () => {
-    assert.equal(DUMMY_REFERRAL_CLIENTS.length, 1);
-    assert.equal(DUMMY_REFERRAL_CLIENTS[0].name, "Kresno N. P.");
+    assert.equal(getDummyReferralClients(new Date()).length, 5);
+    assert.equal(getDummyReferralClients(new Date())[0].name, "Kresno N. P.");
     assert.equal(DUMMY_REFERRAL_LEADS.length, 1);
     assert.equal(DUMMY_REFERRAL_LEADS[0].status, "no_deposit");
     assert.equal(getReferralOverviewCopy("id").title, "Ringkasan Referral");
@@ -176,7 +178,7 @@ describe("copy and dummy data", () => {
   });
 
   it("never exposes a full email or phone in the dummy rows", () => {
-    for (const row of [...DUMMY_REFERRAL_CLIENTS, ...DUMMY_REFERRAL_LEADS]) {
+    for (const row of [...getDummyReferralClients(new Date()), ...DUMMY_REFERRAL_LEADS]) {
       assert.match(row.email, /••••/);
       assert.match(row.phone, /••/);
     }

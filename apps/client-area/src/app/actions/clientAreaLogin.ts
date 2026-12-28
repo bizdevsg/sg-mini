@@ -1,7 +1,6 @@
 "use server";
 
 import { describeError } from "@/lib/safe-log";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import {
@@ -9,11 +8,7 @@ import {
   getClientAreaDashboardHref,
 } from "@/lib/client-area-auth";
 import { CLIENT_AREA_SKIP_OTP, SGB_FLAVOR } from "@/lib/env";
-import {
-  isRecaptchaConfigured,
-  isRecaptchaRequired,
-  resolveRequestHostname,
-} from "@/lib/recaptcha";
+import { readSgbLogin } from "@/lib/client-area-login.shared";
 import { callSgbApi, SgbApiError } from "@/lib/sgb-api/client";
 import { encryptSgbPassword } from "@/lib/sgb-api/crypto";
 import {
@@ -30,6 +25,8 @@ import { getMessages, isSupportedLocale, type AppLocale } from "@/locales";
 export type ClientAreaLoginState = {
   status: "idle" | "error" | "otp_required";
   message: string;
+  /** Latest `failed_login` counter; decides whether to send a captcha token. */
+  failedLogin: number;
 };
 
 function resolveLocale(value: string): AppLocale {
@@ -96,93 +93,86 @@ function resolveLoginErrorMessage(
 }
 
 export async function submitClientAreaLogin(
-  _prevState: ClientAreaLoginState,
+  prevState: ClientAreaLoginState,
   formData: FormData,
 ): Promise<ClientAreaLoginState> {
   const locale = resolveLocale(String(formData.get("locale") ?? ""));
   const login = getMessages(locale).clientArea.login;
-  const requestHeaders = await headers();
-  const requestHostname = resolveRequestHostname(requestHeaders);
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "").trim();
-  const recaptchaToken = String(formData.get("g-recaptcha-response") ?? "").trim();
+  const captchaToken = String(formData.get("token_captcha") ?? "").trim();
   const rememberMe = formData.get("rememberMe") === "on";
 
+  let failedLogin = prevState.failedLogin;
+  const fail = (message: string): ClientAreaLoginState => ({
+    status: "error",
+    message,
+    failedLogin,
+  });
+
   if (!email || !password) {
-    return {
-      status: "error",
-      message: login.errorRequired,
-    };
-  }
-
-  const isCaptchaRequired = isRecaptchaRequired(requestHostname);
-
-  if (isCaptchaRequired && !isRecaptchaConfigured()) {
-    return {
-      status: "error",
-      message: login.errorCaptchaConfiguration,
-    };
-  }
-
-  // A reCAPTCHA token can only be verified once. The SGB SSO API verifies
-  // `token_captcha` itself, so the token is forwarded untouched instead of being
-  // verified here first (a second verification fails as a duplicate).
-  if (isCaptchaRequired && !recaptchaToken) {
-    return {
-      status: "error",
-      message: login.errorCaptchaRequired,
-    };
+    return fail(login.errorRequired);
   }
 
   const deviceUuid = await getOrCreateSgbDeviceUuid();
-  const deviceHeaders = buildSgbDeviceHeaders(deviceUuid);
-  const deviceBodyFields = buildSgbDeviceBodyFields(deviceUuid);
+  const deviceHeaders = await buildSgbDeviceHeaders(deviceUuid);
+  const deviceBodyFields = await buildSgbDeviceBodyFields(deviceUuid);
 
   let token: string | undefined;
-  let newToken: string | undefined;
   let loginTokenMissing = true;
   let otpRequired = false;
   try {
     const loginResult = await callSgbApi<SgbLoginResponseData>({
       method: "POST",
       host: "sso",
-      path: "/sso/login/v1",
+      path: "/sso/login/v2",
       flavor: SGB_FLAVOR,
       mode: "normal",
       deviceHeaders,
       jsonBody: {
         email,
         password: encryptSgbPassword(password),
-        token_captcha: recaptchaToken,
+        token_captcha: captchaToken,
         ...deviceBodyFields,
       },
     });
+    const outcome = readSgbLogin(loginResult.payload);
+    failedLogin = outcome.failedLogin ?? failedLogin;
+
+    if (outcome.kind === "blocked" || outcome.kind === "restricted") {
+      return fail(outcome.message || login.errorServer);
+    }
+
+    if (outcome.kind === "failed") {
+      return fail(outcome.message || login.errorInvalidCredentials);
+    }
+
+    if (outcome.kind === "set_password") {
+      return fail(login.errorSetNewPassword);
+    }
+
     loginTokenMissing = !loginResult.data?.token;
-    newToken = loginResult.newToken;
-    token = newToken ?? loginResult.data?.token;
-    otpRequired = requiresOtpAuthorization(loginResult.message);
-    const loginData = (loginResult.data ?? {}) as Record<string, unknown>;
-    console.info(
-      "[client-area-login] SGB login response — message=" +
-        JSON.stringify(loginResult.message) +
-        ", otpRequired(message)=" +
-        otpRequired +
-        ", data.otpRequired=" +
-        String(loginData.otpRequired) +
-        ", data.verify=" +
-        String(loginData.verify) +
-        ", tokenPresent=" +
-        Boolean(token) +
-        ", skipOtpFlag=" +
-        CLIENT_AREA_SKIP_OTP,
-    );
+    token = loginResult.newToken ?? loginResult.data?.token;
+    otpRequired =
+      outcome.kind === "otp" || requiresOtpAuthorization(loginResult.message);
   } catch (error) {
     console.error("[client-area-login] SGB login call failed", describeError(error));
 
-    return {
-      status: "error",
-      message: resolveLoginErrorMessage(error, login),
-    };
+    if (error instanceof SgbApiError && error.payload) {
+      const outcome = readSgbLogin(error.payload);
+      failedLogin = outcome.failedLogin ?? failedLogin;
+
+      // Show the server's message, except where ours is already specific.
+      const localized = resolveLoginErrorMessage(error, login);
+
+      return fail(
+        localized === login.errorServer && outcome.message
+          ? outcome.message
+          : localized,
+      );
+    }
+
+    return fail(resolveLoginErrorMessage(error, login));
   }
 
   if ((otpRequired || loginTokenMissing) && CLIENT_AREA_SKIP_OTP) {
@@ -210,7 +200,7 @@ export async function submitClientAreaLogin(
     );
 
     if (!preliminaryToken) {
-      return { status: "error", message: login.errorSessionExpired };
+      return fail(login.errorSessionExpired);
     }
 
     await createPendingSgbOtpSession({
@@ -222,11 +212,12 @@ export async function submitClientAreaLogin(
     return {
       status: "otp_required",
       message: "",
+      failedLogin,
     };
   }
 
   if (!token) {
-    return { status: "error", message: login.errorSessionExpired };
+    return fail(login.errorSessionExpired);
   }
 
   let accounts: unknown = null;
@@ -245,7 +236,7 @@ export async function submitClientAreaLogin(
   } catch (error) {
     if (error instanceof SgbApiError && error.kind === "session_expired") {
       await clearPendingSgbOtpSession();
-      return { status: "error", message: login.errorSessionExpired };
+      return fail(login.errorSessionExpired);
     }
 
     // The failed response may still have rotated the token; the old one can

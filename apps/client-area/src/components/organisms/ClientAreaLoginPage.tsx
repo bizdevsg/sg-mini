@@ -12,7 +12,8 @@ import { ClientAreaLoginErrorModal } from "@/components/molecules/ClientAreaLogi
 import { ClientAreaLoginFormPanel } from "@/components/molecules/ClientAreaLoginFormPanel";
 import { ClientAreaLoginVisualPanel } from "@/components/molecules/ClientAreaLoginVisualPanel";
 import { ClientAreaOtpFormPanel } from "@/components/molecules/ClientAreaOtpFormPanel";
-import { ClientAreaRecaptchaV2 } from "@/components/molecules/ClientAreaRecaptchaV2";
+import { LOGIN_CAPTCHA_FAILED_THRESHOLD } from "@/lib/client-area-login.shared";
+import { createLoginCaptchaToken } from "@/lib/recaptcha-enterprise.client";
 import {
   getMessages,
   type AppLocale,
@@ -21,8 +22,6 @@ import { getAppDownloadModalCopy } from "@/lib/app-download-modal-copy";
 import { getClientAreaAppStoreLinks } from "@/lib/solidGoldAppLinks";
 
 type ClientAreaLoginPageProps = {
-  isRecaptchaEnabled: boolean;
-  isRecaptchaRequired: boolean;
   locale: AppLocale;
   recaptchaSiteKey: string;
   sessionExpiredMessage?: string;
@@ -31,11 +30,10 @@ type ClientAreaLoginPageProps = {
 const INITIAL_STATE: ClientAreaLoginState = {
   status: "idle",
   message: "",
+  failedLogin: 0,
 };
 
 export function ClientAreaLoginPage({
-  isRecaptchaEnabled,
-  isRecaptchaRequired,
   locale,
   recaptchaSiteKey,
   sessionExpiredMessage,
@@ -45,44 +43,19 @@ export function ClientAreaLoginPage({
   const otpMessages = clientArea.otp;
   const { googlePlayLink, appStoreLink } = getClientAreaAppStoreLinks(locale);
   const downloadModalCopy = getAppDownloadModalCopy(locale);
-  // Bumped after every attempt: a reCAPTCHA token works only once, so the widget
-  // is remounted to give the next attempt a fresh checkbox.
-  const [captchaResetKey, setCaptchaResetKey] = useState(0);
   const loginAction = useCallback(
     async (prevState: ClientAreaLoginState, formData: FormData) => {
-      if (isRecaptchaRequired && !isRecaptchaEnabled) {
-        return {
-          status: "error" as const,
-          message: login.errorCaptchaConfiguration,
-        };
-      }
+      // Single-use token, so it is made right before the request.
+      formData.set(
+        "token_captcha",
+        prevState.failedLogin > LOGIN_CAPTCHA_FAILED_THRESHOLD
+          ? await createLoginCaptchaToken(recaptchaSiteKey)
+          : "",
+      );
 
-      if (!isRecaptchaEnabled) {
-        return submitClientAreaLogin(prevState, formData);
-      }
-
-      // The v2 checkbox sits inside the form and puts its token in this field.
-      const token = String(formData.get("g-recaptcha-response") ?? "").trim();
-
-      if (!token) {
-        return {
-          status: "error" as const,
-          message: login.errorCaptchaRequired,
-        };
-      }
-
-      try {
-        return await submitClientAreaLogin(prevState, formData);
-      } finally {
-        setCaptchaResetKey((key) => key + 1);
-      }
+      return submitClientAreaLogin(prevState, formData);
     },
-    [
-      isRecaptchaEnabled,
-      isRecaptchaRequired,
-      login.errorCaptchaConfiguration,
-      login.errorCaptchaRequired,
-    ],
+    [recaptchaSiteKey],
   );
   const [state, formAction, pending] = useActionState(
     loginAction,
@@ -115,8 +88,6 @@ export function ClientAreaLoginPage({
   }, [state]);
 
   function handleBackToLogin() {
-    // The earlier token was spent on the login that led to the OTP step.
-    setCaptchaResetKey((key) => key + 1);
     setOtpMode(false);
   }
 
@@ -143,14 +114,6 @@ export function ClientAreaLoginPage({
             />
           ) : (
             <ClientAreaLoginFormPanel
-              captcha={
-                isRecaptchaEnabled ? (
-                  <ClientAreaRecaptchaV2
-                    key={captchaResetKey}
-                    siteKey={recaptchaSiteKey}
-                  />
-                ) : null
-              }
               locale={locale}
               login={login}
               pending={pending}

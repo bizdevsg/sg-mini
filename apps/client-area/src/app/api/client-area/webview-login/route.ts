@@ -85,7 +85,7 @@ export async function GET(request: Request) {
 
   try {
     const deviceUuid = await getOrCreateSgbDeviceUuid();
-    const deviceHeaders = buildSgbDeviceHeaders(deviceUuid);
+    const deviceHeaders = await buildSgbDeviceHeaders(deviceUuid);
 
     // HTTP is always 200; callSgbApi reads headers.statusCode, so a 400
     // ("Invalid or expired code") or 500 arrives here as a thrown SgbApiError.

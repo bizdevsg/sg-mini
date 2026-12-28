@@ -365,6 +365,7 @@ export type AppMessages = {
       errorTimeout: string;
       errorSessionExpired: string;
       errorServer: string;
+      errorSetNewPassword: string;
       hidePasswordLabel: string;
       highlightsTitle: string;
       highlights: string[];

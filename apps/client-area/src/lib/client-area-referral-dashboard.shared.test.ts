@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
-  DUMMY_REFERRAL_DASHBOARD,
   REFERRAL_DASHBOARD_DAY_COUNT,
+  buildReferralDashboard,
   formatReferralBalance,
   formatReferralLot,
   getChartTicks,
+  getDummyReferralDashboard,
   getReferralDashboardCopy,
   normalizeReferralWeek,
 } from "./client-area-referral-dashboard.shared";
@@ -82,16 +83,72 @@ describe("normalizeReferralWeek", () => {
   });
 });
 
+describe("buildReferralDashboard", () => {
+  const client = (id: string, isValidated: boolean, at: string[]) => ({
+    email: "a••••@example.com",
+    id,
+    isValidated,
+    lastTransactionAt: at[0],
+    name: id,
+    phone: "+62 8••",
+    registeredAt: at[0],
+    totalAccounts: 1,
+    totalLotSide: at.length,
+    transactions: at.map((time) => ({ at: time, lotSide: 1 })),
+  });
+
+  it("derives cards and this week's chart from the clients (Jakarta week)", () => {
+    const data = buildReferralDashboard({
+      balance: 0,
+      clients: [
+        // Monday 00:30 WIB (still Sunday in UTC), twice on the same day.
+        client("a", true, [
+          "2026-12-28T00:30:00+07:00",
+          "2026-12-28T09:00:00+07:00",
+        ]),
+        // Sunday of the previous week, then Wednesday of this week.
+        client("b", false, [
+          "2026-12-27T23:59:00+07:00",
+          "2026-12-30T10:00:00+07:00",
+        ]),
+      ],
+      isSample: true,
+      leads: [],
+      now: new Date("2026-12-31T12:00:00+07:00"),
+    });
+
+    assert.equal(data.totalClients, 2);
+    assert.equal(data.totalLeads, 0);
+    assert.equal(data.totalLotSide, 4);
+    assert.equal(data.activeClients, 2);
+    assert.equal(data.validActiveClients, 1);
+    assert.deepEqual(data.weekly[0], { activeClients: 1, lotSide: 2 });
+    assert.deepEqual(data.weekly[2], { activeClients: 1, lotSide: 1 });
+    assert.deepEqual(data.weekly[6], { activeClients: 0, lotSide: 0 });
+  });
+});
+
 describe("dummy data and copy", () => {
-  it("matches the design and is flagged as sample data", () => {
-    assert.equal(DUMMY_REFERRAL_DASHBOARD.isSample, true);
-    assert.equal(DUMMY_REFERRAL_DASHBOARD.balance, 36855);
-    assert.equal(DUMMY_REFERRAL_DASHBOARD.totalLotSide, 0.9);
-    assert.equal(DUMMY_REFERRAL_DASHBOARD.totalClients, 1);
-    assert.equal(DUMMY_REFERRAL_DASHBOARD.totalLeads, 1);
-    assert.equal(
-      DUMMY_REFERRAL_DASHBOARD.weekly.length,
-      REFERRAL_DASHBOARD_DAY_COUNT,
+  it("fills every day of the current week and is flagged as sample data", () => {
+    // A Monday: the later days of the week are filled too.
+    const data = getDummyReferralDashboard(
+      new Date("2026-12-28T00:10:00+07:00"),
+    );
+
+    assert.equal(data.isSample, true);
+    assert.equal(data.balance, 36855);
+    assert.equal(formatReferralLot(data.totalLotSide), "7.0");
+    assert.equal(data.totalClients, 5);
+    assert.equal(data.totalLeads, 1);
+    assert.equal(data.activeClients, 5);
+    assert.equal(data.validActiveClients, 3);
+    assert.deepEqual(
+      data.weekly.map((day) => day.activeClients),
+      [2, 3, 2, 3, 4, 1, 1],
+    );
+    assert.deepEqual(
+      data.weekly.map((day) => formatReferralLot(day.lotSide)),
+      ["1.0", "1.0", "0.8", "1.6", "2.3", "0.1", "0.2"],
     );
   });
 

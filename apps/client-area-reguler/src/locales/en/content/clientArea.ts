@@ -197,6 +197,8 @@ export const enClientArea: AppMessages["clientArea"] = {
       "The login server took too long to respond. Please try again in a moment.",
     errorSessionExpired:
       "Your login session has expired. Reload the page and sign in again.",
+    errorSetNewPassword:
+      "You need to change your password before you can sign in. Change it in the SOLID app or contact us.",
     errorServer:
       "The login server is unavailable or returned a response that could not be processed. Please try again in a moment.",
     hidePasswordLabel: "Hide password",

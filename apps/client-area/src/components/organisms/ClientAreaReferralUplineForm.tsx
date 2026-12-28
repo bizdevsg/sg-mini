@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 
 import { ClientAreaReferralAccountSelect } from "@/components/molecules/ClientAreaReferralAccountSelect";
@@ -11,9 +11,16 @@ import {
   type ReferralClientErrorCode,
   type ReferralPageCopy,
 } from "@/lib/client-area-referral.client";
+import {
+  clearReferralCookie,
+  readReferralCookie,
+} from "@/lib/client-area-referral-cookie";
 import type { AppLocale } from "@/locales";
 
 const MAX_CODE_LENGTH = 100;
+
+// The cookie does not change while the form is open.
+const subscribeToNothing = () => () => {};
 
 export function ClientAreaReferralUplineForm({
   locale,
@@ -27,7 +34,13 @@ export function ClientAreaReferralUplineForm({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inFlight = useRef(false);
   const [selectedAccount, setSelectedAccount] = useState("");
-  const [code, setCode] = useState("");
+  // null until the customer types; until then the referral link's code is used.
+  const [typedCode, setCode] = useState<string | null>(null);
+  const linkCode = useSyncExternalStore(
+    subscribeToNothing,
+    readReferralCookie,
+    () => "",
+  );
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [errorCode, setErrorCode] = useState<ReferralClientErrorCode | null>(
@@ -39,6 +52,10 @@ export function ClientAreaReferralUplineForm({
     (accounts.status === "ready" && accounts.accounts.length === 1
       ? accounts.accounts[0]
       : "");
+  // Opening your own link must not prefill your own account.
+  const isOwnCode =
+    accounts.status === "ready" && accounts.accounts.includes(linkCode);
+  const code = typedCode ?? (isOwnCode ? "" : linkCode);
   const trimmedCode = code.trim();
   const canSubmit = Boolean(account && trimmedCode) && !submitting;
   const noLiveAccount =
@@ -63,6 +80,7 @@ export function ClientAreaReferralUplineForm({
     setSubmitting(false);
 
     if (result.ok) {
+      clearReferralCookie();
       setDone(true);
       return;
     }

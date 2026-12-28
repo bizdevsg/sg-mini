@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Eye, EyeClosed } from "lucide-react";
@@ -7,8 +6,6 @@ import { PUBLIC_WEBSITE_URL } from "@/lib/env";
 import type { AppLocale, AppMessages } from "@/locales";
 
 type ClientAreaRegulerLoginFormPanelProps = {
-  /** Optional captcha widget, rendered inside the form above the submit button. */
-  captcha?: ReactNode;
   locale: AppLocale;
   login: AppMessages["clientArea"]["login"];
   pending: boolean;
@@ -22,7 +19,6 @@ const inputClassName =
   "client-area-login-input h-[3.125rem] w-full border-b border-yellow-500 px-12 text-center text-[0.9rem] text-white outline-none transition-[border-color,box-shadow,opacity] placeholder:text-gray-500 disabled:cursor-not-allowed disabled:opacity-50";
 
 export function ClientAreaRegulerLoginFormPanel({
-  captcha,
   locale,
   login,
   pending,
@@ -129,8 +125,6 @@ export function ClientAreaRegulerLoginFormPanel({
             />
             {login.rememberMe}
           </label> */}
-
-          <div className="mx-auto">{captcha}</div>
 
           <button
             type="submit"

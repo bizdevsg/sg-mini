@@ -1,5 +1,4 @@
 import { ClientAreaReferralActiveClientsCard } from "@/components/molecules/ClientAreaReferralActiveClientsCard";
-import { ClientAreaReferralDashboardHeader } from "@/components/molecules/ClientAreaReferralDashboardHeader";
 import { ClientAreaReferralLotCard } from "@/components/molecules/ClientAreaReferralLotCard";
 import { ClientAreaReferralStatsGrid } from "@/components/molecules/ClientAreaReferralStatsGrid";
 import { ClientAreaReferralSummaryHeader } from "@/components/molecules/ClientAreaReferralSummaryHeader";
@@ -18,6 +17,7 @@ type ClientAreaReferralDashboardProps = {
   locale: AppLocale;
 };
 
+/** Referral figures and weekly charts (the "Komisi Referral" tab). */
 export function ClientAreaReferralDashboard({
   data,
   locale,
@@ -27,16 +27,6 @@ export function ClientAreaReferralDashboard({
 
   return (
     <div className="space-y-8">
-      <ClientAreaReferralDashboardHeader
-        backHref={resolveLocalizedHref(
-          locale,
-          "/client-area/account/kode-referal",
-        )}
-        backLabel={copy.back}
-        howItWorksLabel={copy.howItWorks}
-        title={copy.title}
-      />
-
       <section aria-labelledby={SUMMARY_HEADING_ID} className="space-y-5">
         <ClientAreaReferralSummaryHeader
           actionHref={resolveLocalizedHref(
@@ -54,6 +44,7 @@ export function ClientAreaReferralDashboard({
 
       <div className="grid gap-4 xl:grid-cols-2">
         <ClientAreaReferralActiveClientsCard
+          activeClients={data.activeClients}
           copy={copy}
           validActiveClients={data.validActiveClients}
           values={week.map((day) => day.activeClients)}

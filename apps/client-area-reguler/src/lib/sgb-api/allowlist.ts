@@ -26,7 +26,7 @@ const ALLOWLIST: readonly AllowlistEntry[] = [
   {
     method: "POST",
     host: "sso",
-    pattern: /^\/sso\/login\/v1$/,
+    pattern: /^\/sso\/login\/v2$/,
     description: "Login (SSO)",
   },
   {

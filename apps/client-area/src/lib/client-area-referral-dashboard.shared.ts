@@ -1,11 +1,19 @@
+import {
+  DUMMY_REFERRAL_LEADS,
+  getDummyReferralClients,
+  getJakartaWeekPosition,
+  type ReferralClient,
+  type ReferralLead,
+} from "./client-area-referral-overview.shared";
 import type { AppLocale } from "@/locales";
 
 /**
  * Referral ("Solid Circle") dashboard.
  *
  * The v1/ca contract has no endpoint that returns referral statistics yet, so
- * the page renders DUMMY_REFERRAL_DASHBOARD. Replace the data source (not the
- * component) once the backend exposes it. Copy lives here, next to the data,
+ * the page builds them from the same dummy clients and leads that the
+ * "Klien & Leads" page lists. Replace the data source (not the component) once
+ * the backend exposes it. Copy lives here, next to the data,
  * until the dashboard is wired to real data and moved into the locale files.
  */
 
@@ -15,6 +23,8 @@ export type ReferralDashboardDay = {
 };
 
 export type ReferralDashboardData = {
+  /** Unique clients who traded this week. */
+  activeClients: number;
   /** Referral balance in IDR. */
   balance: number;
   totalClients: number;
@@ -29,20 +39,68 @@ export type ReferralDashboardData = {
 
 export const REFERRAL_DASHBOARD_DAY_COUNT = 7;
 
-const EMPTY_WEEK: ReferralDashboardDay[] = Array.from(
-  { length: REFERRAL_DASHBOARD_DAY_COUNT },
-  () => ({ activeClients: 0, lotSide: 0 }),
-);
+const DUMMY_REFERRAL_BALANCE = 36855;
+export function buildReferralDashboard({
+  balance,
+  clients,
+  isSample,
+  leads,
+  now,
+}: {
+  balance: number;
+  clients: ReferralClient[];
+  isSample: boolean;
+  leads: ReferralLead[];
+  now: Date;
+}): ReferralDashboardData {
+  const currentWeek = getJakartaWeekPosition(now.getTime()).week;
+  const days = Array.from({ length: REFERRAL_DASHBOARD_DAY_COUNT }, () => ({
+    clientIds: new Set<string>(),
+    lotSide: 0,
+  }));
+  const validActiveClientIds = new Set<string>();
 
-export const DUMMY_REFERRAL_DASHBOARD: ReferralDashboardData = {
-  balance: 36855,
-  isSample: true,
-  totalClients: 1,
-  totalLeads: 1,
-  totalLotSide: 0.9,
-  validActiveClients: 0,
-  weekly: EMPTY_WEEK,
-};
+  for (const client of clients) {
+    for (const transaction of client.transactions) {
+      const time = Date.parse(transaction.at);
+
+      if (Number.isNaN(time)) continue;
+
+      const { dayIndex, week } = getJakartaWeekPosition(time);
+
+      if (week !== currentWeek) continue;
+
+      days[dayIndex].clientIds.add(client.id);
+      days[dayIndex].lotSide += transaction.lotSide;
+
+      if (client.isValidated) validActiveClientIds.add(client.id);
+    }
+  }
+
+  return {
+    activeClients: new Set(days.flatMap(({ clientIds }) => [...clientIds])).size,
+    balance,
+    isSample,
+    totalClients: clients.length,
+    totalLeads: leads.length,
+    totalLotSide: clients.reduce((sum, client) => sum + client.totalLotSide, 0),
+    validActiveClients: validActiveClientIds.size,
+    weekly: days.map(({ clientIds, lotSide }) => ({
+      activeClients: clientIds.size,
+      lotSide,
+    })),
+  };
+}
+
+export function getDummyReferralDashboard(now: Date) {
+  return buildReferralDashboard({
+    balance: DUMMY_REFERRAL_BALANCE,
+    clients: getDummyReferralClients(now),
+    isSample: true,
+    leads: DUMMY_REFERRAL_LEADS,
+    now,
+  });
+}
 
 export type ReferralDashboardCopy = {
   activeClients: {

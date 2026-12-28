@@ -7,6 +7,8 @@ import {
 } from "@/lib/client-area-referral-dashboard.shared";
 
 type ClientAreaReferralActiveClientsCardProps = {
+  /** Unique clients who traded this week. */
+  activeClients: number;
   copy: ReferralDashboardCopy;
   validActiveClients: number;
   /** Active clients per day, Monday to Sunday. */
@@ -14,6 +16,7 @@ type ClientAreaReferralActiveClientsCardProps = {
 };
 
 export function ClientAreaReferralActiveClientsCard({
+  activeClients,
   copy,
   validActiveClients,
   values,
@@ -30,7 +33,7 @@ export function ClientAreaReferralActiveClientsCard({
         <ClientAreaReferralLegendStat
           label={copy.activeClients.total}
           markerClassName="bg-yellow-400"
-          value={String(peak)}
+          value={String(activeClients)}
         />
 
         <ClientAreaReferralLegendStat

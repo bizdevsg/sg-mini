@@ -195,6 +195,8 @@ export const idClientArea: AppMessages["clientArea"] = {
       "Server login membutuhkan waktu terlalu lama untuk merespons. Silakan coba lagi beberapa saat lagi.",
     errorSessionExpired:
       "Sesi login telah berakhir. Muat ulang halaman lalu coba masuk kembali.",
+    errorSetNewPassword:
+      "Anda perlu mengganti password sebelum bisa masuk. Ganti password lewat aplikasi SOLID atau hubungi kami.",
     errorServer:
       "Server login sedang bermasalah atau memberikan respons yang tidak dapat diproses. Silakan coba lagi beberapa saat lagi.",
     hidePasswordLabel: "Sembunyikan password",

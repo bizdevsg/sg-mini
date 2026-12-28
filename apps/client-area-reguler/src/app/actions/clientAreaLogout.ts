@@ -37,7 +37,7 @@ function resolveLogoutRedirectPath(locale: AppLocale, value: string) {
 async function callSgbLogoutBestEffort() {
   try {
     const deviceUuid = await getOrCreateSgbDeviceUuid();
-    const headers = new Headers(buildSgbDeviceHeaders(deviceUuid));
+    const headers = new Headers(await buildSgbDeviceHeaders(deviceUuid));
     headers.set("Content-Type", "application/json");
     await mmFetch("/sso/logout/v1", {
       method: "POST",

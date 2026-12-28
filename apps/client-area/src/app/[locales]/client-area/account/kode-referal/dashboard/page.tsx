@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
-import { ClientAreaReferralDashboard } from "@/components/organisms/ClientAreaReferralDashboard";
+import { ClientAreaReferralCircle } from "@/components/organisms/ClientAreaReferralCircle";
 import { ClientAreaShell } from "@/components/organisms/ClientAreaShell";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { CLIENT_AREA_REFERRAL_DASHBOARD_PREVIEW } from "@/lib/client-area-features";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import {
-  DUMMY_REFERRAL_DASHBOARD,
+  getDummyReferralDashboard,
   getReferralDashboardCopy,
 } from "@/lib/client-area-referral-dashboard.shared";
 import { buildPrivateMetadata } from "@/lib/metadata";
@@ -58,8 +58,8 @@ export default async function ReferralDashboardPage({
       locale={locales}
     >
       {/* Dummy data: v1/ca has no referral statistics endpoint yet. */}
-      <ClientAreaReferralDashboard
-        data={DUMMY_REFERRAL_DASHBOARD}
+      <ClientAreaReferralCircle
+        data={getDummyReferralDashboard(new Date())}
         locale={locales}
       />
     </ClientAreaShell>
