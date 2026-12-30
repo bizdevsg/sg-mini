@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { LocalizedLayoutEnhancements } from "@/components/providers/LocalizedLayoutEnhancements";
+import { ClientAreaRegulerLocalizedLayoutEnhancements } from "@/components/providers/ClientAreaRegulerLocalizedLayoutEnhancements";
 import { isTawkChatEnabled } from "@/lib/client-area-config";
 import { hasAcceptedCookieConsent } from "@/lib/cookie-consent";
 import { isSupportedLocale, type AppLocale } from "@/locales";
@@ -31,7 +31,7 @@ export default async function LocalizedLayout({
   return (
     <>
       {children}
-      <LocalizedLayoutEnhancements
+      <ClientAreaRegulerLocalizedLayoutEnhancements
         locale={locales}
         shouldShowCookieConsent={shouldShowCookieConsent}
         tawkChatEnabled={tawkChatEnabled}

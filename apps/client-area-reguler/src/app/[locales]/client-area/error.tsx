@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-import { ClientAreaFallbackScreen } from "@/components/organisms/ClientAreaFallbackScreen";
+import { ClientAreaRegulerFallbackScreen } from "@/components/organisms/ClientAreaRegulerFallbackScreen";
 import { resolveFallbackLocaleFromPathname } from "@/lib/route-fallback";
 
 export default function ClientAreaError({
@@ -23,7 +23,7 @@ export default function ClientAreaError({
   }, [error]);
 
   return (
-    <ClientAreaFallbackScreen
+    <ClientAreaRegulerFallbackScreen
       errorDigest={error.digest}
       locale={locale}
       mode="error"

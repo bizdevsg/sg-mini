@@ -16,9 +16,8 @@ export function ClientAreaAccountReferralView({
   locale,
 }: ClientAreaAccountReferralViewProps) {
   return (
-    <ClientAreaShell activeTab="account" breakingNews={breakingNews} locale={locale}>
+    <ClientAreaShell activeTab="account" locale={locale}>
       <div className="space-y-6">
-        <ClientAreaAccountHeader locale={locale} />
         <ClientAreaAccountReferralPanel locale={locale} />
       </div>
     </ClientAreaShell>

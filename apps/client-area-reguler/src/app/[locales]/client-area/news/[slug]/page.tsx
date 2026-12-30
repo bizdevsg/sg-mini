@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 
-import { ClientAreaNewsDetailView } from "@/components/organisms/ClientAreaNewsDetailView";
+import { ClientAreaRegulerNewsDetailView } from "@/components/organisms/ClientAreaRegulerNewsDetailView";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import { buildPrivateMetadata } from "@/lib/metadata";
@@ -114,7 +114,7 @@ export default async function Page({
   const latestArticles = nonCurrentArticles.slice(0, 4);
 
   return (
-    <ClientAreaNewsDetailView
+    <ClientAreaRegulerNewsDetailView
       article={article.article}
       breakingNews={breakingNews}
       latestArticles={latestArticles}

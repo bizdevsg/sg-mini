@@ -55,7 +55,7 @@ export async function GET(request: Request) {
       flavor: SGB_FLAVOR,
       mode: "normal",
       token: session.token,
-      deviceHeaders: buildSgbDeviceHeaders(deviceUuid),
+      deviceHeaders: await buildSgbDeviceHeaders(deviceUuid),
       jsonBody: { customer_id: customerId },
     });
 

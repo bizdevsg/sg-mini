@@ -68,7 +68,7 @@ export async function GET(request: Request) {
     const data = await mmFetch<unknown>("/etrade/accountsummary", {
       method: "GET",
       mode,
-      headers: buildSgbDeviceHeaders(deviceUuid),
+      headers: await buildSgbDeviceHeaders(deviceUuid),
     });
 
     await captureDevSample(`accountsummary-${mode}.json`, data);

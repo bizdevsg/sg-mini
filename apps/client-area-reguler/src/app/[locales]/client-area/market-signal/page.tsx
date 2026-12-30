@@ -3,9 +3,9 @@ import { History } from "lucide-react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
-import { ClientAreaBackLink } from "@/components/molecules/ClientAreaBackLink";
-import { ClientAreaMarketSignalHistoryList } from "@/components/molecules/ClientAreaMarketSignalHistoryList";
-import { ClientAreaShell } from "@/components/organisms/ClientAreaShell";
+import { ClientAreaRegulerBackLink } from "@/components/molecules/ClientAreaRegulerBackLink";
+import { ClientAreaRegulerMarketSignalHistoryList } from "@/components/molecules/ClientAreaRegulerMarketSignalHistoryList";
+import { ClientAreaRegulerShell } from "@/components/organisms/ClientAreaRegulerShell";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import {
@@ -95,8 +95,8 @@ export default async function ClientAreaMarketSignalPage({
   const nextLabel = detailCopy.nextLabel;
 
   return (
-    <ClientAreaShell activeTab="home" breakingNews={breakingNews} locale={locales}>
-      <ClientAreaBackLink
+    <ClientAreaRegulerShell activeTab="home" breakingNews={breakingNews} locale={locales}>
+      <ClientAreaRegulerBackLink
         href={`/${locales}/client-area`}
         label={messages.app.homeLabel}
         className="mb-5"
@@ -111,7 +111,7 @@ export default async function ClientAreaMarketSignalPage({
             </p>
           </div>
 
-          <ClientAreaMarketSignalHistoryList
+          <ClientAreaRegulerMarketSignalHistoryList
             items={visibleItems}
             locale={locales}
           />
@@ -149,6 +149,6 @@ export default async function ClientAreaMarketSignalPage({
           ) : null}
         </div>
       </div>
-    </ClientAreaShell>
+    </ClientAreaRegulerShell>
   );
 }

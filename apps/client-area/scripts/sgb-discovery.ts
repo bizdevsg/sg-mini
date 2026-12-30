@@ -175,8 +175,8 @@ async function main() {
   }
 
   const uuid = getOrCreateDiscoveryDeviceUuid();
-  const deviceHeaders = buildSgbDeviceHeaders(uuid);
-  const deviceBodyFields = buildSgbDeviceBodyFields(uuid);
+  const deviceHeaders = await buildSgbDeviceHeaders(uuid);
+  const deviceBodyFields = await buildSgbDeviceBodyFields(uuid);
 
   const findings: string[] = [];
 

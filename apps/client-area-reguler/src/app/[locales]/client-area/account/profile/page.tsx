@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ClientAreaAccountProfileView } from "@/components/organisms/ClientAreaAccountProfileView";
+import { ClientAreaRegulerAccountProfileView } from "@/components/organisms/ClientAreaRegulerAccountProfileView";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import { buildPrivateMetadata } from "@/lib/metadata";
@@ -45,7 +45,7 @@ export default async function ClientAreaAccountProfilePage({
   const breakingNews = await getClientAreaBreakingNews(locales);
 
   return (
-    <ClientAreaAccountProfileView
+    <ClientAreaRegulerAccountProfileView
       breakingNews={breakingNews}
       locale={locales}
     />

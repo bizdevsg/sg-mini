@@ -4,6 +4,9 @@
 - Dua puluh aset gambar tanpa referensi langsung pada Website dan Client Area dihapus bersama folder kosong, sehingga ukuran aset proyek berkurang sekitar 8,9 MiB.
 
 ### Fixed
+- Indikator tahapan pendaftaran referral kini memperbarui tahap aktif dan tahap selesai saat pengguna berpindah antara upload dokumen dan formulir rekening.
+- Ikon Bank Artha Graha pada pilihan rekening referral diperbaiki menggunakan aset yang tersedia; logo bank terpilih juga tampil pada kolom nama bank.
+- Nama file NPWP yang dipilih pada pendaftaran referral Client Area kini terbaca jelas di atas latar gelap.
 - Video TikTok di Client Area Mini/Micro kini menggunakan file video dari API jika tersedia, sehingga dapat diputar langsung tanpa bergantung pada player TikTok.
 - Pemutar TikTok di Client Area Reguler kini menampilkan pilihan coba lagi dan tautan ke video saat player gagal atau tidak siap, sehingga pengguna tetap dapat membuka video.
 - Status wakil pialang berjangka kini memakai warna dan terjemahan sesuai data API; jika API tidak tersedia, data cadangan menampilkan status belum tersedia alih-alih menandai semua orang aktif.
@@ -11,6 +14,11 @@
 - Warna dan posisi sinyal Indikator Teknikal Trade Pilot diselaraskan: Sell berada di sisi merah, netral di tengah, dan Buy di sisi hijau, sehingga penanda indikator tidak bertentangan dengan labelnya.
 
 ### Added
+- Tahap perjanjian referral dapat dibuka setelah formulir rekening diisi; naskah resmi dan penyelesaian pendaftaran menunggu integrasi.
+- Foto NPWP yang dipilih pada pendaftaran referral Client Area menggantikan area upload menjadi kartu file ringkas dengan thumbnail serta pilihan mengganti atau menghapus file.
+- Tahap formulir rekening ditambahkan ke pendaftaran referral Client Area Mini/Micro setelah pemilihan foto NPWP, dengan teks Indonesia dan Inggris; data belum dikirim ke server.
+- Halaman pendaftaran referral di Client Area Mini/Micro menampilkan panduan dan pemilihan foto NPWP dengan contoh yang ringkas serta teks Indonesia dan Inggris; pengiriman dokumen dan tahap lanjutan belum terintegrasi.
+- Ajakan pendaftaran referral ditambahkan ke Client Area Mini/Micro dengan tombol yang tersedia di project dan teks bahasa Indonesia serta Inggris; tombol mengarah ke halaman pemilihan dokumen.
 - **Linked account TradePilot.id** di Client Area (model "Discord Connections"): kartu **Akun Terhubung** di halaman Akun untuk menghubungkan/memutus akun TradePilot.id, dan layar **Hubungkan akun TradePilot.id** di Trade Pilot saat SGB-TP mewajibkan link. Alur OAuth + PKCE S256: `GET /api/client-area/trade-pilot/connect` membuat `state` + `code_verifier` (cookie httpOnly 10 menit) lalu mengarahkan ke `/connect/sgb` TradePilot.id; `GET /api/client-area/trade-pilot/connect/callback` memvalidasi `state` & sesi nasabah lalu meneruskan code ke SGB-TP (`POST /v1/trade-pilot/link`); `DELETE /api/client-area/trade-pilot/connect` memutus link. Hanya email tersamar yang dikirim ke TradePilot.id; client secret tetap di SGB-TP. Env baru: `TRADEPILOT_ID_PUBLIC_URL`, `TRADEPILOT_ID_REDIRECT_URI`.
 - Client Area Reguler dapat memutar file video dari field `file_url` API video TikTok sebagai alternatif embed; jika field belum tersedia, player memakai embed TikTok.
 - Berita, ebook, sinyal pasar, kalender ekonomi, dan harga WebSocket di Client Area Reguler menggunakan sumber data aslinya; layanan Trade Pilot tetap membutuhkan identitas akun yang valid.
@@ -19,6 +27,13 @@
 - TradePilot mengikuti kebijakan kuota baru: akun demo 3 analisis/hari selama 2 minggu dan akun real 3 analisis/hari selama equity akun live minimal $10. Seluruh angka (jumlah, periode, masa berlaku, equity minimum) mengikuti Pengaturan kuota di konsol admin SGB-TP lewat objek credit (`period`, `trialDays`, `trialEndsAt`, `expired`, `minEquityUsd`), termasuk teks disclaimer dan tooltip kuota. Nasabah dengan token khusus **Unlimited** melihat label "Unlimited" pada kuota analisis, tombol **Analisis** tanpa keterangan token, dan catatan "Token analisis Anda unlimited". Catatan di hasil analisis kini menyebut alasan sebenarnya saat analisis terkunci (masa demo berakhir, equity real di bawah batas, atau equity belum dapat diperiksa), dan data mock mengikuti kebijakan 3/hari. Saat kuota demo harian habis atau masa demo berakhir muncul disclaimer dengan tombol **Buka Akun Live** dan tautan download aplikasi TradePilot; mode real memeriksa equity akun live di server (fail closed) dan mengirim nilai equity (USD) lewat `X-TradePilot-Real-Equity` ke backend.
 
 ### Changed
+- Tampilan Account Summary Client Area Mini/Micro diperbarui dengan kartu gelap beraksen emas, ringkasan akun, tautan riwayat deposit dan withdrawal, serta detail margin yang dapat dibuka dan ditutup.
+- Tata letak draf perjanjian referral dirapikan dengan judul bagian, nomor pasal sejajar, dan jarak antarparagraf agar lebih mudah dibaca.
+- Pernyataan pembuka tahap perjanjian referral dirapikan dalam bahasa Indonesia dan Inggris agar nasabah dapat membaca ketentuan sebelum melanjutkan.
+- Draf perjanjian referral Client Area menampilkan naskah yang diberikan dengan nama PT. Solid Gold Berjangka, serta penanda bahwa poin 1.5 dan identitas nasabah masih perlu dilengkapi; penyelesaian tetap dinonaktifkan.
+- Dialog pilihan bank pada pendaftaran referral dirapikan dengan kartu pilihan, latar logo, dan penanda bank aktif agar lebih mudah dibaca.
+- Pilihan bank pada formulir referral Client Area Mini/Micro menggunakan dialog enam bank dengan logo, konfirmasi, dan terjemahan Indonesia serta Inggris.
+- Proporsi, sudut, dan posisi ilustrasi banner referral di Client Area Mini/Micro disesuaikan agar mengikuti desain referensi; ilustrasi diperkecil dan diberi ruang di sekelilingnya.
 - Konfigurasi Docker dan Nginx lokal menyiapkan service Client Area Reguler untuk domain client-reguler.sg-berjangka.com serta menyelaraskan port upstream dengan container.
 - Client Area Reguler kini menggunakan login, sesi, profil, ringkasan akun, transaksi, dan daily statement dari integrasi Mini/Micro; data akun dummy tidak lagi dipakai.
 - Istilah teknis pada kartu ringkasan akun Client Area Mini/Micro dan Reguler versi Indonesia memakai istilah trading berbahasa Inggris agar maknanya tetap konsisten.

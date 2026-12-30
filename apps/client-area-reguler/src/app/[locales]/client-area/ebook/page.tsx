@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ClientAreaEbookView } from "@/components/organisms/ClientAreaEbookView";
+import { ClientAreaRegulerEbookView } from "@/components/organisms/ClientAreaRegulerEbookView";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import { getEbookCategories } from "@/lib/ebook";
@@ -38,7 +38,7 @@ export default async function ClientAreaEbookPage({
   ]);
 
   return (
-    <ClientAreaEbookView
+    <ClientAreaRegulerEbookView
       breakingNews={breakingNews}
       categories={categories}
       locale={locales}

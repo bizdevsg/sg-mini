@@ -1,8 +1,12 @@
 import { SectionContainer } from "@/components/atoms/SectionContainer";
-import { getPengumuman } from "@/lib/pengumuman";
+import { BreakingNewsTicker } from "@/components/molecules/BreakingNewsTicker";
+import { getNewsFeed } from "@/lib/news";
+import { getAllPengumuman } from "@/lib/pengumuman";
 import { getMessages, type AppLocale } from "@/locales";
 import { AboutInformationAnnouncements } from "./AboutInformationAnnouncements";
 import { PageHeroBanner } from "./PageHeroBanner";
+
+const BREAKING_NEWS_LIMIT = 8;
 
 type AboutInformationMainSectionProps = {
   locale: AppLocale;
@@ -14,7 +18,10 @@ export async function AboutInformationMainSection({
   const messages = getMessages(locale);
   const page = messages.aboutInformationPage;
 
-  const { items: pengumuman } = await getPengumuman();
+  const [{ items: pengumuman }, { articles: latestNews }] = await Promise.all([
+    getAllPengumuman(),
+    getNewsFeed(locale, BREAKING_NEWS_LIMIT),
+  ]);
 
   return (
     <>
@@ -38,6 +45,12 @@ export async function AboutInformationMainSection({
             tone: "current",
           },
         ]}
+      />
+
+      <BreakingNewsTicker
+        articles={latestNews}
+        label={page.breakingNewsLabel}
+        locale={locale}
       />
 
       <SectionContainer className="relative py-16 sm:py-20">

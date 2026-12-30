@@ -198,6 +198,8 @@ export const idClientArea: AppMessages["clientArea"] = {
       "Server login membutuhkan waktu terlalu lama untuk merespons. Silakan coba lagi beberapa saat lagi.",
     errorSessionExpired:
       "Sesi login telah berakhir. Muat ulang halaman lalu coba masuk kembali.",
+    errorSetNewPassword:
+      "Anda perlu mengganti password sebelum bisa masuk. Ganti password lewat aplikasi SOLID atau hubungi kami.",
     errorServer:
       "Server login sedang bermasalah atau memberikan respons yang tidak dapat diproses. Silakan coba lagi beberapa saat lagi.",
     hidePasswordLabel: "Sembunyikan password",
@@ -240,6 +242,7 @@ export const idClientArea: AppMessages["clientArea"] = {
     navigationLabel: "Navigasi",
     backToWebsite: "Kembali ke Home",
     upgradePromoLabel: "Upgrade Akun: unduh aplikasi Solid Gold",
+    referralPromoLabel: "Undang teman pakai kodemu: daftar referral sekarang",
     tradeCta: "Trade",
     navItems: [
       {
@@ -1220,31 +1223,129 @@ export const idClientArea: AppMessages["clientArea"] = {
     },
   },
   referralPage: {
-    title: "Referral Code",
+    title: "Program Referral",
     description:
-      "Ajak teman untuk bergabung dan nikmati reward dari aktivitas trading mereka.",
+      "Bergabung dengan SOLID Circle untuk mengundang teman dan memantau aktivitas referral dalam satu tempat.",
     hero: {
-      eyebrow: "Referral Code",
-      title: "Ajak Teman,\nDapatkan Reward",
+      eyebrow: "Program Referral",
+      title: "Satu Koneksi, Lebih Banyak Peluang.",
       description:
-        "Bagikan peluang ke jaringan kamu dan nikmati komisi dari teman yang aktif.",
-      cta: "Daftar Sekarang",
+        "Bergabung dengan SOLID Circle untuk mengundang teman dan memantau aktivitas referral dalam satu tempat.",
     },
-    accessTitle: "Kode dan link referral Anda",
-    codeLabel: "Referral Code",
-    linkLabel: "Link referral",
-    copyLabel: "Salin kode",
-    copyLinkLabel: "Salin link",
-    copiedLabel: "Tersalin",
-    stepsTitle: "Cara Kerja Program Referral SG Solid",
+    stepsTitle: "Cara Bergabung Program Referral SOLID Circle",
+    registrationDescription:
+      "Segera bergabung dengan Program Referral dan mulai bagikan link Anda untuk mendapatkan keuntungan. Daftarkan diri Anda sekarang dan maksimalkan peluang melalui Program Referral Solid Gold Berjangka.",
+    registrationLabel: "Daftar Sekarang",
+    registration: {
+      steps: ["Upload Dokumen", "Isi Formulir", "Perjanjian"],
+      title: "Upload Foto NPWP Anda",
+      subtitle: "(Optional)",
+      correct: "Benar",
+      incorrect: "Salah",
+      instructions: [
+        "Foto NPWP harus dalam frame foto dan tidak terpotong.",
+        "Informasi di NPWP harus terbaca jelas, tidak buram, dan tidak memantulkan cahaya.",
+        "Pastikan NPWP milik Anda sendiri, bukan milik orang lain.",
+      ],
+      upload: "Unggah",
+      replace: "Ganti file",
+      remove: "Hapus",
+      selected: "File dipilih:",
+      previewAlt: "Pratinjau foto NPWP yang dipilih",
+      next: "Lanjut",
+      fileRequirements: "Format JPG atau PNG, ukuran maksimal 5 MB.",
+      uploading: "Mengunggah...",
+      account: {
+        label: "Akun live",
+        placeholder: "Pilih akun live",
+        loading: "Memuat akun Anda...",
+        loadError: "Akun Anda belum dapat dimuat.",
+        retry: "Coba lagi",
+        noLiveTitle: "Program ini khusus akun live",
+        noLiveDescription:
+          "Anda belum memiliki akun live, sehingga pendaftaran referral belum dapat dilanjutkan.",
+      },
+      agreementTitle: "Syarat dan Ketentuan Referral PT Solid Gold Berjangka",
+      agreementIntroduction:
+        "Mohon baca dan pahami syarat dan ketentuan Program Referral PT. Solid Gold Berjangka berikut sebelum melanjutkan pendaftaran.",
+      agreement: {
+        accept:
+          "Saya telah membaca dan menyetujui syarat dan ketentuan Program Referral di atas.",
+        submit: "Kirim Pendaftaran",
+        submitting: "Mengirim...",
+        successTitle: "Pendaftaran terkirim",
+        successDescription:
+          "Pengajuan Anda sedang menunggu persetujuan Solid. Kode referral baru dapat dibagikan setelah pengajuan disetujui.",
+        timeout:
+          "Server tidak merespons dan kami belum tahu apakah pendaftaran Anda sudah terkirim. Hubungi layanan pelanggan sebelum mencoba lagi.",
+        backToProgram: "Kembali ke Program Referral",
+      },
+      bank: {
+        information:
+          "Pilih rekening bank terdaftar yang akan dipakai untuk program referral. Anda tidak perlu mengisi data rekening secara manual.",
+        title: "Rekening Bank",
+        loading: "Memuat rekening bank...",
+        empty:
+          "Belum ada rekening bank terdaftar untuk akun ini. Silakan hubungi layanan pelanggan.",
+        loadError: "Rekening bank belum dapat dimuat.",
+        retry: "Coba lagi",
+        holder: "a.n.",
+        back: "Kembali",
+      },
+    },
+    contactLabel: "Hubungi layanan pelanggan",
+    errors: {
+      invalid_input:
+        "Data yang dimasukkan belum valid. Periksa kembali lalu coba lagi.",
+      invalid_file:
+        "File tidak dapat diterima. Gunakan foto JPG atau PNG yang asli.",
+      file_too_large: "Ukuran file melebihi 5 MB.",
+      account_forbidden: "Akun ini tidak dapat digunakan untuk program referral.",
+      already_referred: "Akun ini sudah memiliki referral aktif.",
+      referral_unavailable:
+        "Kode referral tidak dapat digunakan. Periksa kembali kode tersebut atau hubungi layanan pelanggan.",
+      request_conflict:
+        "Akun ini sudah mengajukan pendaftaran referral atau sudah disetujui.",
+      bank_unavailable:
+        "Rekening bank ini tidak dapat dipakai. Pilih rekening lain atau hubungi layanan pelanggan.",
+      rate_limited: "Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.",
+      timeout: "Server tidak merespons. Coba lagi beberapa saat lagi.",
+      unavailable: "Layanan sedang tidak tersedia. Coba lagi nanti.",
+      network: "Tidak dapat terhubung. Periksa koneksi Anda lalu coba lagi.",
+    },
+    upline: {
+      title: "Punya kode referral?",
+      description:
+        "Masukkan kode referral dari orang yang mengajak Anda bergabung untuk menghubungkan akun Anda.",
+      accountLabel: "Akun live Anda",
+      accountPlaceholder: "Pilih akun live",
+      noLiveAccount: "Kode referral hanya dapat dipakai untuk akun live.",
+      codeLabel: "Kode referral",
+      codeHint: "Kode referral adalah nomor akun pengajak Anda.",
+      submit: "Kirim kode referral",
+      submitting: "Mengirim...",
+      confirmTitle: "Konfirmasi kode referral",
+      confirmAccount: "Akun Anda",
+      confirmCode: "Kode referral",
+      confirmWarning:
+        "Hubungan referral tidak dapat dibatalkan melalui website. Pastikan data di atas sudah benar.",
+      confirmCancel: "Periksa lagi",
+      confirmSubmit: "Ya, kirim",
+      successTitle: "Kode referral tersimpan",
+      success: "Akun Anda sudah terhubung dengan kode referral tersebut.",
+      timeout:
+        "Server tidak merespons dan kami belum tahu apakah kode Anda sudah tersimpan. Hubungi layanan pelanggan sebelum mencoba lagi.",
+    },
     steps: [
-      "Dapatkan link atau kode referral dari akun SG Solid Anda.",
-      "Bagikan kepada calon pengguna.",
-      "Pengguna mendaftar akun trading melalui referral Anda.",
-      "Anda memperoleh komisi dari aktivitas trading sesuai ketentuan yang berlaku.",
+      "Miliki akun live Solid",
+      "Lengkapi formulir & dokumen",
+      "Tunggu persetujuan Solid",
+      "Mulai bagikan kode referral SOLID Circle",
     ],
-    closing:
-      "Segera bergabung dengan Program Referral dan mulai bagikan link Anda untuk mendapatkan keuntungan. Daftarkan diri Anda sekarang dan maksimalkan peluang melalui Program Referral SG Solid.",
+    noticeTitle: "Khusus Nasabah Solid Gold Berjangka",
+    noticeDescription:
+      "Pengajuan hanya untuk nasabah dengan akun live yang memenuhi persyaratan.",
+    termsLabel: "Syarat & ketentuan program",
   },
   withdrawalHistoryPage: {
     title: "Riwayat Withdrawal",

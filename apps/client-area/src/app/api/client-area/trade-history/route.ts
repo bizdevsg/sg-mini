@@ -71,7 +71,7 @@ export async function GET(request: Request) {
       {
       method: "GET",
         mode,
-        headers: buildSgbDeviceHeaders(deviceUuid),
+        headers: await buildSgbDeviceHeaders(deviceUuid),
       },
     );
 

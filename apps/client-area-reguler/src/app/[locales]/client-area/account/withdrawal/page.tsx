@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ClientAreaAccountWithdrawalHistoryView } from "@/components/organisms/ClientAreaAccountWithdrawalHistoryView";
+import { ClientAreaRegulerAccountWithdrawalHistoryView } from "@/components/organisms/ClientAreaRegulerAccountWithdrawalHistoryView";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import { buildPrivateMetadata } from "@/lib/metadata";
@@ -44,7 +44,7 @@ export default async function ClientAreaAccountWithdrawalHistoryPage({
   const breakingNews = await getClientAreaBreakingNews(locales);
 
   return (
-    <ClientAreaAccountWithdrawalHistoryView
+    <ClientAreaRegulerAccountWithdrawalHistoryView
       breakingNews={breakingNews}
       locale={locales}
     />

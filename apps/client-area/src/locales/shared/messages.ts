@@ -369,6 +369,7 @@ export type AppMessages = {
       errorTimeout: string;
       errorSessionExpired: string;
       errorServer: string;
+      errorSetNewPassword: string;
       hidePasswordLabel: string;
       highlightsTitle: string;
       highlights: string[];
@@ -402,6 +403,7 @@ export type AppMessages = {
       navigationLabel: string;
       backToWebsite: string;
       upgradePromoLabel: string;
+      referralPromoLabel: string;
       tradeCta: string;
       navItems: Array<{
         id: string;
@@ -826,8 +828,14 @@ export type AppMessages = {
           noAdditionalLayersNote: string;
           additionalLayersNote: string;
           layerLabel: string;
-          planPostureLabels: Record<"scaling_allowed" | "entry_only" | "not_recommended", string>;
-          rejectReasonLabels: Record<"day_margin" | "loss_ceiling" | "tier_limit" | "analysis_limit", string>;
+          planPostureLabels: Record<
+            "scaling_allowed" | "entry_only" | "not_recommended",
+            string
+          >;
+          rejectReasonLabels: Record<
+            "day_margin" | "loss_ceiling" | "tier_limit" | "analysis_limit",
+            string
+          >;
           planReasonLabels: Record<string, string>;
           chooseScenarioUsageTitle: string;
           chooseScenarioUsageDescription: string;
@@ -1120,17 +1128,95 @@ export type AppMessages = {
         eyebrow: string;
         title: string;
         description: string;
-        cta: string;
       };
-      accessTitle: string;
-      codeLabel: string;
-      linkLabel: string;
-      copyLabel: string;
-      copyLinkLabel: string;
-      copiedLabel: string;
       stepsTitle: string;
       steps: string[];
-      closing: string;
+      registrationDescription: string;
+      registrationLabel: string;
+      registration: {
+        steps: string[];
+        title: string;
+        subtitle: string;
+        correct: string;
+        incorrect: string;
+        instructions: string[];
+        upload: string;
+        replace: string;
+        remove: string;
+        selected: string;
+        previewAlt: string;
+        next: string;
+        fileRequirements: string;
+        uploading: string;
+        account: {
+          label: string;
+          placeholder: string;
+          loading: string;
+          loadError: string;
+          retry: string;
+          noLiveTitle: string;
+          noLiveDescription: string;
+        };
+        agreementTitle: string;
+        agreementIntroduction: string;
+        agreement: {
+          accept: string;
+          submit: string;
+          submitting: string;
+          successTitle: string;
+          successDescription: string;
+          timeout: string;
+          backToProgram: string;
+        };
+        bank: {
+          information: string;
+          title: string;
+          loading: string;
+          empty: string;
+          loadError: string;
+          retry: string;
+          holder: string;
+          back: string;
+        };
+      };
+      contactLabel: string;
+      errors: {
+        invalid_input: string;
+        invalid_file: string;
+        file_too_large: string;
+        account_forbidden: string;
+        already_referred: string;
+        referral_unavailable: string;
+        request_conflict: string;
+        bank_unavailable: string;
+        rate_limited: string;
+        timeout: string;
+        unavailable: string;
+        network: string;
+      };
+      upline: {
+        title: string;
+        description: string;
+        accountLabel: string;
+        accountPlaceholder: string;
+        noLiveAccount: string;
+        codeLabel: string;
+        codeHint: string;
+        submit: string;
+        submitting: string;
+        confirmTitle: string;
+        confirmAccount: string;
+        confirmCode: string;
+        confirmWarning: string;
+        confirmCancel: string;
+        confirmSubmit: string;
+        successTitle: string;
+        success: string;
+        timeout: string;
+      };
+      noticeTitle: string;
+      noticeDescription: string;
+      termsLabel: string;
     };
     withdrawalHistoryPage: {
       title: string;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ClientAreaDailyStatementView } from "@/components/organisms/ClientAreaDailyStatementView";
+import { ClientAreaRegulerDailyStatementView } from "@/components/organisms/ClientAreaRegulerDailyStatementView";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import { buildPrivateMetadata } from "@/lib/metadata";
@@ -44,6 +44,6 @@ export default async function ClientAreaDailyStatementPage({
   const breakingNews = await getClientAreaBreakingNews(locales);
 
   return (
-    <ClientAreaDailyStatementView breakingNews={breakingNews} locale={locales} />
+    <ClientAreaRegulerDailyStatementView breakingNews={breakingNews} locale={locales} />
   );
 }

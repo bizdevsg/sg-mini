@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "aos/dist/aos.css";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "flag-icons/css/flag-icons.min.css";
-import { FirebaseBootstrap } from "@/components/providers/FirebaseBootstrap";
-import { FontAwesomeProvider } from "@/components/providers/FontAwesomeProvider";
-import { LoadingProvider } from "@/components/providers/LoadingProvider";
+import { ClientAreaRegulerFirebaseBootstrap } from "@/components/providers/ClientAreaRegulerFirebaseBootstrap";
+import { ClientAreaRegulerFontAwesomeProvider } from "@/components/providers/ClientAreaRegulerFontAwesomeProvider";
+import { ClientAreaRegulerLoadingProvider } from "@/components/providers/ClientAreaRegulerLoadingProvider";
 import { NEWS_IMAGE_BASE_URL } from "@/lib/env";
 import {
   DEFAULT_SITE_DESCRIPTION,
@@ -87,10 +87,10 @@ export default async function RootLayout({
         />
       </head>
       <body suppressHydrationWarning className="min-h-full flex flex-col">
-        <FontAwesomeProvider>
-          <FirebaseBootstrap />
-          <LoadingProvider locale={locale}>{children}</LoadingProvider>
-        </FontAwesomeProvider>
+        <ClientAreaRegulerFontAwesomeProvider>
+          <ClientAreaRegulerFirebaseBootstrap />
+          <ClientAreaRegulerLoadingProvider locale={locale}>{children}</ClientAreaRegulerLoadingProvider>
+        </ClientAreaRegulerFontAwesomeProvider>
       </body>
     </html>
   );

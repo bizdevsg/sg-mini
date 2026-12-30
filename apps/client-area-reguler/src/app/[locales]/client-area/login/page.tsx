@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 
-import { ClientAreaLoginPage } from "@/components/organisms/ClientAreaLoginPage";
+import { ClientAreaRegulerLoginPage } from "@/components/organisms/ClientAreaRegulerLoginPage";
 import { redirectAuthenticatedClientAreaUser } from "@/lib/client-area-auth";
-import { PUBLIC_RECAPTCHA_SITE_KEY } from "@/lib/env";
+import { PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY } from "@/lib/env";
 import { buildPrivateMetadata } from "@/lib/metadata";
-import {
-  isRecaptchaEnabled,
-  isRecaptchaRequired,
-  resolveRequestHostname,
-} from "@/lib/recaptcha";
 import {
   getMessages,
   isSupportedLocale,
@@ -59,15 +53,11 @@ export default async function ClientAreaLoginRoute({
   const { reason } = await searchParams;
   assertValidLocale(locales);
   await redirectAuthenticatedClientAreaUser(locales);
-  const requestHeaders = await headers();
-  const requestHostname = resolveRequestHostname(requestHeaders);
 
   return (
-    <ClientAreaLoginPage
-      isRecaptchaEnabled={isRecaptchaEnabled(requestHostname)}
-      isRecaptchaRequired={isRecaptchaRequired(requestHostname)}
+    <ClientAreaRegulerLoginPage
       locale={locales}
-      recaptchaSiteKey={PUBLIC_RECAPTCHA_SITE_KEY}
+      recaptchaSiteKey={PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY}
       sessionExpiredMessage={
         reason === "expired"
           ? getMessages(locales).clientArea.login.sessionExpiredMessage

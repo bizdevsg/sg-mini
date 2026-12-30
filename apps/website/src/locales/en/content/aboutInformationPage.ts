@@ -75,7 +75,10 @@ export const enAboutInformationPage: AppMessages["aboutInformationPage"] = {
     emptyBody: "Please check back later.",
     close: "Close modal",
     defaultTitle: "PT. Solid Gold Berjangka Announcement",
+    previousPage: "Previous",
+    nextPage: "Next",
   },
+  breakingNewsLabel: "Breaking News",
   commitments: {
     title: "Commitments the company maintains",
     items: [

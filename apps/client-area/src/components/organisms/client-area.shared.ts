@@ -642,18 +642,14 @@ export type SidebarIconSource = {
 
 const SIDEBAR_ICON_BASE_PATH = "/assets/solid-icon-sidebar";
 
-// Target: glyph (bagian gambar yang terlihat) setinggi ~20px untuk semua ikon.
-// Tiap file punya padding berbeda, jadi tinggi gambar dihitung dari persentase
-// glyph terhadap kanvas (diukur dari piksel non-transparan):
-//   home   72x72, glyph 83%  -> 20 / 0.83 = 24
-//   market 72x72, glyph 90%  -> 20 / 0.90 = 22
-//   news   72x72, glyph 95%  -> 20 / 0.95 = 21
-//   solid  320x531, 100%     -> 20
-//   trade pilot 644x474, 100% -> 16 (lebar ~22px agar tidak terlihat lebih besar)
+// Semua file ikon sudah disiapkan seragam (kanvas 512x512), jadi dipakai di
+// ukuran yang sama tanpa penyesuaian per ikon.
+const SIDEBAR_ICON_SIZE = 21.6; // 24px dikurangi 10%
+
 function sidebarIcon(
   activeFile: string,
   inactiveFile: string,
-  height: number,
+  height: number = SIDEBAR_ICON_SIZE,
 ): SidebarIconSource {
   return {
     active: `${SIDEBAR_ICON_BASE_PATH}/active/${activeFile}`,
@@ -663,28 +659,16 @@ function sidebarIcon(
 }
 
 export function getSidebarIconMap(): Record<TabId, SidebarIconSource> {
-  const news = sidebarIcon("Frame 427320346-2.webp", "Frame 427320346.webp", 21);
+  const news = sidebarIcon("Frame 1984078847.webp", "Frame 1984078843.webp");
 
   return {
-    home: sidebarIcon("cuida_home-outline-2.webp", "cuida_home-outline.webp", 24),
-    market: sidebarIcon(
-      "icon-park-outline_stock-market-2.webp",
-      "icon-park-outline_stock-market.webp",
-      22,
-    ),
-    "trade-pilot": sidebarIcon(
-      "Logo Trade Pilot-7.webp",
-      "Logo Trade Pilot-6.webp",
-      16,
-    ),
+    home: sidebarIcon("Frame 1984078840.webp", "Frame 1984078839.webp"),
+    market: sidebarIcon("Frame 1984078846.webp", "Frame 1984078842.webp"),
+    "trade-pilot": sidebarIcon("Frame 1984078845.webp", "Frame 1984078841.webp"),
     news,
     // Tidak ada ikon khusus ebook; memakai ikon berita (ebook tidak tampil di sidebar).
     ebook: news,
-    account: sidebarIcon(
-      "Logo Solid-black.webp",
-      "Logo Solid-gray.webp",
-      20,
-    ),
+    account: sidebarIcon("Frame 1984078848.webp", "Frame 1984078844.webp"),
   };
 }
 

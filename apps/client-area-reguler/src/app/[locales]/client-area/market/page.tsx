@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { ClientAreaMarketView } from "@/components/organisms/ClientAreaMarketView";
+import { ClientAreaRegulerMarketView } from "@/components/organisms/ClientAreaRegulerMarketView";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import {
@@ -35,7 +35,7 @@ export default async function ClientAreaMarketPage({
 
   return (
     <div>
-      <ClientAreaMarketView breakingNews={breakingNews} locale={locales} />
+      <ClientAreaRegulerMarketView breakingNews={breakingNews} locale={locales} />
     </div>
   );
 }

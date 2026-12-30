@@ -1,11 +1,7 @@
 "use client";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  BookOpenText,
-  ChartNoAxesCombined,
-  History,
-} from "lucide-react";
+import { BookOpenText, ChartNoAxesCombined, History } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -66,7 +62,7 @@ export function ClientAreaDesktopSidebarNav({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col justify-between gap-4">
-      <nav className="space-y-1">
+      <nav className="space-y-2">
         {TABS.map((tab) => {
           const tabLabel =
             clientArea.sidebar.navItems.find((item) => item.id === tab)
@@ -97,7 +93,7 @@ export function ClientAreaDesktopSidebarNav({
                       : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100"
                   }`}
                 >
-                  <span className="flex h-6 w-7 shrink-0 items-center justify-center">
+                  <span className="flex h-4 w-4 shrink-0 items-center justify-center">
                     <Image
                       src={isActive ? icon.active : icon.inactive}
                       alt=""
@@ -120,7 +116,7 @@ export function ClientAreaDesktopSidebarNav({
                   aria-label={clientArea.tradePilotPage.navigation.label}
                 >
                   <div>
-                    <div className="ml-5 space-y-1 border-l border-white/10 py-1 pl-3">
+                    <div className="ml-6 mt-2 mb-1 space-y-1.5 border-l border-white/10 py-1.5 pl-3">
                       {tradePilotRoutes.map((route) => {
                         const RouteIcon = route.icon;
                         const isRouteActive =
@@ -132,7 +128,7 @@ export function ClientAreaDesktopSidebarNav({
                             key={route.href}
                             href={route.href}
                             aria-current={isRouteActive ? "page" : undefined}
-                            className={`block rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                            className={`block rounded-xl px-3 py-2.5 text-xs font-medium transition-colors ${
                               isRouteActive
                                 ? "bg-trade-pilot/15 text-amber-400"
                                 : "text-zinc-500 hover:bg-white/[0.05] hover:text-zinc-200"

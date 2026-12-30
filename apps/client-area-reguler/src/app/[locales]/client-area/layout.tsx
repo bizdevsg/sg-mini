@@ -2,14 +2,14 @@ import type { ReactNode } from "react";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 
-import { PageTemplate } from "@/components/layouts/PageTemplate";
-import { ClientAreaLoginDisclaimerModal } from "@/components/molecules/ClientAreaLoginDisclaimerModal";
-import { ClientAreaViewOnlyDisclaimer } from "@/components/organisms/ClientAreaViewOnlyDisclaimer";
-import { ClientAreaAccountModeProvider } from "@/components/providers/ClientAreaAccountModeProvider";
-import { ClientAreaProfileProvider } from "@/components/providers/ClientAreaProfileProvider";
-import { ClientAreaSessionEndedNotice } from "@/components/providers/ClientAreaSessionEndedNotice";
-import { ClientAreaSessionTimeout } from "@/components/providers/ClientAreaSessionTimeout";
-import { ClientAreaTokenRefresh } from "@/components/providers/ClientAreaTokenRefresh";
+import { ClientAreaRegulerPageTemplate } from "@/components/layouts/ClientAreaRegulerPageTemplate";
+import { ClientAreaRegulerLoginDisclaimerModal } from "@/components/molecules/ClientAreaRegulerLoginDisclaimerModal";
+import { ClientAreaRegulerViewOnlyDisclaimer } from "@/components/organisms/ClientAreaRegulerViewOnlyDisclaimer";
+import { ClientAreaRegulerAccountModeProvider } from "@/components/providers/ClientAreaRegulerAccountModeProvider";
+import { ClientAreaRegulerProfileProvider } from "@/components/providers/ClientAreaRegulerProfileProvider";
+import { ClientAreaRegulerSessionEndedNotice } from "@/components/providers/ClientAreaRegulerSessionEndedNotice";
+import { ClientAreaRegulerSessionTimeout } from "@/components/providers/ClientAreaRegulerSessionTimeout";
+import { ClientAreaRegulerTokenRefresh } from "@/components/providers/ClientAreaRegulerTokenRefresh";
 import {
   CLIENT_AREA_ACCOUNT_MODE_COOKIE,
   resolveAvailableClientAreaAccountMode,
@@ -49,9 +49,9 @@ export default async function ClientAreaLayout({
 
   if (!isSupportedLocale(locales)) {
     return (
-      <ClientAreaAccountModeProvider initialAccountMode={initialAccountMode}>
+      <ClientAreaRegulerAccountModeProvider initialAccountMode={initialAccountMode}>
         {children}
-      </ClientAreaAccountModeProvider>
+      </ClientAreaRegulerAccountModeProvider>
     );
   }
 
@@ -59,7 +59,7 @@ export default async function ClientAreaLayout({
   const { viewOnlyDisclaimer } = getMessages(locale).clientArea;
 
   const disclaimer = (
-    <ClientAreaViewOnlyDisclaimer
+    <ClientAreaRegulerViewOnlyDisclaimer
       body={viewOnlyDisclaimer.body}
       hideOnTradePilot
       label={viewOnlyDisclaimer.label}
@@ -68,7 +68,7 @@ export default async function ClientAreaLayout({
 
   if (!session.isAuthenticated || !session.profile) {
     return (
-      <ClientAreaAccountModeProvider
+      <ClientAreaRegulerAccountModeProvider
         key="signed-out"
         initialAccountMode={initialAccountMode}
         persistOnMount={false}
@@ -77,24 +77,24 @@ export default async function ClientAreaLayout({
           <div className="flex min-h-0 flex-1">{children}</div>
           {disclaimer}
         </div>
-      </ClientAreaAccountModeProvider>
+      </ClientAreaRegulerAccountModeProvider>
     );
   }
 
   return (
-    <ClientAreaAccountModeProvider
+    <ClientAreaRegulerAccountModeProvider
       key="signed-in"
       initialAccountMode={initialAccountMode}
     >
-      <ClientAreaProfileProvider profile={session.profile}>
-        <PageTemplate
+      <ClientAreaRegulerProfileProvider profile={session.profile}>
+        <ClientAreaRegulerPageTemplate
           locale={locale}
           tradePilotEnabled={featureConfig.tradePilotEnabled}
         >
-          <ClientAreaSessionTimeout locale={locale} />
-          <ClientAreaTokenRefresh sessionIssuedAtMs={session.sessionIssuedAtMs ?? 0} />
-          <ClientAreaSessionEndedNotice locale={locale} />
-          <ClientAreaLoginDisclaimerModal
+          <ClientAreaRegulerSessionTimeout locale={locale} />
+          <ClientAreaRegulerTokenRefresh sessionIssuedAtMs={session.sessionIssuedAtMs ?? 0} />
+          <ClientAreaRegulerSessionEndedNotice locale={locale} />
+          <ClientAreaRegulerLoginDisclaimerModal
             acknowledgeLabel={viewOnlyDisclaimer.acknowledgeLabel}
             body={viewOnlyDisclaimer.body}
             sessionIssuedAtMs={session.sessionIssuedAtMs ?? 0}
@@ -102,8 +102,8 @@ export default async function ClientAreaLayout({
           />
           {children}
           {disclaimer}
-        </PageTemplate>
-      </ClientAreaProfileProvider>
-    </ClientAreaAccountModeProvider>
+        </ClientAreaRegulerPageTemplate>
+      </ClientAreaRegulerProfileProvider>
+    </ClientAreaRegulerAccountModeProvider>
   );
 }

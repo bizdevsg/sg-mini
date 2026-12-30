@@ -8,20 +8,26 @@ import {
   SGB_DEVICE_MANUFACTURER,
   SGB_DEVICE_OS,
 } from "../env";
+import { readBrowserLabel } from "./browser-label";
 
 /**
  * Device/app headers the third-party API expects on every request (see
- * docs/api/Dokumentasi_API_Postman.md, C2.3 "Header Wajib"). Pure function —
- * no cookies here — so it can be reused by both the running app (which
+ * docs/api/Dokumentasi_API_Postman.md, C2.3 "Header Wajib"). No cookies
+ * here, so it can be reused by both the running app (which
  * persists `uuid` in an httpOnly cookie, see lib/sgb-session.ts) and
  * scripts/sgb-discovery.ts (which runs outside a request context).
  */
-export function buildSgbDeviceHeaders(uuid: string): Record<string, string> {
+export async function buildSgbDeviceHeaders(
+  uuid: string,
+): Promise<Record<string, string>> {
+  // The browser that is actually open; SGB_DEVICE_OS is only the fallback.
+  const device = (await readBrowserLabel()) ?? SGB_DEVICE_OS;
+
   return {
     uuid,
-    oSD: SGB_DEVICE_OS,
-    "User-Agent": SGB_DEVICE_OS,
-    user_agent: SGB_DEVICE_OS,
+    oSD: device,
+    "User-Agent": device,
+    user_agent: device,
     dDM: SGB_DEVICE_BRAND_MODEL,
     dM: SGB_DEVICE_MANUFACTURER,
     v: SGB_APP_VERSION,
@@ -36,10 +42,12 @@ export function buildSgbDeviceHeaders(uuid: string): Record<string, string> {
  * "CATATAN: KONSISTENSI PERANGKAT" — the backend can reject the session if they
  * differ). Deriving both from the same source prevents them from drifting apart.
  */
-export function buildSgbDeviceBodyFields(uuid: string) {
+export async function buildSgbDeviceBodyFields(uuid: string) {
+  const device = (await readBrowserLabel()) ?? SGB_DEVICE_OS;
+
   return {
     uuid,
-    user_agent: SGB_DEVICE_OS,
+    user_agent: device,
     latitude: SGB_DEFAULT_LATITUDE,
     longitude: SGB_DEFAULT_LONGITUDE,
   };

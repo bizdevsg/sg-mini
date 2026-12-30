@@ -1,5 +1,5 @@
-import { RouteLoadingOverlay } from "@/components/molecules/RouteLoadingOverlay";
+import { ClientAreaRegulerRouteLoadingOverlay } from "@/components/molecules/ClientAreaRegulerRouteLoadingOverlay";
 
 export default function ClientAreaLoading() {
-  return <RouteLoadingOverlay />;
+  return <ClientAreaRegulerRouteLoadingOverlay />;
 }

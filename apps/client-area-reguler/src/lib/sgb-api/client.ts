@@ -20,6 +20,8 @@ export type SgbApiErrorKind =
  * docs/api/Dokumentasi_API_Postman.md C2.4 "Penanganan Error".
  */
 export class SgbApiError extends Error {
+  /** Raw body of a failed call. Never log it or send it to the browser. */
+  payload?: unknown;
   readonly kind: SgbApiErrorKind;
   readonly safeMessage: string;
   readonly errorType?: unknown;
@@ -75,6 +77,8 @@ export type SgbApiCallResult<T = unknown> = {
   /** Message from a successful API envelope, used for flow decisions such as OTP. */
   message?: string;
   /** New token from the `csrf` response header, if the server rotated it. */
+  /** Raw response body, for endpoints with fields outside `data`. */
+  payload?: unknown;
   newToken?: string;
 };
 
@@ -160,16 +164,16 @@ export async function callSgbApi<T = unknown>(
 
   if (!envelope.ok) {
     if (envelope.sessionExpired) {
-      throw new SgbApiError(
+      throw Object.assign(new SgbApiError(
         "session_expired",
         envelope.message ?? "Session has been expired",
         "Sesi Anda telah berakhir. Silakan login kembali.",
         undefined,
         newToken,
-      );
+      ), { payload });
     }
 
-    throw new SgbApiError(
+    throw Object.assign(new SgbApiError(
       "business",
       envelope.message ??
         `SGB API business error from ${options.host}:${options.path} (statusCode=${String(envelope.statusCode)}, errorType=${String(envelope.errorType)})`,
@@ -178,10 +182,11 @@ export async function callSgbApi<T = unknown>(
         : "Terjadi kesalahan. Coba lagi nanti.",
       envelope.errorType,
       newToken,
-    );
+    ), { payload });
   }
 
   return {
+    payload,
     data: envelope.data as T,
     message: envelope.message,
     newToken,

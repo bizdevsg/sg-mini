@@ -77,7 +77,7 @@ export async function GET(request: Request) {
   const source = probe ?? DEFAULT_PROFILE_SOURCE;
 
   try {
-    const headers = new Headers(buildSgbDeviceHeaders(deviceUuid));
+    const headers = new Headers(await buildSgbDeviceHeaders(deviceUuid));
     headers.set("Content-Type", "application/json");
     const requestPath =
       source.method === "GET"

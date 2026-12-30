@@ -15,7 +15,7 @@ const DEFAULT_PRODUCT_API_URL = `${DEFAULT_SG_ADMIN_API_BASE_URL}/produk`;
 const DEFAULT_PRODUCT_PORTAL_BASE_URL = `${DEFAULT_SG_ADMIN_ORIGIN}/`;
 const DEFAULT_BANNER_API_URL = `${DEFAULT_SG_ADMIN_API_BASE_URL}/banner`;
 const DEFAULT_BANNER_DETAIL_API_URL = `${DEFAULT_SG_ADMIN_API_BASE_URL}/banner`;
-const DEFAULT_TIKTOK_VIDEO_API_URL = `${DEFAULT_SG_ADMIN_API_BASE_URL}/video-tiktok`;
+const DEFAULT_TIKTOK_VIDEO_API_URL = `${DEFAULT_SG_ADMIN_API_BASE_URL}/video-client-area`;
 const DEFAULT_BANNER_IMAGE_BASE_URL = `${DEFAULT_SG_ADMIN_ORIGIN}/storage/uploads/banner`;
 const DEFAULT_PENGHARGAAN_API_URL = `${DEFAULT_SG_ADMIN_API_BASE_URL}/penghargaan`;
 const DEFAULT_PENGHARGAAN_IMAGE_BASE_URL = `${DEFAULT_SG_ADMIN_ORIGIN}/storage/uploads/penghargaan-images`;
@@ -652,3 +652,9 @@ export function getMarketSignalAssetUrl(assetPath: string) {
     resolveAssetUrl(MARKET_SIGNAL_IMAGE_BASE_URL, assetPath),
   );
 }
+
+// Public reCAPTCHA Enterprise key for Client Area login (from the API guide).
+// The web domain must be registered for this key.
+export const PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY =
+  process.env.NEXT_PUBLIC_CLIENT_AREA_RECAPTCHA_ENTERPRISE_SITE_KEY?.trim() ||
+  "6LcC8-QtAAAAAIR4vZtYoWyRDwPi1ScJQPAffeqV";

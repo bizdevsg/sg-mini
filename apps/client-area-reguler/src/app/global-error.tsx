@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-import { ButtonLink } from "@/components/atoms/ButtonLink";
-import { FallbackPanel } from "@/components/organisms/FallbackPanel";
+import { ClientAreaRegulerButtonLink } from "@/components/atoms/ClientAreaRegulerButtonLink";
+import { ClientAreaRegulerFallbackPanel } from "@/components/organisms/ClientAreaRegulerFallbackPanel";
 import {
   getRouteFallbackCopy,
   resolveFallbackLocaleFromPathname,
@@ -37,7 +37,7 @@ export default function GlobalError({
 
         <main className="flex min-h-screen items-center justify-center px-5 py-16 sm:px-8">
           <div className="w-full max-w-5xl">
-            <FallbackPanel
+            <ClientAreaRegulerFallbackPanel
               badge={copy.badge}
               title={copy.title}
               description={copy.description}
@@ -56,9 +56,9 @@ export default function GlobalError({
                 </button>
               }
               secondaryAction={
-                <ButtonLink href={`/${locale}`} variant="dark">
+                <ClientAreaRegulerButtonLink href={`/${locale}`} variant="dark">
                   {copy.secondaryLabel}
-                </ButtonLink>
+                </ClientAreaRegulerButtonLink>
               }
             />
           </div>

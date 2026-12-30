@@ -63,14 +63,14 @@ export function AppPromoSection({ locale }: AppPromoSectionProps) {
               </div>
             </div>
 
-            <div className="order-1 relative w-full max-w-[17rem] shrink-0 sm:max-w-[19rem] md:order-2 md:max-w-[20rem] lg:max-w-[22rem]">
+            <div className="order-1 relative w-full max-w-[17rem] shrink-0 sm:max-w-[19rem] md:order-2 md:max-w-[20rem] lg:max-w-[24rem]">
               <Image
-                src="/assets/HP Solid-3.webp"
-                width={400}
-                height={520}
+                src="/assets/hp-sg-v2.webp"
+                width={850}
+                height={1080}
                 alt={messages.imageAlt}
                 sizes="(max-width: 640px) 272px, (max-width: 1024px) 320px, 384px"
-                className="mx-auto h-auto max-h-[18rem] w-full object-contain sm:max-h-[20rem] md:max-h-[24rem] lg:max-h-[26rem]"
+                className="mx-auto h-auto max-h-[20rem] w-auto object-contain sm:max-h-[22rem] md:max-h-[26rem] lg:max-h-[28rem]"
               />
             </div>
           </div>

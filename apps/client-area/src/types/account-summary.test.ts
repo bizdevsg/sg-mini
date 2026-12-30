@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  isOwnedLiveAccount,
+  liveAccountIds,
   parseAccountSummary,
   parseOpenPositions,
   parseSettledPositions,
@@ -171,5 +173,38 @@ describe("sessionHasAccountForMode", () => {
   it("does not block when the list has an unexpected shape", () => {
     assert.equal(sessionHasAccountForMode(null, "real"), true);
     assert.equal(sessionHasAccountForMode({ unexpected: true }, "real"), true);
+  });
+});
+
+describe("liveAccountIds / isOwnedLiveAccount", () => {
+  const accounts = [
+    { account: "XAAA0000001", type: "demo" },
+    { account: "XBBB0000002", type: "real" },
+    { account: "XCCC0000003", type: "Regular" },
+  ];
+
+  it("lists only the non-demo accounts", () => {
+    assert.deepEqual(liveAccountIds(accounts), ["XBBB0000002", "XCCC0000003"]);
+  });
+
+  it("returns nothing when the list has an unexpected shape", () => {
+    assert.deepEqual(liveAccountIds(null), []);
+    assert.deepEqual(liveAccountIds({ unexpected: true }), []);
+  });
+
+  it("accepts an account the user owns (ignoring surrounding spaces)", () => {
+    assert.equal(isOwnedLiveAccount(accounts, "XBBB0000002"), true);
+    assert.equal(isOwnedLiveAccount(accounts, " XCCC0000003 "), true);
+  });
+
+  it("rejects an account that is not the user's, a demo account, or an empty value", () => {
+    assert.equal(isOwnedLiveAccount(accounts, "XZZZ9999999"), false);
+    assert.equal(isOwnedLiveAccount(accounts, "XAAA0000001"), false);
+    assert.equal(isOwnedLiveAccount(accounts, "  "), false);
+    assert.equal(isOwnedLiveAccount(accounts, "xbbb0000002"), false);
+  });
+
+  it("never treats an unreadable session list as ownership", () => {
+    assert.equal(isOwnedLiveAccount(undefined, "XBBB0000002"), false);
   });
 });

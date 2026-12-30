@@ -6,7 +6,7 @@ import {
   generateClientAreaStaticParams,
   type ClientAreaSubpageProps,
 } from "@/app/[locales]/client-area/client-area-page.shared";
-import { ClientAreaTradePilotGuidePanel } from "@/components/organisms/ClientAreaTradePilotGuidePanel";
+import { ClientAreaRegulerTradePilotGuidePanel } from "@/components/organisms/ClientAreaRegulerTradePilotGuidePanel";
 import { getTradePilotGuidePageContent } from "@/locales";
 
 type ClientAreaTradePilotGuidePageProps = ClientAreaSubpageProps;
@@ -33,6 +33,6 @@ export default async function ClientAreaTradePilotGuidePage({
   const copy = getTradePilotGuidePageContent(locales);
 
   return (
-    <ClientAreaTradePilotGuidePanel copy={copy} />
+    <ClientAreaRegulerTradePilotGuidePanel copy={copy} />
   );
 }

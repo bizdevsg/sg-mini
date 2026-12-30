@@ -6,7 +6,7 @@ import {
   generateClientAreaStaticParams,
   type ClientAreaSubpageProps,
 } from "@/app/[locales]/client-area/client-area-page.shared";
-import { ClientAreaTradePilotPlaceholderPanel } from "@/components/organisms/ClientAreaTradePilotPlaceholderPanel";
+import { ClientAreaRegulerTradePilotPlaceholderPanel } from "@/components/organisms/ClientAreaRegulerTradePilotPlaceholderPanel";
 import { getMessages } from "@/locales";
 import { cookies } from "next/headers";
 import {
@@ -46,7 +46,7 @@ export default async function ClientAreaTradePilotPerformancePage({
     : "real";
 
   return (
-    <ClientAreaTradePilotPlaceholderPanel
+    <ClientAreaRegulerTradePilotPlaceholderPanel
       analysisHref={`/${locales}/client-area/trade-pilot/analisis`}
       dateLocale={locales === "id" ? "id-ID" : "en-US"}
       description={copy.description}

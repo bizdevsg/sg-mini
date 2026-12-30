@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { ClientAreaEbookCategoryDetailView } from "@/components/organisms/ClientAreaEbookCategoryDetailView";
+import { ClientAreaRegulerEbookCategoryDetailView } from "@/components/organisms/ClientAreaRegulerEbookCategoryDetailView";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaBreakingNews } from "@/lib/client-area-news";
 import { getEbookCategoryDetail } from "@/lib/ebook";
@@ -60,7 +60,7 @@ export default async function ClientAreaEbookCategoryPage({
   }
 
   return (
-    <ClientAreaEbookCategoryDetailView
+    <ClientAreaRegulerEbookCategoryDetailView
       breakingNews={breakingNews}
       categoryDetail={detail}
       locale={locales}

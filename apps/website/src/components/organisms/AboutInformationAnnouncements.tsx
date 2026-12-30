@@ -6,6 +6,7 @@ import { ResilientImage } from "@/components/atoms/ResilientImage";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { AboutInformationAnnouncementsEmptyState } from "@/components/molecules/AboutInformationAnnouncementsEmptyState";
+import { PaginationControls } from "@/components/molecules/PaginationControls";
 import type { PengumumanRecord } from "@/lib/pengumuman";
 import type { AppLocale } from "@/locales";
 import { ScrollReveal } from "../molecules/ScrollReveal";
@@ -20,10 +21,34 @@ type AboutInformationAnnouncementsProps = {
     emptyBody: string;
     close: string;
     defaultTitle: string;
+    previousPage: string;
+    nextPage: string;
   };
 };
 
 const MODAL_ANIMATION_DURATION_MS = 240;
+const ITEMS_PER_PAGE = 12;
+
+type PaginationItem = number | "...";
+
+function getVisiblePaginationItems(
+  currentPage: number,
+  totalPages: number,
+): PaginationItem[] {
+  if (totalPages <= 7) {
+    return Array.from({ length: totalPages }, (_, index) => index + 1);
+  }
+
+  if (currentPage <= 3) {
+    return [1, 2, 3, 4, "...", totalPages];
+  }
+
+  if (currentPage >= totalPages - 2) {
+    return [1, "...", totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+  }
+
+  return [1, "...", currentPage - 1, currentPage, currentPage + 1, "...", totalPages];
+}
 
 function formatDate(dateStr: string, locale: AppLocale) {
   try {
@@ -58,6 +83,20 @@ export function AboutInformationAnnouncements({
     null,
   );
   const [isModalVisible, setIsModalVisible] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = Math.max(1, Math.ceil(sortedItems.length / ITEMS_PER_PAGE));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const pageStartIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
+  const pagedItems = sortedItems.slice(
+    pageStartIndex,
+    pageStartIndex + ITEMS_PER_PAGE,
+  );
+  const paginationItems = getVisiblePaginationItems(safeCurrentPage, totalPages);
+
+  function goToPage(page: number) {
+    setCurrentPage(Math.min(Math.max(1, page), totalPages));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   function handleOpenItem(item: PengumumanRecord) {
     setSelectedItem(item);
@@ -128,8 +167,8 @@ export function AboutInformationAnnouncements({
   return (
     <>
       <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {sortedItems.map((item, index) => {
-          const isNew = index === 0;
+        {pagedItems.map((item, index) => {
+          const isNew = pageStartIndex + index === 0;
           const desktopRevealDelay = (index % 3) * 250;
           const title = item.judul?.trim() || labels.defaultTitle;
           const imageAlt = item.judul?.trim() || title;
@@ -231,6 +270,48 @@ export function AboutInformationAnnouncements({
           );
         })}
       </div>
+
+      {totalPages > 1 ? (
+        <div className="mt-10">
+          <PaginationControls
+            centerControls
+            previousLabel={labels.previousPage}
+            nextLabel={labels.nextPage}
+            currentPage={safeCurrentPage}
+            totalPages={totalPages}
+            onPrevious={() => goToPage(safeCurrentPage - 1)}
+            onNext={() => goToPage(safeCurrentPage + 1)}
+            centerContent={
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {paginationItems.map((item, index) =>
+                  item === "..." ? (
+                    <span
+                      key={`ellipsis-${safeCurrentPage}-${index}`}
+                      className="px-1 text-sm text-foreground/45"
+                    >
+                      ...
+                    </span>
+                  ) : (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => goToPage(item)}
+                      aria-current={item === safeCurrentPage ? "page" : undefined}
+                      className={`flex h-10 min-w-10 items-center justify-center rounded-full border px-3 text-sm transition-colors ${
+                        item === safeCurrentPage
+                          ? "border-yellow-500 bg-yellow-500 text-black"
+                          : "border-line text-foreground/78 hover:border-yellow-500/60 hover:text-yellow-400"
+                      }`}
+                    >
+                      {item}
+                    </button>
+                  ),
+                )}
+              </div>
+            }
+          />
+        </div>
+      ) : null}
 
       {selectedItem ? (
         <div

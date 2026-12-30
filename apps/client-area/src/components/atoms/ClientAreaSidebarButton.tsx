@@ -20,12 +20,13 @@ export function ClientAreaSidebarButton({
     <Link
       href={href}
       aria-current={isActive ? "page" : undefined}
-      className={`group relative flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-left transition-colors duration-200 ${isActive
-        ? "bg-linear-to-b from-[#ffa000] to-[#ffd814] text-black shadow-[0_4px_14px_rgba(255,160,0,0.25)]"
-        : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100"
-        }`}
+      className={`group relative flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-left transition-colors duration-200 ${
+        isActive
+          ? "bg-linear-to-b from-[#ffa000] to-[#ffd814] text-black shadow-[0_4px_14px_rgba(255,160,0,0.25)]"
+          : "text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100"
+      }`}
     >
-      <span className="flex h-6 w-7 shrink-0 items-center justify-center">
+      <span className="flex h-4 w-4 shrink-0 items-center justify-center">
         <Image
           src={isActive ? icon.active : icon.inactive}
           alt=""

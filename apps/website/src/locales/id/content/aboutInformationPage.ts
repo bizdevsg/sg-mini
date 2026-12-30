@@ -75,7 +75,10 @@ export const idAboutInformationPage: AppMessages["aboutInformationPage"] = {
     emptyBody: "Silakan kunjungi kembali halaman ini nanti.",
     close: "Tutup modal",
     defaultTitle: "Pengumuman PT. Solid Gold Berjangka",
+    previousPage: "Sebelumnya",
+    nextPage: "Berikutnya",
   },
+  breakingNewsLabel: "Breaking News",
   commitments: {
     title: "Komitmen yang dijaga perusahaan",
     items: [

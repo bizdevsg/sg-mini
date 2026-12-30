@@ -32,8 +32,8 @@ type RevealSensitiveProfileResult =
 
 async function verifyPasswordAgainstSgb(email: string, password: string) {
   const deviceUuid = await getOrCreateSgbDeviceUuid();
-  const deviceHeaders = buildSgbDeviceHeaders(deviceUuid);
-  const deviceBodyFields = buildSgbDeviceBodyFields(deviceUuid);
+  const deviceHeaders = await buildSgbDeviceHeaders(deviceUuid);
+  const deviceBodyFields = await buildSgbDeviceBodyFields(deviceUuid);
 
   try {
     // Reuses the already-allowlisted login endpoint purely to check the
@@ -44,7 +44,7 @@ async function verifyPasswordAgainstSgb(email: string, password: string) {
     await callSgbApi<{ token?: string }>({
       method: "POST",
       host: "sso",
-      path: "/sso/login/v1",
+      path: "/sso/login/v2",
       flavor: SGB_FLAVOR,
       mode: "normal",
       deviceHeaders,

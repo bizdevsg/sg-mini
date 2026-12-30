@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { ClientAreaMarketSignalDetailPanel } from "@/components/organisms/ClientAreaMarketSignalDetailPanel";
+import { ClientAreaRegulerMarketSignalDetailPanel } from "@/components/organisms/ClientAreaRegulerMarketSignalDetailPanel";
 import { requireClientAreaSession } from "@/lib/client-area-auth";
 import { getClientAreaNewsContent } from "@/lib/client-area-news";
 import { buildPrivateMetadata } from "@/lib/metadata";
@@ -91,7 +91,7 @@ export default async function ClientAreaMarketSignalDetailPage({
   );
 
   return (
-    <ClientAreaMarketSignalDetailPanel
+    <ClientAreaRegulerMarketSignalDetailPanel
       backLabel={backLabel}
       historySignals={historySignals}
       item={item}
