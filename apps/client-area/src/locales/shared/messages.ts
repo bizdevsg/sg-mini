@@ -1131,6 +1131,10 @@ export type AppMessages = {
       };
       stepsTitle: string;
       steps: string[];
+      registrationNeedsLive: string;
+      registrationNeedsLiveTitle: string;
+      registrationOpenLive: string;
+      registrationLater: string;
       registrationDescription: string;
       registrationLabel: string;
       registration: {

@@ -1248,6 +1248,10 @@ export const enClientArea: AppMessages["clientArea"] = {
         "Join SOLID Circle to invite friends and track referral activity in one place.",
     },
     stepsTitle: "How to Join the SOLID Circle Referral Program",
+    registrationNeedsLive: "Your account is still a demo. Referral registration requires a live account.",
+    registrationNeedsLiveTitle: "A live account is required",
+    registrationOpenLive: "Download the app to open a live account",
+    registrationLater: "Maybe later",
     registrationDescription:
       "Join the Referral Program and start sharing your link to earn benefits. Register now and make the most of opportunities through the SG Solid Referral Program.",
     registrationLabel: "Register Now",

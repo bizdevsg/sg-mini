@@ -39,7 +39,7 @@ export function ClientAreaReferralRegistration({
 
   return (
     <div className="space-y-8 sm:space-y-10">
-      <div className="flex items-start">
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-0">
         <Link
           href={resolveLocalizedHref(
             locale,

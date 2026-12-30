@@ -17,6 +17,10 @@ import { EMPTY_CLIENT_AREA_PROFILE } from "@/components/organisms/client-area-ac
 import { useClientAreaProfile } from "@/components/providers/ClientAreaProfileProvider";
 import { useCustomerProfile } from "@/hooks/useCustomerProfile";
 import { getMessages, type AppLocale } from "@/locales";
+import {
+  getModalAnimationClasses,
+  useModalPresence,
+} from "@/hooks/useModalPresence";
 
 type ClientAreaAccountProfilePanelProps = {
   locale: AppLocale;
@@ -119,11 +123,33 @@ function SensitiveProfileDetail({
 
 function SensitiveProfilePasswordModal({
   field,
+  ...props
+}: Omit<SensitiveProfilePasswordModalProps, "field"> & {
+  field: SensitiveProfilePasswordModalProps["field"] | null;
+}) {
+  const { shouldRender, isClosing } = useModalPresence(props.isOpen);
+  const [shownField, setShownField] = useState(field);
+
+  if (field && field !== shownField) setShownField(field);
+
+  return shouldRender && shownField ? (
+    <SensitiveProfilePasswordForm
+      {...props}
+      field={shownField}
+      isClosing={isClosing}
+    />
+  ) : null;
+}
+
+function SensitiveProfilePasswordForm({
+  field,
+  isClosing,
   isOpen,
   locale,
   onClose,
   onSuccess,
-}: SensitiveProfilePasswordModalProps) {
+}: SensitiveProfilePasswordModalProps & { isClosing: boolean }) {
+  const animation = getModalAnimationClasses(isClosing);
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -151,10 +177,6 @@ function SensitiveProfilePasswordModal({
     };
   }, [isOpen, isPending, onClose]);
 
-  if (!isOpen) {
-    return null;
-  }
-
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
@@ -180,7 +202,7 @@ function SensitiveProfilePasswordModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 py-6 backdrop-blur-sm"
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 py-6 backdrop-blur-sm ${animation.overlay}`}
       role="presentation"
       onClick={isPending ? undefined : onClose}
     >
@@ -188,7 +210,7 @@ function SensitiveProfilePasswordModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="sensitive-profile-modal-title"
-        className="w-full max-w-md rounded-2xl border border-white/10 bg-[#151515] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
+        className={`w-full max-w-md rounded-2xl border border-white/10 bg-[#151515] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.6)] ${animation.panel}`}
         onSubmit={handleSubmit}
         onClick={(event) => event.stopPropagation()}
       >
@@ -294,11 +316,16 @@ function ProfileSection({
         </span>
       </button>
 
-      {isOpen ? (
-        <dl className="grid grid-cols-1 gap-3 border-t border-white/5 px-5 py-6 sm:grid-cols-2">
-          {children}
-        </dl>
-      ) : null}
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+        inert={!isOpen}
+      >
+        <div className="overflow-hidden">
+          <dl className="grid grid-cols-1 gap-3 border-t border-white/5 px-5 py-6 sm:grid-cols-2">
+            {children}
+          </dl>
+        </div>
+      </div>
     </section>
   );
 }
@@ -637,10 +664,9 @@ export function ClientAreaAccountProfilePanel({
 
       </div>
 
-      {pendingSensitiveField ? (
         <SensitiveProfilePasswordModal
           field={pendingSensitiveField}
-          isOpen
+          isOpen={pendingSensitiveField !== null}
           locale={locale}
           onClose={() => setPendingSensitiveField(null)}
           onSuccess={(data) => {
@@ -650,7 +676,6 @@ export function ClientAreaAccountProfilePanel({
             }));
           }}
         />
-      ) : null}
     </section>
   );
 }

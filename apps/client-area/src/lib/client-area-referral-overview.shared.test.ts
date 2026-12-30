@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+  DEFAULT_REFERRAL_FILTERS,
   DUMMY_REFERRAL_LEADS,
   countReferralLeadsByStatus,
   fillReferralTemplate,
@@ -78,27 +79,31 @@ describe("filterReferralClients", () => {
     client("b", "Budi Santoso", "2026-03-10T10:00:00+07:00"),
   ];
 
+  const ids = (rows: { id: string }[]) => rows.map((item) => item.id);
+
   it("sorts by registration date in both directions", () => {
-    assert.deepEqual(
-      filterReferralClients(clients, "", true).map((item) => item.id),
-      ["b", "a"],
-    );
-    assert.deepEqual(
-      filterReferralClients(clients, "", false).map((item) => item.id),
-      ["a", "b"],
-    );
+    const oldest = { ...DEFAULT_REFERRAL_FILTERS, sort: "oldest" as const };
+
+    assert.deepEqual(ids(filterReferralClients(clients, "")), ["b", "a"]);
+    assert.deepEqual(ids(filterReferralClients(clients, "", oldest)), ["a", "b"]);
   });
 
   it("searches name, email and phone case-insensitively", () => {
-    assert.deepEqual(
-      filterReferralClients(clients, "  BUDI ", true).map((item) => item.id),
-      ["b"],
-    );
-    assert.deepEqual(
-      filterReferralClients(clients, "a••••@mail", true).map((item) => item.id),
-      ["a"],
-    );
-    assert.equal(filterReferralClients(clients, "zzz", true).length, 0);
+    assert.deepEqual(ids(filterReferralClients(clients, "  BUDI ")), ["b"]);
+    assert.deepEqual(ids(filterReferralClients(clients, "a••••@mail")), ["a"]);
+    assert.equal(filterReferralClients(clients, "zzz").length, 0);
+  });
+
+  it("filters by validation and an inclusive WIB date range", () => {
+    const valid = { ...DEFAULT_REFERRAL_FILTERS, validation: "valid" as const };
+    const oneDay = {
+      ...DEFAULT_REFERRAL_FILTERS,
+      from: "2026-03-10",
+      to: "2026-03-10",
+    };
+
+    assert.equal(filterReferralClients(clients, "", valid).length, 0);
+    assert.deepEqual(ids(filterReferralClients(clients, "", oneDay)), ["b"]);
   });
 });
 
@@ -109,16 +114,14 @@ describe("filterReferralLeads and counts", () => {
     lead("c", "Citra", "no_deposit", "2026-03-10T10:00:00+07:00"),
   ];
 
-  it("filters by status and query", () => {
-    assert.deepEqual(
-      filterReferralLeads(leads, "", "no_deposit", true).map((item) => item.id),
-      ["c", "a"],
-    );
-    assert.deepEqual(
-      filterReferralLeads(leads, "ayu", "all", true).map((item) => item.id),
-      ["a"],
-    );
-    assert.equal(filterReferralLeads(leads, "ayu", "awaiting_kyc", true).length, 0);
+  it("filters by status, account type and query", () => {
+    const ids = (rows: { id: string }[]) => rows.map((item) => item.id);
+    const demo = { ...DEFAULT_REFERRAL_FILTERS, accountType: "demo" as const };
+
+    assert.deepEqual(ids(filterReferralLeads(leads, "", "no_deposit")), ["c", "a"]);
+    assert.deepEqual(ids(filterReferralLeads(leads, "ayu", "all")), ["a"]);
+    assert.equal(filterReferralLeads(leads, "ayu", "awaiting_kyc").length, 0);
+    assert.equal(filterReferralLeads(leads, "", "all", demo).length, 0);
   });
 
   it("counts every status, including zeros", () => {

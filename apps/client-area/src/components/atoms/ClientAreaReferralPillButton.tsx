@@ -15,8 +15,8 @@ const BASE_CLASS_NAMES =
 
 const VARIANT_CLASS_NAMES = {
   chip: {
-    active: "rounded-full border border-yellow-500/40 bg-yellow-500/10 px-4 py-1.5 text-sm text-yellow-400",
-    idle: "rounded-full border border-white/15 px-4 py-1.5 text-sm text-zinc-200 hover:border-yellow-500/40 hover:text-yellow-300",
+    active: "justify-center rounded-full border border-yellow-500/40 bg-yellow-500/10 px-3 py-2 text-xs text-yellow-400 sm:px-4 sm:py-1.5 sm:text-sm",
+    idle: "justify-center rounded-full border border-white/15 px-3 py-2 text-xs text-zinc-200 hover:border-yellow-500/40 hover:text-yellow-300 sm:px-4 sm:py-1.5 sm:text-sm",
   },
   tab: {
     active: "rounded-xl bg-yellow-400 px-6 py-3 text-base text-black",

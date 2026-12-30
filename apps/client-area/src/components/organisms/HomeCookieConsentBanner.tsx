@@ -177,11 +177,11 @@ export function HomeCookieConsentBanner({
                   />
                 </button>
 
-                {isLocaleMenuOpen ? (
                   <div
+                    inert={!isLocaleMenuOpen}
                     role="listbox"
                     aria-label={messages.navbar.switchLocaleLabel}
-                    className="absolute right-0 mt-2 min-w-[180px] w-fit rounded-2xl border border-white/10 bg-[#1E1E1E]/95 p-2 shadow-[0_20px_48px_rgba(0,0,0,.4)] backdrop-blur-xl"
+                    className={`absolute right-0 mt-2 min-w-[180px] w-fit origin-top-right rounded-2xl border border-white/10 bg-[#1E1E1E]/95 p-2 shadow-[0_20px_48px_rgba(0,0,0,.4)] backdrop-blur-xl transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none ${isLocaleMenuOpen ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-1 scale-95 opacity-0"}`}
                   >
                     {localeOptions.map((option) => (
                       <button
@@ -213,7 +213,6 @@ export function HomeCookieConsentBanner({
                       </button>
                     ))}
                   </div>
-                ) : null}
               </div>
 
               <div className="flex min-w-0 flex-col gap-6 sm:gap-8 lg:flex-row lg:items-end lg:justify-between">

@@ -51,6 +51,41 @@ export const REFERRAL_LEAD_STATUSES: ReferralLeadStatus[] = [
 
 export const REFERRAL_OVERVIEW_PAGE_SIZE = 10;
 
+export type ReferralSort =
+  | "newest"
+  | "oldest"
+  | "name"
+  | "last_transaction"
+  | "accounts"
+  | "lot";
+
+export const REFERRAL_CLIENT_SORTS: ReferralSort[] = [
+  "newest",
+  "oldest",
+  "name",
+  "last_transaction",
+  "accounts",
+  "lot",
+];
+export const REFERRAL_LEAD_SORTS: ReferralSort[] = ["newest", "oldest", "name"];
+
+export type ReferralFilters = {
+  accountType: ReferralLead["accountType"] | "all";
+  /** Registration date range, "yyyy-mm-dd" in Asia/Jakarta; "" = open. */
+  from: string;
+  sort: ReferralSort;
+  to: string;
+  validation: "all" | "valid" | "pending";
+};
+
+export const DEFAULT_REFERRAL_FILTERS: ReferralFilters = {
+  accountType: "all",
+  from: "",
+  sort: "newest",
+  to: "",
+  validation: "all",
+};
+
 /** Derives the per-client totals from the transactions, so they cannot drift. */
 function withTransactionTotals(
   client: Omit<ReferralClient, "lastTransactionAt" | "totalLotSide">,
@@ -234,7 +269,21 @@ export type ReferralOverviewCopy = {
   sampleBadge: string;
   searchLabel: string;
   searchPlaceholder: string;
-  sort: { newest: string; oldest: string; toggle: string };
+  filters: {
+    accountType: string;
+    all: string;
+    apply: string;
+    button: string;
+    close: string;
+    from: string;
+    pending: string;
+    reset: string;
+    sort: string;
+    sortOptions: Record<ReferralSort, string>;
+    to: string;
+    valid: string;
+    validation: string;
+  };
   subtitle: string;
   tabs: { clients: string; leads: string };
   title: string;
@@ -324,10 +373,27 @@ const COPY: Record<AppLocale, ReferralOverviewCopy> = {
     sampleBadge: "Data contoh",
     searchLabel: "Cari",
     searchPlaceholder: "Cari nama, email, atau no. akun",
-    sort: {
-      newest: "Terbaru lebih dulu",
-      oldest: "Terlama lebih dulu",
-      toggle: "Tanggal registrasi",
+    filters: {
+      accountType: "Jenis akun",
+      all: "Semua",
+      apply: "Tampilkan hasil",
+      button: "Filter",
+      close: "Tutup",
+      from: "Registrasi dari",
+      pending: "Belum tervalidasi",
+      reset: "Reset filter",
+      sort: "Urutkan",
+      sortOptions: {
+        accounts: "Akun terbanyak",
+        last_transaction: "Transaksi terakhir",
+        lot: "Lot side tertinggi",
+        name: "Nama A-Z",
+        newest: "Terbaru daftar",
+        oldest: "Terlama daftar",
+      },
+      to: "Registrasi sampai",
+      valid: "Tervalidasi",
+      validation: "Validasi",
     },
     subtitle: "Pantau klien dan prospek dari referral Anda.",
     tabs: { clients: "Klien", leads: "Leads" },
@@ -416,10 +482,27 @@ const COPY: Record<AppLocale, ReferralOverviewCopy> = {
     sampleBadge: "Sample data",
     searchLabel: "Search",
     searchPlaceholder: "Search name, email or account no.",
-    sort: {
-      newest: "Newest first",
-      oldest: "Oldest first",
-      toggle: "Registration date",
+    filters: {
+      accountType: "Account type",
+      all: "All",
+      apply: "Show results",
+      button: "Filter",
+      close: "Close",
+      from: "Registered from",
+      pending: "Not validated",
+      reset: "Reset filters",
+      sort: "Sort by",
+      sortOptions: {
+        accounts: "Most accounts",
+        last_transaction: "Last transaction",
+        lot: "Highest lot side",
+        name: "Name A-Z",
+        newest: "Newest registered",
+        oldest: "Oldest registered",
+      },
+      to: "Registered until",
+      valid: "Validated",
+      validation: "Validation",
     },
     subtitle: "Track the clients and prospects from your referral.",
     tabs: { clients: "Clients", leads: "Leads" },
@@ -473,41 +556,75 @@ function matchesQuery(query: string, ...fields: string[]) {
   return !normalized || fields.join(" ").toLowerCase().includes(normalized);
 }
 
-function byRegisteredAt<T extends { registeredAt: string }>(newestFirst: boolean) {
-  return (left: T, right: T) => {
-    const diff =
-      new Date(left.registeredAt).getTime() -
-      new Date(right.registeredAt).getTime();
+function isWithinRange(iso: string, { from, to }: ReferralFilters) {
+  if (!from && !to) return true;
 
-    return newestFirst ? -diff : diff;
-  };
+  const time = Date.parse(iso);
+
+  if (Number.isNaN(time)) return false;
+
+  const day = new Date(time + JAKARTA_OFFSET_MS).toISOString().slice(0, 10);
+
+  return (!from || day >= from) && (!to || day <= to);
 }
+
+function timeOf(iso: string) {
+  return Date.parse(iso) || 0;
+}
+
+type SortableRow = {
+  lastTransactionAt?: string;
+  name: string;
+  registeredAt: string;
+  totalAccounts?: number;
+  totalLotSide?: number;
+};
+
+const COMPARATORS: Record<
+  ReferralSort,
+  (left: SortableRow, right: SortableRow) => number
+> = {
+  accounts: (a, b) => (b.totalAccounts ?? 0) - (a.totalAccounts ?? 0),
+  last_transaction: (a, b) =>
+    timeOf(b.lastTransactionAt ?? "") - timeOf(a.lastTransactionAt ?? ""),
+  lot: (a, b) => (b.totalLotSide ?? 0) - (a.totalLotSide ?? 0),
+  name: (a, b) => a.name.localeCompare(b.name, "id"),
+  newest: (a, b) => timeOf(b.registeredAt) - timeOf(a.registeredAt),
+  oldest: (a, b) => timeOf(a.registeredAt) - timeOf(b.registeredAt),
+};
 
 export function filterReferralClients(
   clients: ReferralClient[],
   query: string,
-  newestFirst: boolean,
+  filters: ReferralFilters = DEFAULT_REFERRAL_FILTERS,
 ) {
   return clients
-    .filter((client) =>
-      matchesQuery(query, client.name, client.email, client.phone),
+    .filter(
+      (client) =>
+        (filters.validation === "all" ||
+          client.isValidated === (filters.validation === "valid")) &&
+        isWithinRange(client.registeredAt, filters) &&
+        matchesQuery(query, client.name, client.email, client.phone),
     )
-    .sort(byRegisteredAt(newestFirst));
+    .sort(COMPARATORS[filters.sort]);
 }
 
 export function filterReferralLeads(
   leads: ReferralLead[],
   query: string,
   status: ReferralLeadStatusFilter,
-  newestFirst: boolean,
+  filters: ReferralFilters = DEFAULT_REFERRAL_FILTERS,
 ) {
   return leads
     .filter(
       (lead) =>
         (status === "all" || lead.status === status) &&
+        (filters.accountType === "all" ||
+          lead.accountType === filters.accountType) &&
+        isWithinRange(lead.registeredAt, filters) &&
         matchesQuery(query, lead.name, lead.email, lead.phone),
     )
-    .sort(byRegisteredAt(newestFirst));
+    .sort(COMPARATORS[filters.sort]);
 }
 
 export function countReferralLeadsByStatus(leads: ReferralLead[]) {

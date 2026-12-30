@@ -23,7 +23,7 @@ export function ClientAreaReferralSidePanel({
         <div className="mt-4 space-y-3">
           {copy.faq.items.map((item, index) => (
             <details
-              className="group rounded-2xl border border-white/10 bg-zinc-800/50 p-4"
+              className="animated-details group rounded-2xl border border-white/10 bg-zinc-800/50 p-4"
               key={item.question}
               name="referral-faq"
               open={index === 0}

@@ -37,7 +37,7 @@ export function ClientAreaReferralLeadsTable({
     <div className="space-y-5">
       <div
         aria-label={copy.leads.filterLabel}
-        className="flex flex-wrap gap-3"
+        className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3"
         role="group"
       >
         {FILTERS.map((filter) => (
