@@ -52,8 +52,7 @@ export function ClientAreaRegulerTransactionsPanel({
   transactionFilter,
   transactionHistory,
 }: ClientAreaRegulerTransactionsPanelProps) {
-  const [activeTab, setActiveTab] =
-    useState<ClientAreaTransactionTab>("open");
+  const [activeTab, setActiveTab] = useState<ClientAreaTransactionTab>("open");
   const transactionMessages = getMessages(locale).clientArea.marketTransactions;
   const labels = transactionMessages.panel;
 
@@ -84,12 +83,12 @@ export function ClientAreaRegulerTransactionsPanel({
             <div className="space-y-3">
               {positionsStatus === "ready"
                 ? positions.map((item) => (
-                  <ClientAreaRegulerTransactionRow
-                    key={item.id}
-                    item={item}
-                    locale={locale}
-                  />
-                ))
+                    <ClientAreaRegulerTransactionRow
+                      key={item.id}
+                      item={item}
+                      locale={locale}
+                    />
+                  ))
                 : null}
 
               {positionsStatus === "ready" && positions.length === 0 ? (
@@ -101,7 +100,9 @@ export function ClientAreaRegulerTransactionsPanel({
                   }
                   imageAlt={labels.emptyImageAlt}
                   message={labels.positionsEmpty}
-                  onAction={transactionFilter ? onShowAllTransactions : undefined}
+                  onAction={
+                    transactionFilter ? onShowAllTransactions : undefined
+                  }
                   title={labels.emptyTitle}
                 />
               ) : null}
@@ -150,12 +151,12 @@ export function ClientAreaRegulerTransactionsPanel({
 
             {historyStatus === "ready"
               ? transactionHistory.map((item) => (
-                <ClientAreaRegulerTradeHistoryRow
-                  key={item.id}
-                  item={item}
-                  locale={locale}
-                />
-              ))
+                  <ClientAreaRegulerTradeHistoryRow
+                    key={item.id}
+                    item={item}
+                    locale={locale}
+                  />
+                ))
               : null}
 
             {historyStatus === "ready" && transactionHistory.length === 0 ? (

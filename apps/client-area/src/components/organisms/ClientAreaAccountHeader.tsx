@@ -29,7 +29,7 @@ export function ClientAreaAccountHeader({
     <header className="overflow-hidden rounded-[28px] border border-yellow-600/40 bg-[#0a0a0c] bg-[url('/assets/BALANCE-CARD-HOME-DESKTOP.webp')] bg-cover bg-center shadow-xl shadow-black/35">
       <div className="flex flex-col gap-5 p-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-4 sm:gap-5">
-          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-yellow-400 sm:h-24 sm:w-24">
+          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-yellow-400 border border-yellow-600 sm:h-24 sm:w-24">
             {photoUrl ? (
               <img
                 src={photoUrl}
@@ -39,19 +39,13 @@ export function ClientAreaAccountHeader({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="grid h-full w-full place-items-center">
+              <div className="grid h-full w-full place-items-center ">
                 <UserRound
                   aria-hidden="true"
                   className="h-10 w-10 text-yellow-900"
                 />
               </div>
             )}
-            <span
-              aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 grid h-6 place-items-center bg-black/55 text-white"
-            >
-              <Camera className="h-4 w-4" />
-            </span>
           </div>
 
           <div className="min-w-0">

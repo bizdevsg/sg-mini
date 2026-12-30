@@ -16,7 +16,11 @@ export function ClientAreaRegulerAccountReferralView({
   locale,
 }: ClientAreaRegulerAccountReferralViewProps) {
   return (
-    <ClientAreaRegulerShell activeTab="account" breakingNews={breakingNews} locale={locale}>
+    <ClientAreaRegulerShell
+      activeTab="account"
+      breakingNews={breakingNews}
+      locale={locale}
+    >
       <div className="space-y-6">
         <ClientAreaRegulerAccountHeader locale={locale} />
         <ClientAreaRegulerAccountReferralPanel locale={locale} />

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import { useClientAreaProfile } from "@/components/providers/ClientAreaRegulerProfileProvider";
@@ -58,7 +57,10 @@ export function ClientAreaRegulerAccountHeader({
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-yellow-500/25 bg-yellow-500/10 px-3 py-1 text-xs font-semibold text-yellow-400">
-                <FontAwesomeIcon icon={["fas", "lock"]} className="text-[10px]" />
+                <FontAwesomeIcon
+                  icon={["fas", "lock"]}
+                  className="text-[10px]"
+                />
                 {accountPage.viewOnly.badge}
               </span>
             </div>

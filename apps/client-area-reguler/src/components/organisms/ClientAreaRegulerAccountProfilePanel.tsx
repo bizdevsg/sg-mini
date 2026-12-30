@@ -318,12 +318,14 @@ export function ClientAreaRegulerAccountProfilePanel({
       ? profileState.profile.details
       : EMPTY_CLIENT_AREA_PROFILE;
   const accountHref = resolveLocalizedHref(locale, "/client-area/account");
-  const [openSection, setOpenSection] =
-    useState<ProfileSectionId | null>("personal");
+  const [openSection, setOpenSection] = useState<ProfileSectionId | null>(
+    "personal",
+  );
   const [pendingSensitiveField, setPendingSensitiveField] =
     useState<SensitiveProfileField | null>(null);
-  const [sensitiveData, setSensitiveData] =
-    useState<Partial<SensitiveProfileData>>({});
+  const [sensitiveData, setSensitiveData] = useState<
+    Partial<SensitiveProfileData>
+  >({});
 
   useEffect(() => {
     if (Object.keys(sensitiveData).length === 0) {
@@ -634,7 +636,6 @@ export function ClientAreaRegulerAccountProfilePanel({
             value={profile.wealth.bankAccount}
           />
         </ProfileSection>
-
       </div>
 
       {pendingSensitiveField ? (
