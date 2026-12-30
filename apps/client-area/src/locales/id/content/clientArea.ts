@@ -1233,9 +1233,9 @@ export const idClientArea: AppMessages["clientArea"] = {
         "Bergabung dengan SOLID Circle untuk mengundang teman dan memantau aktivitas referral dalam satu tempat.",
     },
     stepsTitle: "Cara Bergabung Program Referral SOLID Circle",
-    registrationNeedsLive: "Akun Anda masih demo. Pendaftaran referral hanya untuk akun live.",
-    registrationNeedsLiveTitle: "Butuh akun live",
-    registrationOpenLive: "Download aplikasi untuk buka akun live",
+    registrationNeedsLive: "Program referral khusus untuk nasabah dengan akun live.",
+    registrationNeedsLiveTitle: "Mohon maaf, belum bisa daftar",
+    registrationOpenLive: "Yuk, buka akun live lewat aplikasi Solid Gold",
     registrationLater: "Nanti saja",
     registrationDescription:
       "Segera bergabung dengan Program Referral dan mulai bagikan link Anda untuk mendapatkan keuntungan. Daftarkan diri Anda sekarang dan maksimalkan peluang melalui Program Referral Solid Gold Berjangka.",

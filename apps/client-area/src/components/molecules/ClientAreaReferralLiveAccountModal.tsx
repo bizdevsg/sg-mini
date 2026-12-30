@@ -74,7 +74,7 @@ export function ClientAreaReferralLiveAccountModal({
           />
         </div>
         <button
-          className="w-full py-2 text-sm font-semibold text-zinc-400 hover:text-yellow-300"
+          className="w-full py-2 text-sm font-semibold text-zinc-400 hover:text-yellow-300 cursor-pointer"
           onClick={close}
           type="button"
         >
