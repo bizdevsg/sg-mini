@@ -23,6 +23,19 @@ function normalizeTransactionSymbol(value: string) {
   return value.trim().toUpperCase().replace(/_BBJ$/, "");
 }
 
+// Urut per produk (A-Z), lalu yang terbaru di atas. Tanggal dari API berbentuk
+// "YYYY-MM-DD ...", jadi cukup dibandingkan sebagai teks.
+function compareByProductThenDate(
+  leftProduct: string,
+  leftDate: string,
+  rightProduct: string,
+  rightDate: string,
+) {
+  return (
+    leftProduct.localeCompare(rightProduct) || rightDate.localeCompare(leftDate)
+  );
+}
+
 export function ClientAreaTransactionsView({
   filterSymbol = null,
   listOnly = false,
@@ -38,7 +51,16 @@ export function ClientAreaTransactionsView({
   const allPositions = useMemo(
     () =>
       state.status === "ready"
-        ? state.positions.map((position) => toPositionItem(position, locale))
+        ? state.positions
+            .toSorted((left, right) =>
+              compareByProductThenDate(
+                left.productName,
+                `${left.orderDate ?? ""} ${left.time ?? ""}`,
+                right.productName,
+                `${right.orderDate ?? ""} ${right.time ?? ""}`,
+              ),
+            )
+            .map((position) => toPositionItem(position, locale))
         : [],
     [locale, state],
   );
@@ -86,9 +108,18 @@ export function ClientAreaTransactionsView({
       ]),
     );
 
-    const items = historyState.items.map((card) =>
-      toTradeHistoryItem(card, settledById.get(card.id), locale),
-    );
+    const items = historyState.items
+      .toSorted((left, right) =>
+        compareByProductThenDate(
+          left.product,
+          left.executedAt ?? "",
+          right.product,
+          right.executedAt ?? "",
+        ),
+      )
+      .map((card) =>
+        toTradeHistoryItem(card, settledById.get(card.id), locale),
+      );
 
     return normalizedFilter
       ? items.filter(

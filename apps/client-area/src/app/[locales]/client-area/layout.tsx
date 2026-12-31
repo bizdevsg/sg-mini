@@ -78,7 +78,7 @@ export default async function ClientAreaLayout({
         initialAccountMode={initialAccountMode}
         persistOnMount={false}
       >
-        <div className="flex min-h-dvh flex-col bg-black">
+        <div className="flex min-h-lvh flex-col bg-black">
           <div className="flex min-h-0 flex-1">{children}</div>
           {disclaimer}
         </div>

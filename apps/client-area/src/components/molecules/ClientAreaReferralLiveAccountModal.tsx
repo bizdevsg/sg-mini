@@ -49,12 +49,15 @@ export function ClientAreaReferralLiveAccountModal({
         >
           {copy.registrationNeedsLiveTitle}
         </h3>
+
         <p className="text-sm leading-relaxed text-zinc-300">
           {copy.registrationNeedsLive}
         </p>
+
         <p className="pt-1 text-sm font-semibold text-yellow-300">
           {copy.registrationOpenLive}
         </p>
+
         <div className="grid grid-cols-2 gap-3">
           <StoreBadgeLink
             alt={appPromo.googlePlayAlt}
@@ -64,6 +67,7 @@ export function ClientAreaReferralLiveAccountModal({
             imageSrc="/assets/gp-button.webp"
             sizes="12rem"
           />
+
           <StoreBadgeLink
             alt={appPromo.appStoreAlt}
             className="inline-flex"
@@ -73,6 +77,7 @@ export function ClientAreaReferralLiveAccountModal({
             sizes="12rem"
           />
         </div>
+
         <button
           className="w-full py-2 text-sm font-semibold text-zinc-400 hover:text-yellow-300 cursor-pointer"
           onClick={close}
