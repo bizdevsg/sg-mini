@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useRef } from "react";
 
 import { ButtonLink } from "@/components/atoms/ButtonLink";
+import { ClientAreaReferralLiveAccountModal } from "@/components/molecules/ClientAreaReferralLiveAccountModal";
 import { ClientAreaReferralUplineForm } from "@/components/organisms/ClientAreaReferralUplineForm";
+import { useReferralAccounts } from "@/hooks/useReferralAccounts";
 import { resolveLocalizedHref } from "@/components/organisms/client-area.shared";
 import { CLIENT_AREA_REFERRAL_DASHBOARD_PREVIEW } from "@/lib/client-area-features";
 import { getReferralDashboardCopy } from "@/lib/client-area-referral-dashboard.shared";
@@ -19,6 +22,12 @@ export function ClientAreaReferralProgramInfo({
   showDashboardLink?: boolean;
 }) {
   const { referralPage } = getMessages(locale).clientArea;
+  const accounts = useReferralAccounts();
+  const liveAccountModalRef = useRef<HTMLDialogElement>(null);
+  // A demo-only customer has no live account and cannot register. If the
+  // account list fails to load, the registration page shows its own error.
+  const noLiveAccount =
+    accounts.status === "ready" && accounts.accounts.length === 0;
   const termsUrl = `${PUBLIC_WEBSITE_URL.replace(/\/+$/, "")}/${locale}/syarat-dan-ketentuan`;
 
   return (
@@ -54,15 +63,27 @@ export function ClientAreaReferralProgramInfo({
             {referralPage.registrationDescription}
           </p>
           <div className="w-full max-w-xs">
-            <ButtonLink
-              href={resolveLocalizedHref(
-                locale,
-                "/client-area/account/kode-referal/daftar",
-              )}
-              className="w-full"
-            >
-              {referralPage.registrationLabel}
-            </ButtonLink>
+            {accounts.status === "loading" || noLiveAccount ? (
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                disabled={accounts.status === "loading"}
+                onClick={() => liveAccountModalRef.current?.showModal()}
+                className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full border border-[#f4cf73]/70 bg-linear-to-b from-[#FF9600] to-[#FFDE00] px-7 text-sm font-semibold text-[#1b1307] transition hover:brightness-105 disabled:cursor-wait disabled:opacity-60"
+              >
+                {referralPage.registrationLabel}
+              </button>
+            ) : (
+              <ButtonLink
+                href={resolveLocalizedHref(
+                  locale,
+                  "/client-area/account/kode-referal/daftar",
+                )}
+                className="w-full"
+              >
+                {referralPage.registrationLabel}
+              </ButtonLink>
+            )}
             {/* Preview only: dummy dashboard, skips live-account/approval. */}
             {showDashboardLink && CLIENT_AREA_REFERRAL_DASHBOARD_PREVIEW ? (
               <Link
@@ -79,6 +100,12 @@ export function ClientAreaReferralProgramInfo({
           </div>
         </div>
       </section>
+
+      <ClientAreaReferralLiveAccountModal
+        copy={referralPage}
+        dialogRef={liveAccountModalRef}
+        locale={locale}
+      />
 
       <ClientAreaReferralUplineForm locale={locale} copy={referralPage} />
 

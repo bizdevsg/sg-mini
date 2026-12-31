@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { X } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useModalPresence } from "@/hooks/useModalPresence";
 
 import { ClientAreaAdvancedMiniChart } from "@/components/organisms/ClientAreaAdvancedMiniChart";
 import { getLiveQuoteDisplay } from "@/lib/live-quotes";
@@ -42,6 +43,11 @@ export function ClientAreaMarketChartModal({
     ? getLiveQuoteDisplay(marketCode).label
     : chartCopy.unavailableTitle;
 
+  const { shouldRender } = useModalPresence(marketCode !== null);
+  const [shownCode, setShownCode] = useState(marketCode);
+
+  if (marketCode && marketCode !== shownCode) setShownCode(marketCode);
+
   return (
     <dialog
       ref={dialogRef}
@@ -52,7 +58,7 @@ export function ClientAreaMarketChartModal({
           onClose();
         }
       }}
-      className="m-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-7xl overflow-hidden rounded-3xl border border-white/15 bg-[#080a0b] p-0 text-left text-zinc-100 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100vw-2rem)]"
+      className="animated-dialog m-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-7xl overflow-hidden rounded-3xl border border-white/15 bg-[#080a0b] p-0 text-left text-zinc-100 shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm sm:max-h-[calc(100dvh-2rem)] sm:w-[calc(100vw-2rem)]"
     >
       <div className="max-h-[calc(100dvh-1rem)] overflow-y-auto p-3 sm:max-h-[calc(100dvh-2rem)] sm:p-5">
         <div className="mb-4 flex items-center justify-between gap-4 px-1 sm:mb-5">
@@ -72,11 +78,11 @@ export function ClientAreaMarketChartModal({
           </button>
         </div>
 
-        {marketCode ? (
+        {shouldRender && shownCode ? (
           <ClientAreaAdvancedMiniChart
             copy={chartCopy}
             locale={locale}
-            symbol={marketCode}
+            symbol={shownCode}
           />
         ) : null}
 

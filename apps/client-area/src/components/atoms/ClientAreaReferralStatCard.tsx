@@ -24,7 +24,7 @@ export function ClientAreaReferralStatCard({
         <p className="truncate text-2xl font-bold leading-tight text-white">
           {value}
         </p>
-        {hint ? <p className="text-sm text-zinc-400">{hint}</p> : null}
+        {/* {hint ? <p className="text-sm text-zinc-400">{hint}</p> : null} */}
       </div>
     </div>
   );

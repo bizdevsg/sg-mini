@@ -14,6 +14,9 @@ import { ClientAreaReferralTableToolbar } from "@/components/molecules/ClientAre
 import { resolveLocalizedHref } from "@/components/organisms/client-area.shared";
 import { formatReferralLot } from "@/lib/client-area-referral-dashboard.shared";
 import {
+  DEFAULT_REFERRAL_FILTERS,
+  REFERRAL_CLIENT_SORTS,
+  REFERRAL_LEAD_SORTS,
   countReferralLeadsByStatus,
   fillReferralTemplate,
   filterReferralClients,
@@ -21,6 +24,7 @@ import {
   getReferralOverviewCopy,
   paginateReferralItems,
   type ReferralClient,
+  type ReferralFilters,
   type ReferralLead,
   type ReferralLeadStatusFilter,
 } from "@/lib/client-area-referral-overview.shared";
@@ -46,17 +50,17 @@ export function ClientAreaReferralOverview({
   const copy = getReferralOverviewCopy(locale);
   const [tab, setTab] = useState<OverviewTab>("clients");
   const [query, setQuery] = useState("");
-  const [newestFirst, setNewestFirst] = useState(true);
+  const [filters, setFilters] = useState(DEFAULT_REFERRAL_FILTERS);
   const [leadStatus, setLeadStatus] = useState<ReferralLeadStatusFilter>("all");
   const [page, setPage] = useState(1);
 
   const filteredClients = useMemo(
-    () => filterReferralClients(clients, query, newestFirst),
-    [clients, query, newestFirst],
+    () => filterReferralClients(clients, query, filters),
+    [clients, query, filters],
   );
   const filteredLeads = useMemo(
-    () => filterReferralLeads(leads, query, leadStatus, newestFirst),
-    [leads, query, leadStatus, newestFirst],
+    () => filterReferralLeads(leads, query, leadStatus, filters),
+    [leads, query, leadStatus, filters],
   );
   const leadCounts = useMemo(() => countReferralLeadsByStatus(leads), [leads]);
 
@@ -65,15 +69,62 @@ export function ClientAreaReferralOverview({
   const leadsPage = paginateReferralItems(filteredLeads, page);
   const pageData = isClientsTab ? clientsPage : leadsPage;
   const isFiltering =
-    query.trim() !== "" || (!isClientsTab && leadStatus !== "all");
+    query.trim() !== "" ||
+    filters.from !== "" ||
+    filters.to !== "" ||
+    (isClientsTab
+      ? filters.validation !== "all"
+      : filters.accountType !== "all" || leadStatus !== "all");
   const section = isClientsTab ? copy.clients : copy.leads;
   const emptyMessage = isFiltering ? copy.noResults : section.empty;
 
-  function selectTab(nextTab: OverviewTab) {
-    setTab(nextTab);
+  function resetFilters() {
     setQuery("");
+    setLeadStatus("all");
+    setFilters(DEFAULT_REFERRAL_FILTERS);
     setPage(1);
   }
+
+  function selectTab(nextTab: OverviewTab) {
+    setTab(nextTab);
+    resetFilters();
+  }
+
+  function updateFilters(patch: Partial<ReferralFilters>) {
+    setFilters((current) => ({ ...current, ...patch }));
+    setPage(1);
+  }
+
+  const sortOptions = (
+    isClientsTab ? REFERRAL_CLIENT_SORTS : REFERRAL_LEAD_SORTS
+  ).map((value) => ({ label: copy.filters.sortOptions[value], value }));
+  const categorySelect = isClientsTab
+    ? {
+        label: copy.filters.validation,
+        onChange: (value: string) =>
+          updateFilters({
+            validation: value as ReferralFilters["validation"],
+          }),
+        options: [
+          { label: copy.filters.all, value: "all" },
+          { label: copy.filters.valid, value: "valid" },
+          { label: copy.filters.pending, value: "pending" },
+        ],
+        value: filters.validation,
+      }
+    : {
+        label: copy.filters.accountType,
+        onChange: (value: string) =>
+          updateFilters({
+            accountType: value as ReferralFilters["accountType"],
+          }),
+        options: [
+          { label: copy.filters.all, value: "all" },
+          { label: copy.leads.accountLive, value: "live" },
+          { label: copy.leads.accountDemo, value: "demo" },
+        ],
+        value: filters.accountType,
+      };
 
   const totalAccounts = clients.reduce(
     (sum, client) => sum + client.totalAccounts,
@@ -119,7 +170,7 @@ export function ClientAreaReferralOverview({
       </div>
 
       {isClientsTab ? (
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-3">
           <ClientAreaReferralStatCard
             hint={copy.clients.stats.total.hint}
             icon={<Check aria-hidden="true" className={ICON_CLASS_NAME} />}
@@ -187,16 +238,40 @@ export function ClientAreaReferralOverview({
             placeholder: copy.searchPlaceholder,
             value: query,
           }}
-          sort={{
-            label: copy.sort.toggle,
-            newestFirst,
-            newestText: copy.sort.newest,
-            oldestText: copy.sort.oldest,
-            onToggle: () => {
-              setNewestFirst((current) => !current);
-              setPage(1);
-            },
+          labels={{
+            apply: copy.filters.apply,
+            button: copy.filters.button,
+            close: copy.filters.close,
           }}
+          dates={[
+            {
+              label: copy.filters.from,
+              max: filters.to,
+              onChange: (from) => updateFilters({ from }),
+              value: filters.from,
+            },
+            {
+              label: copy.filters.to,
+              min: filters.from,
+              onChange: (to) => updateFilters({ to }),
+              value: filters.to,
+            },
+          ]}
+          reset={{
+            disabled: !isFiltering && filters.sort === "newest",
+            label: copy.filters.reset,
+            onClick: resetFilters,
+          }}
+          selects={[
+            {
+              label: copy.filters.sort,
+              onChange: (value) =>
+                updateFilters({ sort: value as ReferralFilters["sort"] }),
+              options: sortOptions,
+              value: filters.sort,
+            },
+            categorySelect,
+          ]}
           subtitle={section.subtitle}
           title={section.title}
         />

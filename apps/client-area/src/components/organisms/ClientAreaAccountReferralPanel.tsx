@@ -25,7 +25,7 @@ export function ClientAreaAccountReferralPanel({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-start gap-2">
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-2">
         <Link
           href={accountHref}
           prefetch={false}
@@ -34,9 +34,9 @@ export function ClientAreaAccountReferralPanel({
           <CornerUpLeft className="stroke-3 text-black h-4.5 w-4.5" />
         </Link>
 
-        <div className="space-y-6">
+        <div className="w-full min-w-0 space-y-6">
           <div
-            className="relative flex min-h-[220px] items-center overflow-hidden rounded-3xl border border-yellow-600/70 bg-black bg-cover bg-bottom sm:min-h-[240px] lg:aspect-[4.4/1]"
+            className="relative flex min-h-[220px] w-full items-center overflow-hidden rounded-3xl border border-yellow-600/70 bg-black bg-cover bg-bottom sm:min-h-[240px] lg:aspect-[4.4/1]"
             style={{ backgroundImage: "url('/assets/solid-circle-bg.webp')" }}
           >
             <div className=" z-10 w-full space-y-2 p-6 sm:max-w-[68%] sm:p-8 lg:px-[4.5%] lg:py-8">

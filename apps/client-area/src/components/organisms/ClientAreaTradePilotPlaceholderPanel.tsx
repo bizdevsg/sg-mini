@@ -437,7 +437,11 @@ export function ClientAreaTradePilotPlaceholderPanel({
               </button>
             </div>
 
-            {isFilterOpen ? (
+            <div
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${isFilterOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+              inert={!isFilterOpen}
+            >
+              <div className="overflow-hidden">
               <div
                 id="trade-pilot-history-filters"
                 className="border-t border-zinc-700/80 p-3 sm:p-4"
@@ -471,7 +475,8 @@ export function ClientAreaTradePilotPlaceholderPanel({
                   })}
                 </div>
               </div>
-            ) : null}
+              </div>
+            </div>
           </div>
 
           {visibleHistories.length > 0 ? (

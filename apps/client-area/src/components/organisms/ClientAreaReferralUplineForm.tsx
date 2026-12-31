@@ -225,7 +225,7 @@ export function ClientAreaReferralUplineForm({
       <dialog
         ref={dialogRef}
         aria-labelledby="referral-upline-confirm-title"
-        className="m-auto w-[min(92vw,420px)] rounded-3xl border border-white/10 bg-zinc-900 p-5 text-white shadow-2xl backdrop:bg-black/70 sm:p-6"
+        className="animated-dialog m-auto w-[min(92vw,420px)] rounded-3xl border border-white/10 bg-zinc-900 p-5 text-white shadow-2xl backdrop:bg-black/70 sm:p-6"
       >
         <h2 id="referral-upline-confirm-title" className="text-lg font-bold">
           {upline.confirmTitle}

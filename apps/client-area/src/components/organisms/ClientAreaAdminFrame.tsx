@@ -66,6 +66,14 @@ export function ClientAreaAdminFrame({
   const pathname = usePathname();
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+  // Safari iOS memotong elemen `fixed` di tepi toolbar, jadi sidebar mobile
+  // dibuat `absolute` pada posisi scroll saat dibuka.
+  // Tingginya dilebihkan 10rem (= pb-40 pada panel) supaya latarnya tembus ke
+  // belakang toolbar, sedangkan isinya pas di area yang terlihat.
+  const [mobileSidebarBox, setMobileSidebarBox] = useState({
+    top: 0,
+    visibleHeight: 0,
+  });
   const activeLiveSessions = useClientAreaLiveSchedule();
   const messages = getMessages(locale);
   const clientArea = messages.clientArea;
@@ -85,10 +93,13 @@ export function ClientAreaAdminFrame({
     }
 
     const previousOverflow = document.body.style.overflow;
+    const previousRootOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousRootOverflow;
     };
   }, [isMobileSidebarOpen]);
 
@@ -156,7 +167,13 @@ export function ClientAreaAdminFrame({
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
-              onClick={() => setIsMobileSidebarOpen(true)}
+              onClick={() => {
+                setMobileSidebarBox({
+                  top: window.scrollY,
+                  visibleHeight: window.innerHeight,
+                });
+                setIsMobileSidebarOpen(true);
+              }}
               aria-label={messages.navbar.openMenuLabel}
               className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-amber-500 transition hover:bg-white/10 min-[380px]:h-11 min-[380px]:w-11 lg:hidden"
             >
@@ -210,8 +227,14 @@ export function ClientAreaAdminFrame({
       </div>
 
       <div
-        className={`fixed inset-0 z-50 lg:hidden ${
-          isMobileSidebarOpen ? "pointer-events-auto" : "pointer-events-none"
+        style={{
+          top: mobileSidebarBox.top,
+          height: `calc(${mobileSidebarBox.visibleHeight}px + 10rem)`,
+        }}
+        className={`absolute inset-x-0 z-50 transition-[visibility] duration-300 motion-reduce:transition-none lg:hidden ${
+          isMobileSidebarOpen
+            ? "visible pointer-events-auto"
+            : "invisible pointer-events-none"
         }`}
         aria-hidden={!isMobileSidebarOpen}
         inert={!isMobileSidebarOpen}
@@ -220,12 +243,12 @@ export function ClientAreaAdminFrame({
           type="button"
           aria-label={messages.navbar.closeMenuLabel}
           onClick={() => setIsMobileSidebarOpen(false)}
-          className={`absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity duration-300 ease-out motion-reduce:transition-none ${
+          className={`absolute inset-0 touch-none bg-black/75 backdrop-blur-sm transition-opacity duration-300 ease-out motion-reduce:transition-none ${
             isMobileSidebarOpen ? "opacity-100" : "opacity-0"
           }`}
         />
         <aside
-          className={`absolute inset-y-0 left-0 flex w-[min(88vw,20rem)] flex-col border-r border-white/10 bg-zinc-950 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
+          className={`absolute inset-y-0 left-0 flex w-[min(88vw,20rem)] flex-col pb-40 border-r border-white/10 bg-zinc-950 shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none ${
             isMobileSidebarOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >

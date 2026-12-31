@@ -34,7 +34,7 @@ export function ClientAreaTradePilotUnusedLayers({
     <div className="mt-5 space-y-3" role="tabpanel">
       {layers.map((layer, index) => (
         <details
-          className="group rounded-2xl border border-zinc-700 bg-zinc-900/90 p-4 open:border-amber-500/70 open:bg-amber-950/25"
+          className="animated-details group rounded-2xl border border-zinc-700 bg-zinc-900/90 p-4 open:border-amber-500/70 open:bg-amber-950/25"
           key={`${layer.level}-${layer.price}`}
           open={index === 0}
         >

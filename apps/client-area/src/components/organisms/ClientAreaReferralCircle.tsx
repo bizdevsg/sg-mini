@@ -89,15 +89,18 @@ export function ClientAreaReferralCircle({
           >
             <CornerUpLeft aria-hidden="true" className="h-5 w-5 stroke-3" />
           </Link>
-          <h1 className="truncate text-2xl font-bold text-white sm:text-3xl">
-            {copy.title}
-          </h1>
-          <span className="shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs text-zinc-400">
-            {copy.sampleBadge}
-          </span>
+          <div className="flex min-w-0 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-4">
+            <h1 className="text-xl font-bold leading-tight text-white sm:text-3xl">
+              {copy.title}
+            </h1>
+            <span className="shrink-0 rounded-full border border-white/15 px-3 py-1 text-xs text-zinc-400">
+              {copy.sampleBadge}
+            </span>
+          </div>
         </div>
+        {/* Phones already get the same button inside the banner below. */}
         <button
-          className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-zinc-300 hover:text-yellow-400"
+          className="hidden shrink-0 items-center gap-2 text-sm font-medium text-zinc-300 hover:text-yellow-400 sm:inline-flex"
           onClick={() => setTab("info")}
           type="button"
         >
@@ -106,20 +109,25 @@ export function ClientAreaReferralCircle({
         </button>
       </div>
 
-      <div
-        className="relative overflow-hidden rounded-3xl border border-yellow-600/60 bg-black bg-cover bg-center"
-        style={{ backgroundImage: "url('/assets/banner-refferal-code.webp')" }}
-      >
-        <div className="relative aspect-[1932/1100] md:absolute md:inset-y-0 md:right-[3%] md:aspect-auto md:w-1/2">
+      <div className="relative overflow-hidden rounded-3xl border border-yellow-600/60 bg-black">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center opacity-50"
+          style={{
+            backgroundImage: "url('/assets/banner-refferal-code.webp')",
+          }}
+        />
+        <div className="relative mx-4 mt-4 aspect-[1932/1100] sm:mx-6 sm:mt-6 md:absolute md:inset-y-4 md:right-[3%] md:m-0 md:aspect-auto md:w-1/2">
           <Image
             alt=""
             className="object-contain object-bottom md:object-right-bottom"
             fill
             priority
-            sizes="(min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 68px) 50vw, 100vw"
             src="/assets/avatar-refferal-code.webp"
           />
         </div>
+
         <div className="relative space-y-4 p-6 sm:p-10 md:flex md:min-h-[260px] md:w-1/2 md:flex-col md:justify-center">
           <h2 className="text-2xl font-bold leading-tight text-white lg:text-4xl">
             {copy.hero.title}
@@ -148,11 +156,11 @@ export function ClientAreaReferralCircle({
         </div>
       </div>
 
-      <div className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-yellow-500/70 bg-zinc-900/80 p-1.5">
+      <div className="grid w-full grid-cols-3 gap-1 rounded-2xl border border-yellow-500/70 bg-zinc-900/80 p-1.5 sm:inline-flex sm:w-auto sm:rounded-full">
         {TABS.map(({ id, Icon }) => (
           <button
             aria-pressed={tab === id}
-            className={`inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition ${
+            className={`inline-flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2.5 text-center text-xs font-bold leading-tight transition sm:flex-row sm:gap-2 sm:rounded-full sm:px-5 sm:py-3 sm:text-sm ${
               tab === id
                 ? "bg-yellow-400 text-black"
                 : "text-zinc-400 hover:text-white"

@@ -173,9 +173,9 @@ export function Navbar({
     ? createPortal(
       <div
         id="mobile-nav-panel"
-        className={`fixed inset-0 z-[70] nav:hidden ${isMobileMenuOpen
-          ? "pointer-events-auto"
-          : "pointer-events-none"
+        className={`fixed inset-x-0 top-0 h-lvh z-[70] transition-[visibility] duration-300 motion-reduce:transition-none nav:hidden ${isMobileMenuOpen
+          ? "visible pointer-events-auto"
+          : "invisible pointer-events-none"
           }`}
       >
         <button
@@ -189,7 +189,7 @@ export function Navbar({
         />
 
         <aside
-          className={`absolute inset-y-0 right-0 flex w-[min(88vw,24rem)] flex-col border-l border-[rgba(255,255,255,0.08)] shadow-[-24px_0_80px_rgba(0,0,0,0.48)] ring-1 ring-[rgba(205,161,58,0.08)] backdrop-blur-xl transition-transform duration-300 ${isMobileMenuOpen
+          className={`absolute inset-y-0 right-0 flex w-[min(88vw,24rem)] flex-col pb-[calc(100lvh-100dvh)] border-l border-[rgba(255,255,255,0.08)] shadow-[-24px_0_80px_rgba(0,0,0,0.48)] ring-1 ring-[rgba(205,161,58,0.08)] backdrop-blur-xl transition-transform duration-300 ${isMobileMenuOpen
             ? "translate-x-0"
             : "translate-x-full"
             }`}
